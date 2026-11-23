@@ -44,9 +44,9 @@
                             <div style="{{ margins }}" {{ stimulus_target(compensationController,'moneyMiddle') }}>{{ (tempPrefix~'Middle')|trans }}</div>
                             <div {{ stimulus_target(compensationController,'moneyValue') }}>
                                 <div class="{{ flexCenter }}">
-                                    {{ form_widget(content.moneyValue,{'attr': valueStyle}) }}
+                                    {{ form_widget(content.moneyValue,{'attr': valueStyle|merge({'float': true})}) }}
                                     <div {{ stimulus_target(compensationController,'moneyEndSpecific') }}>{{ (tempPrefix~'EndSpecific')|trans }}</div>
-                                    {{ (tempPrefix~'EndDefault')|trans }}
+                                    <div {{ stimulus_target(compensationController,'moneyEndDefault') }}>{{ (tempPrefix~'EndDefault')|trans }}</div>
                                 </div>
                             </div>
                         {% endif %}

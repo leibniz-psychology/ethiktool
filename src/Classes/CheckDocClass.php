@@ -134,6 +134,19 @@ class CheckDocClass extends ControllerAbstract
                         $post = $tempArray[self::post][self::chosen] ?? '';
                         $checkDoc->allInformationSelected = $checkDoc->allInformationSelected && ($pre==='0' || $pre==='1' && $post!=='');
                         $checkDoc->anyInformation = $checkDoc->anyInformation || in_array('0',[$pre,$post]);
+                        $tempArray = $measure[self::contributorNode];
+                        if ($tempArray!=='') {
+                            foreach ($tempArray as $task => $indices) {
+                                $tasksCopy = &$checkDoc->contributorTasks[$task]; // contributor of the current task. key: contributor index, value: empty or other description
+                                if($tasksCopy!==null) {
+                                    foreach (explode(',', $indices) as $index) {
+                                        if (array_key_exists($index,$tasksCopy)) { // remove the current task from the current contributor if it is the first measure time point where the task is selected
+                                            unset($tasksCopy[$index]);
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -365,34 +378,6 @@ class CheckDocClass extends ControllerAbstract
                 $this->setProjectdetailsTitle(subPage: self::groupNode);
             }
             $this->setProjectdetailsTitle(subPage: self::studyNode);
-            // error messages if a task of a contributor is not selected in any measure time point
-            if ($this->anyOriginNew && $this->isMultiple && in_array($this->reviewProcess,self::reviewDocs,true)) {
-                $this->checkLabel = trim($this->checkLabel)."\n";
-                $contributor = $this->getContributorsArray($this->appArray);
-                $translationPage = self::projectdetailsPrefix.self::contributorNode.'.task';
-                $anyError = false;
-                foreach ($this->contributorTasks as $key => $value) { // key: node name of task. value: array with contributors. In this array: key: contributor index. value: empty or 'other' description
-                    $tempString = '';
-                    if ($value!==[] && $value!=='') {
-                        $this->checkLabel .= "\n";
-                        if ($key===self::otherTask) {
-                            foreach ($value as $index => $task) {
-                                $this->addCheckLabelString($translationPage,'', ['numContributor' => 1, 'task' => $task, 'contributor' => $contributor[$index][self::infosNode][self::nameNode]]);
-                                $anyError = true;
-                            }
-                        } else {
-                            foreach ($value as $index => $description) {
-                                $tempString .= ', '.$contributor[$index][self::infosNode][self::nameNode]; // name of the contributor
-                            }
-                            $this->addCheckLabelString($translationPage,'', ['numContributor' => count($value), 'task' => $this->translateString('contributors.tasks.'.$key), 'contributor' => substr($tempString, 2)]);
-                            $anyError = true;
-                        }
-                    }
-                }
-                if ($anyError) {
-                    $this->anyWindowMissing = true; // need to be set here because the above checks do not call setProjectdetailsTitle()
-                }
-            }
             $this->setTitle();
             if ($this->getBriefReport($session)) {
                 $this->addReviewProcessError();
@@ -1390,7 +1375,7 @@ class CheckDocClass extends ControllerAbstract
                         $this->checkMissingTextfieldEmpty($tempArray, $tempPrefix.'missing', $tempPrefix.self::descriptionNode, $this->addDiv($tempVal), false,hashDescription: $this->addDiv($tempVal,true,false), parameters: array_merge($typeParam,[self::chosen => $tempArray[self::chosen]]));
                         $risks = $this->flattenArray($pageArray[self::risksNode][self::risksTypesNode]);
                         if ($type===self::burdensRisksContributorsNode && $risks!==[]) {
-                            foreach (['ethicalFinding' => 'risksFinding', 'ethicalLegal' => 'risksSocial'] as $contributors => $risk) {
+                            foreach (['ethicalFinding' => self::risksFinding, 'ethicalLegal' => 'risksSocial'] as $contributors => $risk) {
                                 if (in_array($contributors,$selections) && !in_array($risk,$risks)) { // burden/risk for contributors -> risk for participants
                                     $this->addCheckLabelString($translationPage.self::burdensRisksContributorsNode.'.'.$contributors);
                                 }
@@ -2126,20 +2111,31 @@ class CheckDocClass extends ControllerAbstract
             $this->addProjectdetailsTitle(self::contributorNode,$setTitle);
             $translationPage = self::projectdetailsPrefix.self::contributorNode.'.';
             foreach ($pageArray as $task => $contributors) {
-                $contributors = explode(',',$contributors); // array containing the indices of the contributor of the current task. key: continuous index (nodes had the name). value: index of contributor
-                $isTask = $contributors[0]!=='';
-                if (in_array($task,$this->tasksMandatory) && !$isTask) { // task is mandatory
+                if (in_array($task,$this->tasksMandatory) && explode(',',$contributors)[0]==='') { // task is mandatory
                     $isTaskAvailable = $this->isMandatory[$task]; // true if task was not selected for at least one contributor on 'contributors' page
                     $this->addCheckLabelString($translationPage.'mandatory',$isTaskAvailable ? $task : '', ['task' => $this->translateString(self::tasksTypes[$task]), 'type' => $isTaskAvailable ? 'other' : 'missing'],!$isTaskAvailable);
-                } elseif ($isTask) {
-                    $tasksCopy = &$this->contributorTasks[$task]; // contributor of the current task. key: contributor index, value: empty or other description
-                    foreach ($contributors as $index) {
-                        if (array_key_exists($index,$tasksCopy)) { // remove the current task from the current contributor if it is the first measure time point where the task is selected
-                            unset($tasksCopy[$index]);
+                }
+            }
+            // check if a task of a contributor is not selected in any measure time point
+            if ($this->anyOriginNew && $this->isMultiple && in_array($this->reviewProcess,self::reviewDocs,true)) {
+                $contributor = $this->getContributorsArray($this->appArray);
+                $translationPage = self::projectdetailsPrefix.self::contributorNode.'.task';
+                foreach ($this->contributorTasks as $key => $value) { // key: node name of task. value: array with contributors. In this array: key: contributor index. value: empty or 'other' description
+                    if ($value!==[] && $value!=='') {
+                        if ($key===self::otherTask) {
+                            foreach ($value as $index => $task) {
+                                $this->addCheckLabelString($translationPage,'', ['numContributor' => 1, 'task' => $task, 'contributor' => $contributor[$index][self::infosNode][self::nameNode]]);
+                            }
+                        } else {
+                            $tempString = '';
+                            foreach ($value as $index => $description) {
+                                $tempString .= ', '.$contributor[$index][self::infosNode][self::nameNode]; // name of the contributor
+                            }
+                            $this->addCheckLabelString($translationPage,'', ['numContributor' => count($value), 'task' => $this->translateString('contributors.tasks.'.$key), 'contributor' => substr($tempString, 2)]);
                         }
                     }
-                } // elseif
-            } // foreach
+                }
+            }
             $this->setProjectdetailsTitle($setTitle);
         } // !($isOneStudy && $isOneGroup && $isOneMeasure)
     }

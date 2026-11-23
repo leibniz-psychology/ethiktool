@@ -214,9 +214,16 @@ abstract class ControllerAbstract extends AbstractController
     protected function getUpdateTimeString(): string
     {
         try { // set times for maintenance messages
-            $date = $this->getCurrentTime();
+            $currentTime = $this->getCurrentTime();
+            $date = $currentTime;
             $timeString = strtotime($date->format('H:i:s'));
-            return $date->format('l')==='Monday' ? ($timeString>=strtotime('7:30:00') ? ($timeString<strtotime('8:00:00') ? 'before' : ($timeString<strtotime('8:30:00') ? 'during' : '')) : '') : '';
+            $date = $date->format('l')==='Monday' ? ($timeString>=strtotime('7:30:00') ? ($timeString<strtotime('8:00:00') ? 'before' : ($timeString<strtotime('8:30:00') ? 'during' : '')) : '') : '';
+            // upgrade
+            if ($date==='') {
+                $currentUnix = $currentTime->format('U');
+                $date = $currentUnix>=mktime(8,30,0,11,23,26) ? ($currentUnix<mktime(12,30,0,11,24,26) ? 'upgradeBefore' : ($currentUnix<mktime(16,00,0,11,24,26) ? 'upgradeDuring' : '')) : '';
+            }
+            return $date;
         } catch (\Throwable) {
             return '';
         }
@@ -374,7 +381,8 @@ abstract class ControllerAbstract extends AbstractController
                         $session->clear();
                         $session->set(self::xmlLoad,'');
                     }
-                } catch (\Throwable) { // xml-file could not be loaded
+                } catch (\Throwable $throwable) { // xml-file could not be loaded
+                    dd($throwable);
                     $session->set(self::xmlLoad, '');
                 }
                 return $this->redirectToRoute('app_main');
@@ -855,11 +863,13 @@ abstract class ControllerAbstract extends AbstractController
             $conArray = $measureArray[self::textsNode][self::conNode] ?? '';
             if ($conArray!=='') {
                 $isTemplate = $conArray[self::conTemplate]==='1';
-                $isBurdensRisks = $this->getBurdensRisks($measureArray[self::burdensRisksNode]);
+                $burdensRisksArray = $measureArray[self::burdensRisksNode];
+                $isBurdensRisks = $this->getBurdensRisks($burdensRisksArray, true);
                 if ($isTemplate || $addTemplate) {
                     $translationPrefix = 'projectdetails.pages.texts.con.template.';
                     if (!$isBurdensRisks) { // add no burdens/risks
-                        $returnString .= ' '.$this->translateString($translationPrefix.self::risksNode,[self::informationNode => $information]);
+                        $risksArray = $burdensRisksArray[self::risksNode][self::risksTypesNode];
+                        $returnString .= ' '.$this->translateString($translationPrefix.self::risksNode,[self::informationNode => $information, 'isOnlyFinding' => $this->getStringFromBool($risksArray!=='' && array_key_exists(self::risksFinding,$risksArray))]);
                     }
                     if ($addNoTemplate && $returnString==='') { // add sentence that no template could be created
                         $returnString = $this->translateString($translationPrefix.'noTemplate',['routeIDs' => '{&quot;'.self::studyID.'&quot;:'.'&quot;'.$routeParams[self::studyID].'&quot;, &quot;'.self::groupID.'&quot;:&quot;'.$routeParams[self::groupID].'&quot;, &quot;'.self::measureID.'&quot;:&quot;'.$routeParams[self::measureID].'&quot;}']);
@@ -875,12 +885,13 @@ abstract class ControllerAbstract extends AbstractController
 
     /** Checks if burdens or risks except 'noBurdens' and 'noRisks' are selected.
      * @param array $burdensRisksArray array containing the burdens and risks information
+     * @param bool $checkFinding if true, then for risks, true is only returned if not only finding is selected
      * @return bool true if burdens or risks are selected, false otherwise
      */
-    protected function getBurdensRisks(array $burdensRisksArray): bool
+    protected function getBurdensRisks(array $burdensRisksArray, bool $checkFinding = false): bool
     {
         foreach ([self::burdensNode,self::risksNode] as $type) {
-            if ($this->getBurdensOrRisks($burdensRisksArray, $type)[0]) {
+            if ($this->getBurdensOrRisks($burdensRisksArray, $type)[0] && ($type===self::burdensNode || $this->checkOnlyFinding($burdensRisksArray[$type][self::risksTypesNode]))) {
                 return true;
             }
         }
@@ -1943,7 +1954,7 @@ abstract class ControllerAbstract extends AbstractController
         $isMajorSmaller3 = $major<'3';
         $isMajorSmaller4 = $major<'4';
         $is200 = $isMajor2 && $minor==='0' && $patch==='0';
-        $isSmallerCurrent = $isMajorSmaller4 || $minor<'7';
+        $isSmallerCurrent = $isMajorSmaller4 || $minor<'8';
         $isSmaller221 = $isMajor1 || $isMajor2 && $minor<='2' && $patch<'1';
         $isSmaller240 = $isMajor1 || $isMajor2 && $minor<'4';
         $isSmaller250 = $isMajor1 || $isMajor2 && $minor<'5';
@@ -1959,6 +1970,7 @@ abstract class ControllerAbstract extends AbstractController
         $isSmaller440 = $isMajorSmaller4 || $minor<'4';
         $isSmaller450 = $isMajorSmaller4 || $minor<'5';
         $isSmaller460 = $isMajorSmaller4 || $minor<'6';
+        $isSmaller470 = $isMajorSmaller4 || $minor<'7';
         $coreDataNode = $xml->{self::appDataNodeName}->{self::coreDataNode};
         $isConflict = false;
         $conflictDescription = '';
@@ -2261,7 +2273,8 @@ abstract class ControllerAbstract extends AbstractController
                         // updates for versions before 2.2.1
                         $hasCreate = $this->checkElement(self::createNode,$privacyNode);
                         $createNode = $hasCreate ? $privacyNode->{self::createNode} : null;
-                        $isSeparate = $hasCreate && ((string) $createNode->{self::chosen})===self::createSeparate;
+                        $create = $hasCreate ? (string) ($createNode->{self::chosen}) : '';
+                        $isSeparate = $create===self::createSeparate;
                         $reviewQuestionsPrivacy = self::reviewQuestions[self::privacyNode];
                         if ($isSmaller221 && $hasCreate && $isSeparate) { // verification is separate node and not asked for all review types
                             if ($isMajor1 || in_array($reviewProcess,$reviewQuestionsPrivacy[self::createVerificationNode],true)) { // if major is 1, review process is short(No)Docs at this point
@@ -2393,7 +2406,9 @@ abstract class ControllerAbstract extends AbstractController
                             if ($isSmaller320) {
                                 $contributorNode = $measureTimePointNode->{self::contributorNode};
                                 if ($hasSupervisor && $this->checkElement(self::taskLeader, $contributorNode)) { // add 'supervision' node
-                                    $this->insertElementBefore(self::taskSupervision, $contributorNode->{'other'});
+                                    if (!$this->checkElement(self::taskSupervision,$contributorNode)) { // if version 1 is loaded, node was already added
+                                        $this->insertElementBefore(self::taskSupervision, $contributorNode->{'other'});
+                                    }
                                     if ($addSupervisor) {
                                         $contributorNode->{self::taskSupervision} = '1';
                                     }
@@ -2451,7 +2466,7 @@ abstract class ControllerAbstract extends AbstractController
                                                 $this->removeElement('noRisks', $typeNode);
                                                 $curNode->addChild(self::descriptionNode);
                                             }
-                                            $this->addChildNodes($typeNode->addChild('risksFinding'), [self::risksIncidental]); // finding are now sub-options of risks
+                                            $this->addChildNodes($typeNode->addChild(self::risksFinding), [self::risksIncidental]); // finding are now sub-options of risks
                                             $findingNode = $risksNode->addChild(self::findingNode); // keep description and informing in separate node
                                             $findingNode->addChild(self::descriptionNode, htmlspecialchars((string)$findingNodeOld->{self::descriptionNode}));
                                             $informingNode = $this->addChosenNode($findingNode, self::informingNode);
@@ -2491,10 +2506,12 @@ abstract class ControllerAbstract extends AbstractController
                                 $chosen = (string)$burdensRisksContributorsNode->{self::chosen};
                                 $isAnswered = $chosen!=='';
                                 $isContributors = $chosen==='0';
-                                if ($this->checkElement(self::feedbackNode, $burdensRisksNode)) {
-                                    $this->insertElementBefore(self::burdensRisksUninvolvedNode, $burdensRisksNode->{self::feedbackNode});
-                                } else {
-                                    $burdensRisksNode->addChild(self::burdensRisksUninvolvedNode);
+                                if (!$this->checkElement(self::burdensRisksUninvolvedNode, $burdensRisksNode)) { // if version 1 is loaded, node was already added
+                                    if ($this->checkElement(self::feedbackNode, $burdensRisksNode)) {
+                                        $this->insertElementBefore(self::burdensRisksUninvolvedNode, $burdensRisksNode->{self::feedbackNode});
+                                    } else {
+                                        $burdensRisksNode->addChild(self::burdensRisksUninvolvedNode);
+                                    }
                                 }
                                 foreach ([self::burdensRisksContributorsNode, self::burdensRisksUninvolvedNode] as $type) {
                                     $tempVal = $type.'Type';
@@ -2567,15 +2584,18 @@ abstract class ControllerAbstract extends AbstractController
                                 }
                             }
                             // updates for versions before 4.5.0
+                            $risksTypes = $this->xmlToArray($risksNode->{self::risksTypesNode});
+                            $isOnlyFinding = count($risksTypes)===1 && array_key_exists(self::risksFinding, $risksTypes);
                             if ($isSmaller450) {
-                                $risksTypes = $this->xmlToArray($risksNode->{self::risksTypesNode});
-                                if (count($risksTypes)===1 && array_key_exists('risksFinding', $risksTypes)) { // only risks incidental was selected -> remove description, risks occurrence, and eventually also risks no measure, risks trigger, and risks after
+                                if ($isOnlyFinding) { // only risks incidental was selected -> remove description, risks occurrence, and eventually also risks no measure, risks trigger, and risks after
                                     foreach ([self::descriptionNode, self::risksOccurrenceNode, self::risksNoMeasureNode, self::risksTriggerNode, self::risksAfterNode] as $furtherNode) {
                                         $this->removeElement($furtherNode, $risksNode);
                                     }
                                 }
                                 if ($this->checkElement(self::procedureNode, $measuresNode) && $this->checkElement(self::introNode, $textsNode)) { // move procedure (back) to texts
-                                    $this->insertElementBefore(self::procedureNode, $textsNode->{self::proNode});
+                                    if (!$this->checkElement(self::procedureNode,$textsNode)) { // if version 1 is loaded, node was already added again
+                                        $this->insertElementBefore(self::procedureNode, $textsNode->{self::proNode});
+                                    }
                                     $textsNode->{self::procedureNode} = (string)$measuresNode->{self::procedureNode};
                                     $this->removeElement(self::procedureNode, $measuresNode);
                                 }
@@ -2594,37 +2614,63 @@ abstract class ControllerAbstract extends AbstractController
                                 }
                             }
                             // updates for versions before 4.7.0
-                            foreach ([self::informationNode,self::informationIINode] as $type) { // update pre, post, and preComplete type because a new option 'other' with a description was added
-                                $curInformationNode = $measureTimePointNode->{$type};
-                                if ($this->checkElement(self::pre,$curInformationNode)) { // information is active
-                                    // pre type
-                                    if ($this->checkElement(self::preType,$curInformationNode)) {
-                                        $this->updateInformationType($curInformationNode,self::preType);
-                                        // pre complete type
-                                        if ($this->checkElement(self::preComplete,$curInformationNode)) {
-                                            $preCompleteNode = $curInformationNode->{self::preComplete};
-                                            if ($this->checkElement(self::preCompleteType,$preCompleteNode)) {
-                                                $this->updateInformationType($preCompleteNode,self::preCompleteType);
+                            $conNode = $textsNode->{self::conNode};
+                            if ($isSmaller470) {
+                                foreach ([self::informationNode,self::informationIINode] as $type) { // update pre, post, and preComplete type because a new option 'other' with a description was added
+                                    $curInformationNode = $measureTimePointNode->{$type};
+                                    if ($this->checkElement(self::pre,$curInformationNode)) { // information is active
+                                        // pre type
+                                        if ($this->checkElement(self::preType,$curInformationNode)) {
+                                            $this->updateInformationType($curInformationNode,self::preType);
+                                            // pre complete type
+                                            if ($this->checkElement(self::preComplete,$curInformationNode)) {
+                                                $preCompleteNode = $curInformationNode->{self::preComplete};
+                                                if ($this->checkElement(self::preCompleteType,$preCompleteNode)) {
+                                                    $this->updateInformationType($preCompleteNode,self::preCompleteType);
+                                                }
+                                            }
+                                        }
+                                        // post type
+                                        if ($this->checkElement(self::post,$curInformationNode)) {
+                                            $postNode = $curInformationNode->{self::post};
+                                            if (((string) $postNode->{self::chosen})==='0') {
+                                                $chosen = (string) $postNode->{self::descriptionNode};
+                                                $this->removeElement(self::descriptionNode,$postNode);
+                                                $postNode->addChild(self::postType)->addChild(self::chosen,$chosen);
                                             }
                                         }
                                     }
-                                    // post type
-                                    if ($this->checkElement(self::post,$curInformationNode)) {
-                                        $postNode = $curInformationNode->{self::post};
-                                        if (((string) $postNode->{self::chosen})==='0') {
-                                            $chosen = (string) $postNode->{self::descriptionNode};
-                                            $this->removeElement(self::descriptionNode,$postNode);
-                                            $postNode->addChild(self::postType)->addChild(self::chosen,$chosen);
-                                        }
-                                    }
+                                }
+                                if ($this->checkElement('risksTrigger',$measureTimePointNode->{self::burdensRisksNode}->{self::risksNode})) {
+                                    $this->removeConTemplate($conNode);
+                                }
+                                if (!$isFull) { // node was mistakenly not removed if review process was short
+                                    $this->removeElement(self::disseminationNode,$dataReuseNode);
                                 }
                             }
-                            if ($this->checkElement('risksTrigger',$measureTimePointNode->{self::burdensRisksNode}->{self::risksNode})) {
-                                $this->removeConTemplate($textsNode->{self::conNode});
+                            // updates for versions before 4.8.0
+                            if ($isOnlyFinding && ((string) $conNode->{self::conTemplate})==='1' && $this->checkElement(self::descriptionNode,$conNode)) { // only risks incidental was selected -> (again) allow template to be used, but keep text
+                                $conNode->{self::conTemplate} = '';
                             }
-                            if (!$isFull) { // node was mistakenly not removed if review process was short
-                                $this->removeElement(self::disseminationNode,$dataReuseNode);
+                            $hasDissemination = $this->checkElement(self::disseminationNode,$dataReuseNode);
+                            $disseminationNode = $hasDissemination ? $dataReuseNode->{self::disseminationNode}[0] : null;
+                            $dissemination = $hasDissemination ? $this->xmlToArray($disseminationNode) : [];
+                            if (count($dissemination)>1 && array_key_exists(self::disseminationThesis,$dissemination)) { // either only thesis or any of the other options can be selected
+                                unset($dissemination[self::disseminationThesis]);
+                                $this->removeElement(self::disseminationThesis,$disseminationNode);
                             }
+                            if ($committeeType===self::committeePHT && $hasCreate && $create===self::createTool) { // privacy statement can not be created by the tool anymore
+                                $processing = (string) $privacyNode->{self::processingNode};
+                                $this->removeAllChildNodes($privacyNode);
+                                $privacyNode->addChild(self::processingNode,$processing);
+                                $this->addChosenNode($privacyNode,self::createNode);
+                                $this->removeAllChildNodes($dataReuseNode);
+                                if ($hasDissemination) {
+                                    $this->arrayToXml($dissemination,$dataReuseNode->addChild(self::disseminationNode));
+                                }
+                                $dataReuseNode->addChild(self::confirmIntroNode);
+                            }
+
                         } // if new data is collected
                     } // foreach measure time point
                 } // foreach group

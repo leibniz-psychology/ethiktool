@@ -53,7 +53,7 @@ class BurdensRisksController extends ControllerAbstract
         $burdensRisks = $this->createFormAndHandleRequest(BurdensRisksType::class,$this->xmlToArray($burdensRisksNode),$request);
         if ($burdensRisks->isSubmitted()) {
             $data = $this->getDataAndConvert($burdensRisks,$burdensRisksNode);
-            $isBurdensRisks =  $this->getBurdensOrRisks($data,self::burdensNode)[0] || $this->getBurdensOrRisks($data,self::risksNode)[0];
+            $isBurdensRisks =  $this->getBurdensOrRisks($data,self::burdensNode)[0] || $this->getBurdensOrRisks($data,self::risksNode)[0] && $this->checkOnlyFinding($data[self::risksNode][self::risksTypesNode]);
             if ($isTexts) {
                 [$appNodeNew,$measureNodeNew] = $this->getClonedMeasureTimePoint($appNode,$routeParams);
                 // update con description

@@ -190,6 +190,8 @@ header: # alternative texts for logos
   update:
     before: 'Weekly maintenance of the Ethiktool is about to take place (on Mondays at around 8 am). Please save your ethics proposal and resume later.'
     during: 'Weekly maintenance of the Ethiktool is ongoing. Please resume working on your ethics proposal at about 8:30 am.'
+    upgradeBefore: 'On Tuesday, 24th of November 2026, server maintenance is scheduled to take place between 12:30 pm and 4 pm (CEST). Availability of the Ethiktool may be limited during this period.'
+    upgradeDuring: 'Server maintenance is ongoing (until 4 pm CEST). Availability of the Ethiktool may be limited. Please resume working on your ethics proposal later.'
 
 committee:
   committeeNom: >-
@@ -2008,8 +2010,8 @@ projectdetails:
         noCompensation: 'no compensation.'
         money: 'a financial compensation'
         moneyMiddle: 'of'
-        moneyEndDefault: '.'
-        moneyEndSpecific: '/hour'
+        moneyEndDefault: '€.'
+        moneyEndSpecific: '€/hour.'
         hours: 'course credit (participation hours)'
         hoursEndDefault: 'participation hours'
         hoursEndSpecific: 'participation hour'
@@ -2134,16 +2136,16 @@ projectdetails:
       intro:
         title: 'Introduction'
         headingHint: 'Introduction to the study information'
-        template: >- # other addressee is participant
-          Thank you for your interest in our research project entitled “{projectTitle}“. Please read the following information carefully before you make your decision about {information, select,
-              post  {the use of {addressee, select,
-                                  children {your child's data}
-                                  wards    {the data of the individual under your supervision}
-                                  other    {your data}} from}
-              other {participation {addressee, select,
-                                  children {of your child}
-                                  wards    {of the individual under your supervision}
-                                  other    {}} in}} the study.
+        template: >-
+          {information, select,
+            post  {Being unaware, {addressee, select,
+                      children {your child participated in a study of our research project entitled “{projectTitle}“. Please read the following information carefully to make your decision about the use of your child's data.}
+                      wards    {the individual under your supervision participated in a study of our research project entitled “{projectTitle}“. Please read the following information carefully to make your decision about the use of the data of the individual under your supervision.}
+                      other    {you participated in a study of our research project entitled “{projectTitle}“. Please read the following information carefully to make your decision about the use of your data.}} Thank you for your interest!}
+            other {Thank you for your interest in our research project entitled “{projectTitle}“. Please read the following information carefully before you make your decision about participation {addressee, select,
+                                            children {of your child}
+                                            wards    {of the individual under your supervision}
+                                            other    {}} in the study.}}
         noTemplate: >-
           Due to <a class="linkInternal" href="consent" data-action="base#setDummySubmit" data-base-url-param="app_consent#consent" data-base-route-i-ds-param="{routeIDs}">missing consent</a> {addressee, select,
                                                                           children {by the legal guardians}
@@ -2196,7 +2198,9 @@ projectdetails:
           risks: >-
             No foreseeable disadvantages or risks {information, select,
                                                     post  {were}
-                                                    other {are}} associated with the participation.
+                                                    other {{isOnlyFinding, select,
+                                                              true  {beyond the occurrence of incidental findings/suspicions}
+                                                              other {}} are}} associated with the participation.
           noTemplate: 'Due to selection of <a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks" data-base-route-i-ds-param="{routeIDs}">burdens and risks</a> no template can be generated.'
       findingText:
         title: 'Information about incidental findings/suspicions:'
@@ -3777,7 +3781,7 @@ completeForm:
     hint: 'If a detail in the automatically generated documents is incorrect because a specific aspect of your research project is not covered by the templates, please contact the <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool support</a>.'
     notes: 'If further notifications to {committeeAcc} are necessary, please enter them here. Please do <span class="font-bold">not</span> write any further accompanying text apart from this application form.'
   bias:
-    title: >- # TODO: add links for TUD, PHHD, PHT
+    title: >- # TODO: add links for TUD, PHHD
       Please check the {committeeType, select,
                           TUC   {<a href="https://www.tu-chemnitz.de/tu/ethik/mitglieder.php" target="_blank">current composition of {committeeGen}</a>}
                           EUB   {<a href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/personen/index.xml" target="_blank">current composition of {committeeGen}</a>}

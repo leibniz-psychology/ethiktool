@@ -9,7 +9,6 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
-use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -293,9 +292,6 @@ abstract class TypeAbstract extends AbstractType implements DataMapperInterface
                     break;
                 case 'textarea':
                     $classType = TextareaType::class;
-                    break;
-                case 'money': // currently only used once in compensation
-                    $classType = MoneyType::class;
             }
             if ($classType) {
                 $builder->add($name, $classType, array_merge(['empty_data' => ''],$addOptions,$options));

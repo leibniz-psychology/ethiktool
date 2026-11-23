@@ -95,7 +95,7 @@ class InformationController extends ControllerAbstract
         }
 
         $information = $this->createFormAndHandleRequest(InformationType::class,$this->xmlToArray($informationNode),$request,
-            [self::addresseeType => $addressee, self::dummyParams => ['isAttendance' => !$isInformationII && $addressee!==self::addresseeParticipants, 'isInformation' => !$isInformationII, self::reviewProcess => $this->getCurrentReviewProcess($appNode), 'isExaminedConsent' => array_key_exists(self::examinedConsentNode,$groupsArray[self::examinedPeopleNode] ?: [])],
+            [self::addresseeType => $addressee, self::dummyParams => ['isAttendance' => !$isInformationII && $addressee!==self::addresseeParticipants, 'isInformation' => !$isInformationII, self::reviewProcess => $session->get(self::reviewProcess), 'isExaminedConsent' => array_key_exists(self::examinedConsentNode,$groupsArray[self::examinedPeopleNode] ?: [])],
              self::addresseeString => $addresseeString,
              self::participantsString => $this->getAddresseeString($addressee,!$isInformationII,true, $isInformationII || $addressee===self::addresseeParticipants)]);
         if ($information->isSubmitted()) {

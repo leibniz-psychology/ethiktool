@@ -105,7 +105,7 @@ class BurdensRisksType extends TypeAbstract
                 $tempArray = [$type.'Type' => $selections];
                 $isRisks = $type===self::risksNode;
                 if ($selections!==[] && !array_key_exists('no'.ucfirst($type),$selections)) { // at least one option except "no" was selected
-                    $isNotOnlyFinding = !$isRisks || !(count($selections)===1 && array_key_exists('risksFinding',$selections));
+                    $isNotOnlyFinding = !$isRisks || $this->checkOnlyFinding($selections);
                     if ($isNotOnlyFinding) {
                         $tempArray[self::descriptionNode] = $forms[$type.self::descriptionCap]->getData(); // description
                     }
@@ -113,7 +113,7 @@ class BurdensRisksType extends TypeAbstract
                         $tempArray[self::burdensEveryday] = $forms[self::burdensEveryday]->getData(); // burdens everyday
                     } elseif ($isRisks) {
                         // finding
-                        if (array_key_exists('risksFinding',$selections)) { // at least one of the finding options was selected
+                        if (array_key_exists(self::risksFinding,$selections)) { // at least one of the finding options was selected
                             $findingArray = [self::descriptionNode => $forms[self::descriptionNode]->getData()]; // finding description
                             $tempVal = $forms[self::informingNode]->getData(); // informing
                             $informingArray = [self::chosen => $tempVal];

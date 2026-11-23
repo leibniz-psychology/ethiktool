@@ -3,7 +3,7 @@ import {setElementVisibility, getSelected, setHint} from "../multiFunction";
 
 export default class extends Controller {
 
-    static targets = ['moneyMiddle','moneyEndSpecific','moneyValue','moneyAmountReal','hoursAmountFlat','hoursValueDiv','hoursValue','hoursEndDefault','hoursEndSpecific','moneyFurther','compensationHint','compensationDiv','textInput'];
+    static targets = ['moneyMiddle','moneyEndSpecific','moneyEndDefault','moneyValue','moneyAmountReal','hoursAmountFlat','hoursValueDiv','hoursValue','hoursEndDefault','hoursEndSpecific','moneyFurther','compensationHint','compensationDiv','textInput'];
 
     static values = {
         compensationTypes: Array, // without 'no compensation'
@@ -41,12 +41,18 @@ export default class extends Controller {
                             setElementVisibility(this.moneyFurtherTarget, isChecked);
                             setElementVisibility(this.moneyMiddleTarget, isChecked); // text between label and spinner
                             setElementVisibility(this.moneyValueTarget, isChecked);
-                            setElementVisibility(this.moneyEndSpecificTarget, this.moneyAmountRealTarget.checked);  // text between currency symbol and full stop
+                            let isSpecific = this.moneyAmountRealTarget.checked;
+                            setElementVisibility(this.moneyEndSpecificTarget, isSpecific);  // text after spinner
+                            setElementVisibility(this.moneyEndDefaultTarget, !isSpecific); // alternative text after spinner; also shown if no amount selection is made
                         } else {
                             setElementVisibility(this.hoursValueDivTarget, this.hoursAmountFlatTarget.checked, 2);
                             let isOneHour = this.hoursValueTarget.value==='1';
                             setElementVisibility(this.hoursEndDefaultTarget, !isOneHour);
                             setElementVisibility(this.hoursEndSpecificTarget, isOneHour);
+                        }
+                        let target = isMoney ? this.moneyValueTarget.firstElementChild.firstElementChild : this.hoursValueTarget;
+                        if (target.value!=='' && parseFloat(target.value)<=0) { // technical min is 0
+                            target.value = 0.01;
                         }
                     }
                 }

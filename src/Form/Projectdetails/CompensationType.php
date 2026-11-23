@@ -47,7 +47,7 @@ class CompensationType extends TypeAbstract
         $this->addRadioGroup($builder, 'lotterydeliver'.self::descriptionCap, self::lotteryDeliverTypes); // deliver types for lottery
         $this->addRadioGroup($builder, 'voucherdeliver'.self::descriptionCap, self::voucherDeliverTypes, textName: self::awardingOtherDescription, textHint: $awardingPrefix.self::compensationOther.'.'.self::textHint); // deliver types for voucher and description of other type
         foreach ([self::compensationMoney, self::compensationHours] as $type) {
-            $this->addFormElement($builder, $type.self::valueSuffix, $type===self::compensationMoney ? 'money' : 'text', $typesPrefix.$type.'EndDefault');
+            $this->addFormElement($builder, $type.self::valueSuffix, 'spinner', $typesPrefix.$type.'EndDefault', ['min' => 0, 'max' => 99999]); // set min to 0 to set value to 1 if arrow up is clicked/pressed if no input was made
             $this->addRadioGroup($builder, $type.self::amountSuffix, self::valueTypes);
         }
         // terminate

@@ -383,6 +383,8 @@ class ParticipationController extends PDFAbstract
                         $isInformation = in_array($information, self::prePostArray,true);
                         $isMissingInformation = false; // gets true if either pre or post information was not answered yet
                         $privacyArray = $measureTimePoint[self::privacyNode] ?? [];
+                        $consentHeading = $this->addHeadingLink($consentPrefix.'title', $translationParams, self::consentNode);
+                        $privacyHeading = $this->addHeadingLink($privacyPrefix.'title');
                         if ($hasDocs && $isInformation) {
                             // contributors
                             $pageArray = $measureTimePoint[self::contributorNode];
@@ -856,14 +858,12 @@ class ParticipationController extends PDFAbstract
                             $this->addParagraph('contact', $this->translateStringPDF($participationPrefix.'contact', $translationParams), addFragment: $isMultiple);
 
                             // consent -> one array containing all the information needed for the consent because it may be a separate document
-                            $consentHeading = '';
                             $optionalConsent = []; // consent for finding or personalKeep if informing/keep is optional
                             $obligatoryConsent = []; // consent for finding or personalKeep if informing/keep is obligatory
                             $dataSpecialParam = ['isDataSpecial' => $this->getStringFromBool($isDataSpecial)];
                             $consentHint = ''; // hint if consent is not given by signing
                             if ($isConsent) { // consent is given
                                 self::$linkedPage = self::consentNode;
-                                $consentHeading = $this->addHeadingLink($consentPrefix.'title', $translationParams, self::consentNode);
                                 $translationParams['informationType'] = $informationType;
                                 $consent = [$this->translateStringPDF($consentPrefix.'start', array_merge($translationParams, $terminateConsParam, $voluntaryParams))];
                                 $consent[] = $this->translateStringPDF($consentPrefix.'personal', array_merge($translationParams, $dataSpecialParam, ['dataSpecial' => $this->replaceDummyString($dataResearchSpecialTrans), 'contributors' => $this->replaceDummyString($contributorsData, replace: 'or')]));
@@ -1153,7 +1153,7 @@ class ParticipationController extends PDFAbstract
                                 'personal' => $personal,
                                 self::createNode => $privacyCreate,
                                 'data' => $contributorsDataContact,
-                                'privacyHeading' => $this->addHeadingLink($privacyPrefix.'title'),
+                                'privacyHeading' => $privacyHeading,
                                 self::committeeParams => $committeeParam]);
                             if ($informing==='consent') { // finding consent is optional -> after the optional privacy consents
                                 $optionalConsent[] = $this->translateStringPDF($participationConsentPrefix.self::findingNode,$translationSaveParam);
@@ -1161,7 +1161,7 @@ class ParticipationController extends PDFAbstract
                                 $obligatoryConsent[] = $this->translateStringPDF($obligatoryTypesPrefix.self::findingNode,$translationSaveParam);
                             }
                             self::$linkedPage = self::informationNode;
-                            $participationHeading = $this->addHeadingLink($participationPrefix.'title');
+                            $participationHeading = $this->addHeadingLink($participationPrefix.'title', $addresseeParam);
                             // create string for header containing the project title and eventually the level IDs
                             $levelIDs = [];
                             $tempPrefix = 'projectdetails.headings.';
@@ -1195,13 +1195,16 @@ class ParticipationController extends PDFAbstract
                             $tempParams = array_merge($parameters, $savePDFstringParam);
                             if (!$isShortService || $information!==self::noPost) {
                                 $noInformationSentence = $this->translateStringPDF($noInformationPrefix.($isMissingInformation ? 'informationMissing' : self::informationNode), $tempParams);
+                                $noInformationEnd = $this->translateStringPDF($noInformationPrefix.'end', ['isInformation' => $this->getStringFromBool(!$isMissingInformation)]);
                                 if (!$isShortService) {
                                     $noDocStart .= ' '.($hasDocs ? $noInformationSentence : $this->translateStringPDF($noInformationPrefix.($isShortChoose
                                                 ? self::reviewProcessShort
                                                 : ($isBegun
                                                     ? self::projectStart
                                                     : ($isRequested ? self::funding : self::reviewProcessShort))), array_merge($tempParams, ['informationSentence' => $noInformationSentence])));
-                                    $noDocStart .= $this->translateStringPDF($noInformationPrefix.'end', ['isInformation' => $this->getStringFromBool(!$isMissingInformation)]);
+                                    $noDocStart .= $noInformationEnd;
+                                } elseif (!(self::$isCompleteForm && self::$savePDF)) {
+                                    $noDocStart .= ' '.$noInformationSentence.$noInformationEnd;
                                 }
                             }
                             $noDocStart .= "\n\n";
@@ -1277,7 +1280,7 @@ class ParticipationController extends PDFAbstract
                                     self::$linkedPage = self::consentNode;
                                     $curHtml .= $this->renderView('PDF/_participationConsent.html.twig', array_merge($parameters, ['hint' => $isPreviewNotComplete ? $this->translateStringPDF($consentPrefix.'hint',$committeeParam) : '']));
                                 } elseif ($consentType===self::voluntaryConsentNo) {
-                                    $curHtml .= $this->renderView(self::intermediateDocument, array_merge($parameters, [self::content => $this->translateStringPDF($consentPrefix.'noConsent', array_merge($translationParams, $noConsentParams, $isFullParam))]));
+                                    $curHtml .= $this->renderView(self::intermediateDocument, array_merge($parameters, [self::content => $this->translateStringPDF($consentPrefix.'noConsent', array_merge($translationParams, $noConsentParams, $isFullParam)), 'heading' => $consentHeading]));
                                 }
                                 // data privacy
                                 if (!$isMissingInformation) {
@@ -1285,7 +1288,7 @@ class ParticipationController extends PDFAbstract
                                         self::$linkedPage = self::privacyNode;
                                         $curHtml .= $this->renderView('PDF/_dataPrivacy.html.twig', array_merge($parameters,['hint' => $isPreviewNotComplete ? $this->translateStringPDF($privacyPrefix.'hint',$committeeParam) : '']));
                                     } elseif ($personal==='anonymous' && (!self::$isCompleteForm || self::$markInput) || $isSeparateLater) {
-                                        $curHtml .= $this->renderView(self::intermediateDocument, array_merge($parameters, [self::content => $this->translateStringPDF($customPrefix.self::privacyNode, $translationParams)]));
+                                        $curHtml .= $this->renderView(self::intermediateDocument, array_merge($parameters, [self::content => $this->translateStringPDF($customPrefix.self::privacyNode.'.text', $translationParams), 'heading' => $privacyHeading]));
                                     }
                                 }
                                 // complete post information
@@ -1342,8 +1345,9 @@ class ParticipationController extends PDFAbstract
                                 $hasCustom = $hasCustomPDF[$custom];
                                 if ($hasCustom && (in_array($reviewProcess,self::reviewTypesPDF[$custom]) && ($custom!=='begun' || $isInformation) || $isInformationII || $custom===self::dataSetNode) || $isInformationII && $hasInformationII) {
                                     $content = '';
+                                    $curCustomPrefix = $customPrefix.$custom.'.';
                                     if (!$isInformationII || $hasCustomPDF[self::informationIINode]) {
-                                        $content = $this->translateStringPDF($customPrefix.$custom,$customParams);
+                                        $content = $this->translateStringPDF($curCustomPrefix.'text',$customParams);
                                     } elseif ($hasInformationII) { // informationII is active, but no custom PDF needs to be added
                                         $tempPrefix = $noInformationPrefix.self::informationIINode.'.';
                                         $tempVal = '';
@@ -1354,7 +1358,7 @@ class ParticipationController extends PDFAbstract
                                     }
                                     if ($content!=='') {
                                         $customValues[] = $custom;
-                                        $customHtml = $this->renderView(self::intermediateDocument,array_merge($parameters ?? [],[self::content => $content]));
+                                        $customHtml = $this->renderView(self::intermediateDocument,array_merge($parameters ?? [],[self::content => $content, 'heading' => $this->translateStringPDF($curCustomPrefix.'title',$customParams)]));
                                         $this->generatePDF($session,$customHtml,$this->concatIDs($ids,'participation',$custom));
                                     }
                                 }

@@ -594,7 +594,7 @@ export default class extends Controller {
                 });
                 inputField.addEventListener('focusout',async (event) => {
                     let value = inputField.value;
-                    let isInt = inputField.step%2===0;
+                    let isInt = !inputField.hasAttribute('float');
                     value = isInt ? parseInt(value) : parseFloat(value);
                     let min = inputField.min;
                     min = isInt ? parseInt(min) : parseFloat(min);
@@ -605,7 +605,7 @@ export default class extends Controller {
                         value = isGreaterThanMax ? max : min;
                     }
                     value = !isNaN(value) ? value : ''
-                    inputField.value = value!=='' ? Math.floor(value) : ''; // prevent decimals
+                    inputField.value = value!=='' ? (isInt ? Math.floor(value) : value) : ''; // prevent decimals if only integers are allowed
                     if (value!==this.spinnerVal) {
                         this.spinnerVal = '';
                         await this.submitForm(event);

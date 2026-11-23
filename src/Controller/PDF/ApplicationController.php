@@ -1057,7 +1057,8 @@ class ApplicationController extends PDFAbstract
             if (self::$savePDF && self::$isCompleteForm) {
                 $this->generatePDF($session,$this->renderView('PDF/_application.html.twig', array_merge($renderParameters,['singleDocsHint' => $this->translateStringPDF('singleDocuments.application',array_merge($isAllowedParam,['isSingleDocs' => 'false', 'isComplete' => 'true']))])),'applicationSingleDocs'); // add hint also in single docs of complete form
                 if ($isOtherVote) {
-                    $htmlWithVotes .= $this->renderView('PDF/_intermediateDocument.html.twig', array_merge($committeeParam,['savePDF' => self::$savePDF, self::content => $this->translateStringPDF($projectdetailsPrefix.'custom.'.self::voteNode)]));
+                    $tempPrefix = $projectdetailsPrefix.'custom.'.self::voteNode.'.';
+                    $htmlWithVotes .= $this->renderView('PDF/_intermediateDocument.html.twig', array_merge($committeeParam,['savePDF' => self::$savePDF, self::content => $this->translateStringPDF($tempPrefix.'text'), 'heading' => $this->translateStringPDF($tempPrefix.'title')]));
                 }
             }
             $session->set('pdfApplication', $html);

@@ -412,27 +412,50 @@ projectdetails:
       {numLevels, plural,
         =0    {}
         other { für {levelNames}}}
-    votes: 'Dieses Forschungsvorhaben wurde schon einmal von einer anderen Ethikkommission begutachtet. Auf der/den nächsten Seite(n) folgt das Ergebnisschreiben der anderen Ethikkommission oder eine von der antragstellenden Person erstellte PDF-Datei mit näheren Erläuterungen.'
-    dataSet: 'Auf der/den nächsten Seite(n) finden sich das Aufklärungs- und Einwilligungsschreiben für die Gewinnung der ursprünglichen Forschungsdaten, die hier nachgenutzt/reanalysiert werden sollen.'
-    legitimization: 'Auf der/den nächsten Seite(n) finden sich das Aufklärungs- und Einwilligungsschreiben für die <span class="noWrap">Nachnutzung/Reanalyse</span> der Daten.'
-    begun: >-
-      Das Forschungsprojekt hat bereits begonnen. Auf der/den nächsten Seite(n) finden sich die verwendeten Teilnahmedokumente für die {addressee, select,
-                  children {Erziehungsberechtigten}
-                  wards    {gesetzlichen Vertretungspersonen}
-                  other    {Teilnehmenden}}{levelNamesString}. Sie sollen folgende Abschnitte enthalten: {customBegun}.
-    information: >-
-      Auf der/den nächsten Seite(n) finden sich die übersetzten Teilnahmedokumente{addressee, select,
-                                                                                    children { für die Erziehungsberechtigten}
-                                                                                    wards    { für die gesetzlichen Vertretungspersonen}
-                                                                                    other    {}}{levelNamesString}. Diese sind in folgende Sprache(n) übersetzt: {documentTranslation}.
-    informationII: >- # other addressee is wards
-      Die Teilnahmedokumente für die {addressee, select,
-                                        children {Kinder}
-                                        other    {betreuten Personen}} {numLevels, plural,
-                                                                          =0    {}
-                                                                          other {({levelNames})}} erfordern eine an die Zielgruppe angepasste Darstellung und können daher nicht automatisch aus dem Ethiktool heraus erstellt werden. Auf der/den nächsten Seite(n) folgt eine von der antragstellenden Person erstellte PDF-Datei, die sich direkt an die {addressee, select,
-            children {Kinder}
-            other    {betreuten Personen}} richtet und folgende Abschnitte enthalten soll: {customInformationII}.
+    votes:
+      title: 'Frühere Ethikvoten'
+      text: 'Dieses Forschungsvorhaben wurde schon einmal von einer anderen Ethikkommission begutachtet. Auf der/den nächsten Seite(n) folgt das Ergebnisschreiben der anderen Ethikkommission oder eine von der antragstellenden Person erstellte PDF-Datei mit näheren Erläuterungen.'
+    dataSet:
+      title: 'Teilnahmedokumente für ursprüngliche Datenerhebung'
+      text: 'Auf der/den nächsten Seite(n) finden sich das Aufklärungs- und Einwilligungsschreiben für die Gewinnung der ursprünglichen Forschungsdaten, die hier nachgenutzt/reanalysiert werden sollen.'
+    legitimization:
+      title: 'Aufklärung und Einwilligung für Daten-Reanalyse'
+      text: 'Auf der/den nächsten Seite(n) finden sich das Aufklärungs- und Einwilligungsschreiben für die <span class="noWrap">Nachnutzung/Reanalyse</span> der Daten.'
+    begun:
+      title: >-
+        Teilnahmedokumente {addressee, select,
+                              children {für Erziehungsberechtigte}
+                              wards    {für gesetzliche Vertretungspersonen}
+                              other    {}}
+      text: >-
+        Das Forschungsprojekt hat bereits begonnen. Auf der/den nächsten Seite(n) finden sich die verwendeten Teilnahmedokumente für die {addressee, select,
+                    children {Erziehungsberechtigten}
+                    wards    {gesetzlichen Vertretungspersonen}
+                    other    {Teilnehmenden}}{levelNamesString}. Sie sollen folgende Abschnitte enthalten: {customBegun}.
+    information:
+      title: >-
+        Übersetzte Teilnahmedokumente {addressee, select,
+                                        children {für Erziehungsberechtigte}
+                                        wards    {für gesetzliche Vertretungspersonen}
+                                        other    {}}
+      text: >-
+        Auf der/den nächsten Seite(n) finden sich die übersetzten Teilnahmedokumente{addressee, select,
+                                                                                      children { für die Erziehungsberechtigten}
+                                                                                      wards    { für die gesetzlichen Vertretungspersonen}
+                                                                                      other    {}}{levelNamesString}. Diese sind in folgende Sprache(n) übersetzt: {documentTranslation}.
+    informationII: # other addressee is wards
+      title: >-
+        Teilnahmedokumente für {addressee, select,
+                                  children {Kinder}
+                                  other    {betreute Personen}}
+      text: >-
+        Die Teilnahmedokumente für die {addressee, select,
+                                          children {Kinder}
+                                          other    {betreuten Personen}} {numLevels, plural,
+                                                                            =0    {}
+                                                                            other {({levelNames})}} erfordern eine an die Zielgruppe angepasste Darstellung und können daher nicht automatisch aus dem Ethiktool heraus erstellt werden. Auf der/den nächsten Seite(n) folgt eine von der antragstellenden Person erstellte PDF-Datei, die sich direkt an die {addressee, select,
+              children {Kinder}
+              other    {betreuten Personen}} richtet und folgende Abschnitte enthalten soll: {customInformationII}.
     intermediate:
       information: >-
         {information, select,
@@ -447,32 +470,40 @@ projectdetails:
         {personal, select,
           personal  {}
           other     {ggf. }} Anlage zur Verarbeitung personenbezogener Daten
-    measures: 'Auf der/den nächsten Seite(n) finden sich ergänzende Materialien zu den Erhebungsmethoden{levelNamesString}.'
-    interventions: 'Auf der/den nächsten Seite(n) finden sich ergänzende Materialien zu den Maßnahmen{levelNamesString}.'
-    otherSources: 'Auf der/den nächsten Seite(n) finden sich ergänzende Materialien zu den hinzugezogenen Daten anderer Stellen{levelNamesString}.'
-    dataPrivacy: >-
-      {create, select,
-        separate      {Die Datenschutzerklärung {levelNamesString} wurde selbst erstellt. {verification, select,
-                                                                        verified   {Sie ist durch die zuständige Datenschutzstelle geprüft und genehmigt worden.}
-                                                                        unverified {Sie ist bislang nicht durch die zuständige Datenschutzstelle genehmigt worden.}
-                                                                        other      {}} Die Datenschutzerklärung findet sich (ggf. inkl. Einwilligungserklärung) auf der/den nächsten Seite(n).}
-        anonymous     {In der Studie werden - {savePDF, select,
-                                    true  {nach Einschätzung der zuständigen Datenschutzstelle}
-                                    other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#create" data-base-route-i-ds-param="{routeIDs}">nach Einschätzung der zuständigen Datenschutzstelle</a>}} - nur anonyme Daten verarbeitet. Die Erstellung einer Datenschutzerklärung {levelNamesString} ist daher nicht notwendig.}
-        separateLater {Gemäß der {savePDF, select,
-                                    true  {Angaben im Ethiktool}
-                                    other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#create" data-base-route-i-ds-param="{routeIDs}">Angaben im Ethiktool</a>}} erfolgt die detaillierte Klärung der Datenverarbeitung zu einem späteren Zeitpunkt. Daher wurde vom Ethiktool keine Datenschutzerklärung {levelNamesString} erstellt.}
-        other         {{personal, select,
-                          anonymous {Gemäß der {savePDF, select,
-                                                  true  {Angaben im Ethiktool}
-                                                  other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy" data-base-route-i-ds-param="{routeIDs}">Angaben im Ethiktool</a>}} werden nur anonyme Daten verarbeitet. Die Erstellung einer Datenschutzerklärung {levelNamesString} ist daher nicht notwendig.}
-                          other     {Aufgrund von folgenden Besonderheiten im Umgang mit dem Daten (gemäß Angaben im Ethiktool) kann die Datenschutzerklärung {levelNamesString} nicht mit dem Ethiktool erstellt werden:
-                            {createOther} {addOwn, select,
-                                            true  {Daher wurde die Datenschutzerklärung selbst erstellt. {verification, select,
-                                                        verified   {Sie ist durch die zuständige Datenschutzstelle geprüft und genehmigt worden.}
-                                                        unverified {Sie ist bislang nicht durch die zuständige Datenschutzstelle genehmigt worden.}
-                                                        other      {}} Die Datenschutzerklärung findet sich (ggf. inkl. Einwilligungserklärung) auf der/den nächsten Seite/n.}
-                                            other {Die Datenschutzerklärung muss noch erstellt und durch die zuständige Datenschutzstelle genehmigt werden.}}}}}}
+    measures:
+      title: 'Ergänzende Materialien zu Erhebungsmethoden'
+      text: 'Auf der/den nächsten Seite(n) finden sich ergänzende Materialien zu den Erhebungsmethoden{levelNamesString}.'
+    interventions:
+      title: 'Ergänzende Materialien zu Maßnahmen'
+      text: 'Auf der/den nächsten Seite(n) finden sich ergänzende Materialien zu den Maßnahmen{levelNamesString}.'
+    otherSources:
+      title: 'Ergänzende Materialien zu hinzugezogenen Daten'
+      text: 'Auf der/den nächsten Seite(n) finden sich ergänzende Materialien zu den hinzugezogenen Daten anderer Stellen{levelNamesString}.'
+    dataPrivacy:
+      title: 'Datenschutzerklärung'
+      text: >-
+        {create, select,
+          separate      {Die Datenschutzerklärung {levelNamesString} wurde selbst erstellt. {verification, select,
+                                                                          verified   {Sie ist durch die zuständige Datenschutzstelle geprüft und genehmigt worden.}
+                                                                          unverified {Sie ist bislang nicht durch die zuständige Datenschutzstelle genehmigt worden.}
+                                                                          other      {}} Die Datenschutzerklärung findet sich (ggf. inkl. Einwilligungserklärung) auf der/den nächsten Seite(n).}
+          anonymous     {In der Studie werden - {savePDF, select,
+                                      true  {nach Einschätzung der zuständigen Datenschutzstelle}
+                                      other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#create" data-base-route-i-ds-param="{routeIDs}">nach Einschätzung der zuständigen Datenschutzstelle</a>}} - nur anonyme Daten verarbeitet. Die Erstellung einer Datenschutzerklärung {levelNamesString} ist daher nicht notwendig.}
+          separateLater {Gemäß der {savePDF, select,
+                                      true  {Angaben im Ethiktool}
+                                      other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#create" data-base-route-i-ds-param="{routeIDs}">Angaben im Ethiktool</a>}} erfolgt die detaillierte Klärung der Datenverarbeitung zu einem späteren Zeitpunkt. Daher wurde vom Ethiktool keine Datenschutzerklärung {levelNamesString} erstellt.}
+          other         {{personal, select,
+                            anonymous {Gemäß der {savePDF, select,
+                                                    true  {Angaben im Ethiktool}
+                                                    other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy" data-base-route-i-ds-param="{routeIDs}">Angaben im Ethiktool</a>}} werden nur anonyme Daten verarbeitet. Die Erstellung einer Datenschutzerklärung {levelNamesString} ist daher nicht notwendig.}
+                            other     {Aufgrund von folgenden Besonderheiten im Umgang mit dem Daten (gemäß Angaben im Ethiktool) kann die Datenschutzerklärung {levelNamesString} nicht mit dem Ethiktool erstellt werden:
+                              {createOther} {addOwn, select,
+                                              true  {Daher wurde die Datenschutzerklärung selbst erstellt. {verification, select,
+                                                          verified   {Sie ist durch die zuständige Datenschutzstelle geprüft und genehmigt worden.}
+                                                          unverified {Sie ist bislang nicht durch die zuständige Datenschutzstelle genehmigt worden.}
+                                                          other      {}} Die Datenschutzerklärung findet sich (ggf. inkl. Einwilligungserklärung) auf der/den nächsten Seite/n.}
+                                              other {Die Datenschutzerklärung muss noch erstellt und durch die zuständige Datenschutzstelle genehmigt werden.}}}}}}
     createOther:
       responsibility: 'Verantwortlich ist nicht allein {committeeLocation}.'
       transferOutside: 'Es werden personenbezogene Daten an Dritte außerhalb des EWR weitergegeben.'
@@ -741,7 +772,7 @@ participation:
     goals: 'Hintergrund und Zielsetzung der Studie'
     conflict: 'Mögliche Interessenkonflikte der Projektbeteiligten'
     procedure: 'Studienablauf'
-    informing: 'Zufallsbefunde'
+    informing: 'Zufallsbefunde/Verdachtsmomente'
     compensation: 'Aufwandsentschädigung'
     pro: 'Vor- und Nachteile der Teilnahme'
     criteria: 'Ein- und Ausschlusskriterien für die Teilnahme'
@@ -752,7 +783,11 @@ participation:
     contact: 'Ansprechpersonen für Rückfragen'
     terminateParticipants: 'Umgang mit den Daten bei vorzeitigem individuellem Abbruch der Studienteilnahme' # only for intermediate document
   noInformation:
-    title: 'Teilnahmedokumente'
+    title: >-
+      Teilnahmedokumente {addressee, select,
+                            children {für Erziehungsberechtigte}
+                            wards    {für gesetzliche Vertretungspersonen}
+                            other    {}}
     start: >-
       Das Ethiktool hat {levelNamesString} {isService, select,
                                               true  {für die Antragstellenden Teilnahmedokumente erstellt. Diese sind der zu begutachtenden Version jedoch nicht beigefügt, weil bei {committeeDat} für die Begutachtung von Kurzanträgen keine Vorlage von Teilnahmedokumenten vorgesehen ist. Folgende Informationen aus den Teilnahmedokumenten sind für die Begutachtung zu berücksichtigen:}
@@ -812,7 +847,11 @@ participation:
               true  {Folgende Informationen, die sonst in die Teilnahmedokumente übernommen worden wären, sind für die Begutachtung zu berücksichtigen:}
               other {}}
   projectTitle:
-  title: 'Studieninformation'
+  title: >-
+    Studieninformation {addressee, select,
+                          children {für Erziehungsberechtigte}
+                          wards    {für gesetzliche Vertretungspersonen}
+                          other    {}}
   intro:
     contributors:
       leader: >-

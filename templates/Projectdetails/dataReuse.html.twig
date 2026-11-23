@@ -5,9 +5,13 @@
     {% set translationPrefix, hasDissemination = 'projectdetails.pages.dataReuse.', content.disseminationOther is defined %}
     {# dissemination #}
     {% if hasDissemination %}
+        {% set anySelected = getAnySelected(content,disseminationTypes,'thesis') %}
+        {% set isThesis = anySelected[0] %}
         <div id="dissemination">
             {{ formRender.addHeading(translationPrefix~'dissemination.title') }}
-            {{ formRender.addCheckboxGroup(content,disseminationTypes,{'other': ['disseminationOther'], 'addDiv': ['']}) }}
+            <div class="MetaData-Widget" {{ stimulus_action('base','setMultiCheckbox','change',{'single': 'thesis', 'multiCheck': disseminationWoThesis}) }}>
+                {{ formRender.addCheckboxGroup(content,disseminationTypes,{'other': ['disseminationOther']}|merge(isThesis or anySelected[1] ? {'targets': isThesis ? disseminationWoThesis : ['thesis']} : {})) }}
+            </div>
         </div>
     {% endif %}
     {# confirm #}

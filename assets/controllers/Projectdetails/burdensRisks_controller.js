@@ -34,15 +34,15 @@ export default class extends Controller {
         if (type==='burdens' || isRisks) {
             let risksSelected = getSelected(params['risks']);
             let isAnyRisk = risksSelected[0];
+            let isNotOnlyFinding = isAnyRisk && !(risksSelected[1]===(2-(this.risksIncidentalTarget.checked ? 0 : 1)-(this.risksSuspicionTarget.checked ? 0 : 1)));
             // risks
             if (isRisks) {
-                let isNotOnlyFinding = isAnyRisk && !(risksSelected[1]===(2-(this.risksIncidentalTarget.checked ? 0 : 1)-(this.risksSuspicionTarget.checked ? 0 : 1)));
                 setElementVisibility('risksDescriptionDiv',isNotOnlyFinding);
                 setElementVisibility(this.risksOccurrenceTarget,isNotOnlyFinding);
             }
             // remove hint
             if (this.hasTextInputTarget) {
-                let visibility = (!getSelected(params['burdens'])[0] || !this.burdensEverydayYesTarget.checked) && !isAnyRisk;
+                let visibility = (!getSelected(params['burdens'])[0] || !this.burdensEverydayYesTarget.checked) && (!isAnyRisk || !isNotOnlyFinding);
                 for (let target of this.textInputTargets) {
                     setElementVisibility(target,visibility);
                 }

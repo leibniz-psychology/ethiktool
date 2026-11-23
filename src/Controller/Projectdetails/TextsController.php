@@ -26,7 +26,9 @@ class TextsController extends ControllerAbstract
         $burdensRisksArray = $measureArray[self::burdensRisksNode];
         $isBurdens = $this->getBurdensOrRisks($burdensRisksArray,self::burdensNode)[0];
         $isRisks = $this->getBurdensOrRisks($burdensRisksArray,self::risksNode)[0];
-        $hasTrigger = $isRisks && array_key_exists(self::risksTriggerNode,$burdensRisksArray[self::risksNode]);
+        $risksArray = $burdensRisksArray[self::risksNode];
+        $hasTrigger = $isRisks && array_key_exists(self::risksTriggerNode,$risksArray);
+        $isRisks = $isRisks && $this->checkOnlyFinding($risksArray[self::risksTypesNode]);
         $addresseeParam = [self::addressee => $this->getAddresseeFromRequest($request)];
         $compensation = $measureArray[self::compensationNode][self::compensationTypeNode];
         $information = $this->getInformationString($measureArray[self::informationNode]);

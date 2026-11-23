@@ -190,6 +190,8 @@ header: # alternative texts for logos
   update:
     before: 'In wenigen Minuten (montags gegen 8 Uhr) beginnt die wöchentliche Wartung des Ethiktools. Bitte speichern Sie Ihren Ethikantrag und setzen Sie ihn später fort.'
     during: 'Momentan findet die wöchentliche Wartung des Ethiktools statt. Bitte arbeiten Sie ab 8:30 Uhr an Ihrem Ethikantrag weiter.'
+    upgradeBefore: 'Am Dienstag, dem 24.11.2026, finden in der Zeit von 12:30 Uhr bis 16 Uhr (MESZ) Wartungsarbeiten am Server statt. In diesem Zeitraum kann es zu Einschränkungen der Erreichbarkeit des Ethiktools kommen.'
+    upgradeDuring: 'Momentan finden Wartungsarbeiten am Server statt (bis 16 Uhr MESZ). Es kann zu Einschränkungen der Erreichbarkeit des Ethiktools kommen. Bitte setzen Sie die Arbeit an Ihrem Ethikantrag später fort.'
 
 committee:
   committeeNom: >-
@@ -2008,8 +2010,8 @@ projectdetails:
         noCompensation: 'keine Aufwandsentschädigung.'
         money: 'eine finanzielle Aufwandsentschädigung'
         moneyMiddle: 'von'
-        moneyEndDefault: '.'
-        moneyEndSpecific: '/Stunde'
+        moneyEndDefault: '€.'
+        moneyEndSpecific: '€/Stunde.'
         hours: 'Versuchspersonenstunden'
         hoursEndDefault: 'VP-Stunden'
         hoursEndSpecific: 'VP-Stunde'
@@ -2134,16 +2136,16 @@ projectdetails:
       intro:
         title: 'Einleitung'
         headingHint: 'Einleitung der Studieninformation'
-        template: >- # other addressee is participant
-          Vielen Dank für Ihr Interesse an unserem Forschungsprojekt mit dem Titel „{projectTitle}“. Bitte lesen Sie die folgenden Informationen aufmerksam durch, bevor Sie Ihre Entscheidung zur {information, select,
-                                    post  {Verwendung {addressee, select,
-                                                        children {der Daten Ihres Kindes}
-                                                        wards    {der Daten der von Ihnen betreuten Person}
-                                                        other    {Ihrer Daten}} aus}
-                                    other {Teilnahme {addressee, select,
-                                                        children {Ihres Kindes}
-                                                        wards    {der von Ihnen betreuten Person}
-                                                        other    {}} an}} der Studie treffen.
+        template: >-
+          {information, select,
+            post  {{addressee, select,
+                      children {Ihr Kind hat unwissentlich an einer Studie unseres Forschungsprojekts mit dem Titel „{projectTitle}“ teilgenommen. Bitte lesen Sie die folgenden Informationen aufmerksam durch, um zu entscheiden, ob wir die Daten Ihres Kindes}
+                      wards    {Die von Ihnen betreute Person hat unwissentlich an einer Studie unseres Forschungsprojekts mit dem Titel „{projectTitle}“ teilgenommen. Bitte lesen Sie die folgenden Informationen aufmerksam durch, um zu entscheiden, ob wir die Daten der von Ihnen betreuten Person}
+                      other    {Sie haben unwissentlich an einer Studie unseres Forschungsprojekts mit dem Titel „{projectTitle}“ teilgenommen. Bitte lesen Sie die folgenden Informationen aufmerksam durch, um zu entscheiden, ob wir Ihre Daten}} verwenden dürfen. Vielen Dank für Ihr Interesse!}
+            other {Vielen Dank für Ihr Interesse an unserem Forschungsprojekt mit dem Titel „{projectTitle}“. Bitte lesen Sie die folgenden Informationen aufmerksam durch, bevor Sie Ihre Entscheidung zur Teilnahme {addressee, select,
+                                                                children {Ihres Kindes}
+                                                                wards    {der von Ihnen betreuten Person}
+                                                                other    {}} an der Studie treffen.}}
         noTemplate: >-
           Aufgrund der <a class="linkInternal" href="consent" data-action="base#setDummySubmit" data-base-url-param="app_consent#consent" data-base-route-i-ds-param="{routeIDs}">fehlenden Einwilligung</a> {addressee, select,
                                                                                 children {der Erziehungsberechtigten}
@@ -2196,7 +2198,9 @@ projectdetails:
           risks: >-
             Mit der Teilnahme {information, select,
                                 post  {waren}
-                                other {sind}} keine vorhersehbaren Nachteile oder Risiken verbunden.
+                                other {sind {isOnlyFinding, select,
+                                              true  {über das Auftreten von Zufallsbefunden/Verdachtsmomenten hinaus}
+                                              other {}}}} keine vorhersehbaren Nachteile oder Risiken verbunden.
           noTemplate: 'Aufgrund der Auswahl von <a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks" data-base-route-i-ds-param="{routeIDs}">Belastungen oder Risiken</a> kann keine Vorlage erstellt werden.'
       findingText:
         title: 'Information über Zufallsbefunde/Verdachtsmomente:'

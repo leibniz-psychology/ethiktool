@@ -214,7 +214,7 @@ class DataPrivacyController extends ControllerAbstract
             }
         } // if create node exists
 
-        $dataPrivacy = $this->createFormAndHandleRequest(DataPrivacyType::class,$this->xmlToArray($privacyNode),$request, $hasCreate ? [self::addresseeType => $addresseeType, self::dummyParams => ['isCompensationCode' => $this->checkCompensationAwarding($compensationArray), 'isOnline' => $isOnline]] : []);
+        $dataPrivacy = $this->createFormAndHandleRequest(DataPrivacyType::class,$this->xmlToArray($privacyNode),$request, $hasCreate ? [self::addresseeType => $addresseeType, self::dummyParams => ['isCompensationCode' => $this->checkCompensationAwarding($compensationArray), 'isOnline' => $isOnline, self::committeeType => $this->getCommitteeType($session)]] : []);
         if ($dataPrivacy->isSubmitted()) {
             $privacy = $this->getPrivacyReuse($this->getDataAndConvert($dataPrivacy, $privacyNode));
             if ($hasCreate) {

@@ -38,6 +38,7 @@ class DataReuseController extends ControllerAbstract
         $personalParamKeep = ['personal' => 'keep'];
         return $this->createFormAndHandleSubmit(DataReuseType::class, $request,[self::dataReuseNode],
             ['disseminationTypes' => self::disseminationTypes,
+             'disseminationWoThesis' => array_values(array_diff(self::disseminationTypes,[self::disseminationThesis])),
              'dataReuseHowHeading' => ['' => $this->translateString($dataReuseHowTitle,$parameters), self::personalKeepReuse => $this->translateString($dataReuseHowTitle,$personalParamKeep)],
              'dataReuseHint' => $this->translateString($translationPrefix.($isPurposeReuse ? self::dataReuseHowNode.'.hint' : self::dataReuseNode.'.hint.'.$parameters['personal']),['routeIDs' => $this->createRouteIDs([self::studyNode => $routeParams[self::studyID], self::groupNode => $routeParams[self::groupID], self::measureTimePointNode => $routeParams[self::measureID]])]),
              'dataReuseHowIconArray' => $dataReuseHowIconArray,

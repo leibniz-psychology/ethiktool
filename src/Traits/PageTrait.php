@@ -14,7 +14,7 @@ trait PageTrait
     use ReviewProcessTrait;
 
     protected const toolVersionAttr = 'toolVersion';
-    protected const toolVersion = '4.7.2';
+    protected const toolVersion = '4.8.0';
     public static TranslatorInterface $translator;
     /** @var string session key for the committee type */
     protected const committeeType = 'committeeType';
@@ -51,6 +51,7 @@ trait PageTrait
     protected const committeeTUC = 'TUC';
     protected const committeeTUD = 'TUD';
     protected const committeeBICC = 'BICC';
+    protected const committeePHT = 'PHT';
     protected const position = 'position';
     protected const positionsStudent = 'student'; // must equal one of the keys in $positions
     protected const positionsPhd = 'phd'; // must equal one of the keys in $positions
@@ -120,6 +121,15 @@ trait PageTrait
     protected function checkSupervisor(string $committeeType, ?string $position): bool
     {
         return in_array($committeeType,self::committeeSupervisor) && ($position===self::positionsStudent || in_array($committeeType,self::committeeSupervisorPhD) && $position===self::positionsPhd);
+    }
+
+    /** Checks if only finding is selected for risks.
+     * @param array $risks array containing the risks
+     * @return bool true if any risks is selected, but not only finding, false otherwise
+     */
+    protected function checkOnlyFinding(array $risks): bool
+    {
+        return count($risks)>1 || !array_key_exists(self::risksFinding,$risks);
     }
 
     /** Creates a string with concatenated IDs and underscores between them. Optionally the string can be prefixed or suffixed.

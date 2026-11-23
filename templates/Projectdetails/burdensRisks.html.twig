@@ -31,7 +31,7 @@
                 {# burdens everyday #}
                 <div class="mt-8" id="{{ everydayDiv }}" style="{{ visibility }}">
                     {{ formRender.renderButtons(everyday, {
-                        'stim': [burdensRisksController,'setRisksTextInputHint',textHintParams],
+                        'stim': [burdensRisksController,'setRisksTextInputHint',textHintParams|merge({'type': 'burdens'})],
                         'contTarget': ['burdensEveryday0',burdensRisksController,'burdensEverydayYes']}) }}
                 </div>
             {% endif %}
@@ -49,7 +49,7 @@
                 {% set addresseeStringParam = {'addressee': addresseeString} %}
                 <div class="mt-8" id="finding" style="{{ boolToDisplay(isIncidental or isSuspicion) }}">
                     {{ formRender.addHeading(tempPrefix~'title') }}
-                    {{ formRender.addTextfield(content.description) }}
+                    {{ formRender.addTextfield(content.description,{'noTopMargin': true}) }}
                     {# informing #}
                     {% set tempPrefix = tempPrefix~'informing.' %}
                     {{ formRender.renderButtons(informing,

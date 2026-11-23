@@ -412,27 +412,50 @@ projectdetails:
       {numLevels, plural,
         =0    {}
         other { for {levelNames}}}
-    votes: 'This research project has been reviewed by another ethics committee before. The following page(s) contain(s) the decision letter of the other ethics committee or a PDF file created by the applicant with further explanations.'
-    dataSet: 'The following page(s) contain(s) the information and consent form used for collecting the original data that shall be re-used/re-analyzed here.'
-    legitimization: 'The following page(s) contain(s) the information and consent form used for <span class="noWrap">data re-use/re-analysis.</span>'
-    begun: >-
-      The research project has already started. The following page(s) contain(s) the participant documents used for the {addressee, select,
-                  children {legal guardians}
-                  wards    {legal guardians}
-                  other    {participants}}{levelNamesString}. They shall contain the following parts: {customBegun}.
-    information: >-
-      The following page(s) contain(s) the translated participant documents{addressee, select,
-                                                                              children { for the legal guardians}
-                                                                              wards    { for the legal guardians}
-                                                                              other    {}}{levelNamesString}. These are translated into the following language(s): {documentTranslation}
-    informationII: >- # other addressee is wards
-      The wording of the participant documents for the {addressee, select,
-                                                            children  {children}
-                                                            other     {supervised individuals}} {numLevels, plural,
-                                                                                =0    {}
-                                                                                other {({levelNames})}} needs to be adapted to the target group and can therefore not be generated automatically by the Ethiktool. The following page(s) contain(s) a PDF file created by the applicant that is aimed directly at the {addressee, select,
-            children {children}
-            other    {supervised individuals}} and shall contain the following parts: {customInformationII}.
+    votes:
+      title: 'Prior ethics votes'
+      text: 'This research project has been reviewed by another ethics committee before. The following page(s) contain(s) the decision letter of the other ethics committee or a PDF file created by the applicant with further explanations.'
+    dataSet:
+      title: 'Participant documents for original data collection'
+      text: 'The following page(s) contain(s) the information and consent form used for collecting the original data that shall be re-used/re-analyzed here.'
+    legitimization:
+      title: 'Information and consent form for data re-analysis'
+      text: 'The following page(s) contain(s) the information and consent form used for <span class="noWrap">data re-use/re-analysis.</span>'
+    begun:
+      title: >-
+        Participant documents {addressee, select,
+                                children {for legal guardians}
+                                wards    {for legal guardians}
+                                other    {}}
+      text: >-
+        The research project has already started. The following page(s) contain(s) the participant documents used for the {addressee, select,
+                    children {legal guardians}
+                    wards    {legal guardians}
+                    other    {participants}}{levelNamesString}. They shall contain the following parts: {customBegun}.
+    information:
+      title: >-
+        Translated participant documents {addressee, select,
+                                            children {for legal guardians}
+                                            wards    {for legal guardians}
+                                            other    {}}
+      text: >-
+        The following page(s) contain(s) the translated participant documents{addressee, select,
+                                                                                children { for the legal guardians}
+                                                                                wards    { for the legal guardians}
+                                                                                other    {}}{levelNamesString}. These are translated into the following language(s): {documentTranslation}
+    informationII: # other addressee is wards
+      title: >-
+        Participant documents for {addressee, select,
+                                    children {children}
+                                    other    {supervised individuals}}
+      text: >-
+        The wording of the participant documents for the {addressee, select,
+                                                              children  {children}
+                                                              other     {supervised individuals}} {numLevels, plural,
+                                                                                  =0    {}
+                                                                                  other {({levelNames})}} needs to be adapted to the target group and can therefore not be generated automatically by the Ethiktool. The following page(s) contain(s) a PDF file created by the applicant that is aimed directly at the {addressee, select,
+              children {children}
+              other    {supervised individuals}} and shall contain the following parts: {customInformationII}.
     intermediate:
       information: >-
         {information, select,
@@ -447,32 +470,40 @@ projectdetails:
         annex on processing personal data{personal, select,
                                             personal {}
                                             other    { (if applicable)}}
-    measures: 'The following page(s) contain(s) supplementary materials on the data collection methods{levelNamesString}.'
-    interventions: 'The following page(s) contain(s) supplementary materials on the interventions/measures{levelNamesString}.'
-    otherSources: 'The following page(s) contain(s) supplementary materials on the data retrieval from other sources{levelNamesString}.'
-    dataPrivacy: >-
-      {create, select,
-        separate      {The data privacy statement {levelNamesString} was generated separately (i.e., outside of the Ethiktool). {verification, select,
-                                                                      verified   {It has been checked and approved by the responsible data protection authorities.}
-                                                                      unverified {It has not yet been approved by the responsible data protection authorities.}
-                                                                      other      {}} The data privacy statement can be found on the following page(s) (if applicable, including the consent form).}
-        anonymous     {According to the {savePDF, select,
-                                          true {judgment of the responsible data protection authorities}
-                                          other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#create" data-base-route-i-ds-param="{routeIDs}">judgment of the responsible data protection authorities</a>}}, the study includes only anonymous data. Therefore, a data privacy statement {levelNamesString} is not necessary.}
-        separateLater {According to the {savePDF, select,
-                                            true {selections made in the Ethiktool}
-                                            other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#create" data-base-route-i-ds-param="{routeIDs}">selections made in the Ethiktool</a>}}, the data processing aspects will be sorted out in detail at a later point in time. Therefore, the Ethiktool did not generate a data privacy statement{levelNamesString}.}
-        other         {{personal, select,
-                          anonymous {According to the {savePDF, select,
-                                                        true  {selections made in the Ethiktool}
-                                                        other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy" data-base-route-i-ds-param="{routeIDs}">selections made in the Ethiktool</a>}}, the study includes only anonymous data. Therefore, a data privacy statement {levelNamesString} is not necessary.}
-                          other     {Due to the following characteristics of data processing (according to the selections made in the Ethiktool), the data privacy statement {levelNamesString} cannot be generated with the Ethiktool:
-                            {createOther} {addOwn, select,
-                                            true  {Therefore, the data privacy statement was generated separately (i.e., outside of the Ethiktool). {verification, select,
-                                                                            verified   {It has been checked and approved by the responsible data protection authorities.}
-                                                                            unverified {It has not yet been approved by the responsible data protection authorities.}
-                                                                            other      {}} The data privacy statement can be found on the following page(s) (if applicable, including the consent form).}
-                                            other {The data privacy statement still has to be created and must receive approval by the responsible data protection authorities.}}}}}}
+    measures:
+      title: 'Supplementary material on data collection methods'
+      text: 'The following page(s) contain(s) supplementary materials on the data collection methods{levelNamesString}.'
+    interventions:
+      title: 'Supplementary material on interventions/measures'
+      text: 'The following page(s) contain(s) supplementary materials on the interventions/measures{levelNamesString}.'
+    otherSources:
+      title: 'Supplementary material on data retrieval from other sources'
+      text: 'The following page(s) contain(s) supplementary materials on the data retrieval from other sources{levelNamesString}.'
+    dataPrivacy:
+      title: 'Data privacy statement'
+      text: >-
+        {create, select,
+          separate      {The data privacy statement {levelNamesString} was generated separately (i.e., outside of the Ethiktool). {verification, select,
+                                                                        verified   {It has been checked and approved by the responsible data protection authorities.}
+                                                                        unverified {It has not yet been approved by the responsible data protection authorities.}
+                                                                        other      {}} The data privacy statement can be found on the following page(s) (if applicable, including the consent form).}
+          anonymous     {According to the {savePDF, select,
+                                            true {judgment of the responsible data protection authorities}
+                                            other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#create" data-base-route-i-ds-param="{routeIDs}">judgment of the responsible data protection authorities</a>}}, the study includes only anonymous data. Therefore, a data privacy statement {levelNamesString} is not necessary.}
+          separateLater {According to the {savePDF, select,
+                                              true {selections made in the Ethiktool}
+                                              other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#create" data-base-route-i-ds-param="{routeIDs}">selections made in the Ethiktool</a>}}, the data processing aspects will be sorted out in detail at a later point in time. Therefore, the Ethiktool did not generate a data privacy statement{levelNamesString}.}
+          other         {{personal, select,
+                            anonymous {According to the {savePDF, select,
+                                                          true  {selections made in the Ethiktool}
+                                                          other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy" data-base-route-i-ds-param="{routeIDs}">selections made in the Ethiktool</a>}}, the study includes only anonymous data. Therefore, a data privacy statement {levelNamesString} is not necessary.}
+                            other     {Due to the following characteristics of data processing (according to the selections made in the Ethiktool), the data privacy statement {levelNamesString} cannot be generated with the Ethiktool:
+                              {createOther} {addOwn, select,
+                                              true  {Therefore, the data privacy statement was generated separately (i.e., outside of the Ethiktool). {verification, select,
+                                                                              verified   {It has been checked and approved by the responsible data protection authorities.}
+                                                                              unverified {It has not yet been approved by the responsible data protection authorities.}
+                                                                              other      {}} The data privacy statement can be found on the following page(s) (if applicable, including the consent form).}
+                                              other {The data privacy statement still has to be created and must receive approval by the responsible data protection authorities.}}}}}}
     createOther:
       responsibility: '{committeeLocation} does not carry exclusive responsibility for processing the personal data according to EU-GDPR.'
       transferOutside: 'Personal data are transmitted to or shared with third parties outside the EAA.'
@@ -741,7 +772,7 @@ participation:
     goals: 'Introduction and aims of the study'
     conflict: 'Potential conflicts of interest by the project contributors'
     procedure: 'Study procedure'
-    informing: 'Incidental findings'
+    informing: 'Incidental findings/suspicions'
     compensation: 'Compensation'
     pro: 'Advantages and disadvantages of participation'
     criteria: 'Inclusion and exclusion criteria'
@@ -752,7 +783,11 @@ participation:
     contact: 'Contact persons for questions'
     terminateParticipants: 'Data handling in case of individual withdrawal from participation' # only for intermediate document
   noInformation:
-    title: 'Participant documents'
+    title: >- 
+      Participant documents {addressee, select,
+                              children {for legal guardians}
+                              wards    {for legal guardians}
+                              other    {}}
     start: >-
       The Ethiktool {isService, select,
                       true  {generated participant documents {levelNamesString} for the applicants. However, these are not included in the review version of the proposal because {committeeDat} does not include participant documents in their review of short proposals. The following information from the participant documents needs to be taken into account for review:}
@@ -812,7 +847,11 @@ participation:
               true  {The following information, which otherwise would have been transferred to the participant documents, needs to be taken into account for review:}
               other {}}
   projectTitle:
-  title: 'Study information sheet'
+  title: >- 
+    Study information sheet {addressee, select,
+                              children {for legal guardians}
+                              wards    {for legal guardians}
+                              other    {}}
   intro:
     contributors:
       leader: >-
@@ -1338,10 +1377,10 @@ dataPrivacy:
       UH1   {Compliance with data protection regulations lies in the responsibility of the project contributors and must be independently secured. The data protection team of University of Hildesheim is not responsible for the validity of the information.}
       UHS   {Compliance with data protection regulations lies in the responsibility of the project contributors and must be independently secured. The data protection team of University of Hildesheim is not responsible for the validity of the information.}
       other {}}
-  intro:
+  intro: >-
     Information on processing personal data within the {numStudies, plural,
-    =1    {study “{projectTitle}“}
-    other {research project “{projectTitle}“, study {studyID}}} (version of {curDate}).
+        =1    {study “{projectTitle}“}
+        other {research project “{projectTitle}“, study {studyID}}} (version of {curDate}).
     With this data privacy statement, {committeeLocation} fulfills its obligation to provide information according to article 13 and 14 of the European Union's General Data Protection regulation (EU-GDPR).
 
     Please refer to the definitions in article 4 EU-GDPR with respect to the terms used herein, such as “personal data“, “processing“, “data controller“, “third party“ etc.
