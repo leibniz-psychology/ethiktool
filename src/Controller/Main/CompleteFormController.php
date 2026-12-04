@@ -35,8 +35,16 @@ class CompleteFormController extends ControllerAbstract
         $parameters = $session->get(self::committeeParams);
         // check if any documents besides the form are created
         $anyDoc = 'false'; // translation parameters need to be strings and strval() converts booleans to '0' or '1'
-        $pdf = $this->xmlToArray($appDataNode->{self::voteNode})[self::otherVote][self::chosen]==='0' ? [self::voteNode => ''] : []; // indicates if self-written PDFs need to be added
-        [$tempArray,$names] = [[],[]]; // $names: all names of studies and groups -> studies: key 0: name, key 1: groups. Same for groups and measure time points
+        $pdf = []; // indicates if self-written PDFs need to be added
+        $icons = []; // same logic as $pdf, contains texts for the icons
+        $iconPrefix = 'completeForm.pdf.';
+        $otherVoteResult = $this->xmlToArray($appDataNode->{self::voteNode})[self::otherVote][self::otherVoteResult] ?? '';
+        if (in_array($otherVoteResult,['positive','negative'])) {
+            $tempPrefix = $iconPrefix.self::voteNode.'.';
+            $pdf[self::voteNode] = $this->translateString($tempPrefix.'text');
+            $icons[self::voteNode] = $this->translateString($tempPrefix.'icon', ['result' => $otherVoteResult]);
+        }
+        [$tempArray,$iconArray,$names] = [[],[],[]]; // $names: all names of studies and groups -> studies: key 0: name, key 1: groups. Same for groups and measure time points
         $studies = $this->addZeroIndex($this->xmlToArray($appNode->{self::projectdetailsNodeName})[self::studyNode]);
         $isMultiple = [self::studyNode => count($studies)>1,self::groupNode => false,self::measureTimePointNode => false]; // each value gets true if multiple studies, groups, or measure time points exist.
         $reviewProcess = $session->get(self::reviewProcess);
@@ -44,6 +52,8 @@ class CompleteFormController extends ControllerAbstract
         $isLegitimizationPDF = (!str_contains($reviewProcess,self::reviewProcessShort) || !in_array($parameters[self::committeeType],self::reviewShortChoose)) && !str_contains($reviewProcess,'Requested'); // neither short without review of participant documents nor requested
         $appTypeArray = $coreDataArray[self::applicationType];
         $references = array_key_exists(self::descriptionNode,$appTypeArray) ? [$appTypeArray[self::descriptionNode]] : []; // references if any re-used data was reviewed
+        $iconPrefix .= 'projectdetails.';
+        $committeeParams = $session->get(self::committeeParams);
         foreach ($studies as $studyID => $study) {
             $names[$studyID][0] = $study[self::nameNode];
             $groups = $this->addZeroIndex($study[self::groupNode]);
@@ -55,13 +65,18 @@ class CompleteFormController extends ControllerAbstract
                 foreach ($measureTimePoints as $measureID => $measureTimePoint) {
                     $names[$studyID][1][$groupID][1][$measureID] = [];
                     $pdfArray = [];
+                    $iconArrayTemp = [];
                     $dataSourceArray = $measureTimePoint[self::dataSourceNode];
                     if (array_key_exists(self::dataSetPDF, $dataSourceArray)) {
-                        $pdfArray[self::dataSetNode] = [];
+                        $tempPrefix = $iconPrefix.self::dataSetNode.'.';
+                        $pdfArray[self::dataSetNode] = $this->translateString($tempPrefix.'text');
+                        $iconArrayTemp[self::dataSetNode] = $this->translateString($tempPrefix.'icon');
                     }
                     $legitimizationArray = $dataSourceArray[self::legitimizationNode] ?? '';
                     if ($isLegitimizationPDF && $legitimizationArray!=='' && array_key_exists(self::legitimizationConsentNew,$legitimizationArray)) {
-                        $pdfArray[self::legitimizationNode] = [];
+                        $tempPrefix = $iconPrefix.self::legitimizationNode.'.';
+                        $pdfArray[self::legitimizationNode] = $this->translateString($tempPrefix.'text');
+                        $iconArrayTemp[self::legitimizationNode] = $this->translateString($tempPrefix.'icon');
                     }
                     $dataSourceCommitteeArray = $dataSourceArray[self::dataSourceVotesNode][self::dataSourceCommitteeNode] ?? [];
                     $tempVal = $dataSourceCommitteeArray[self::descriptionNode] ?? '';
@@ -74,7 +89,9 @@ class CompleteFormController extends ControllerAbstract
                         $isInformationII = $this->checkInformation($informationIIArray);
                         $addresseeParam = [self::addressee => $this->getAddressee($groupsArray)];
                         if ($isBegun) {
-                            $pdfArray['begun'] = $addresseeParam;
+                            $tempPrefix = $iconPrefix.'begun.';
+                            $pdfArray['begun'] = $this->translateString($tempPrefix.'text',$addresseeParam);
+                            $iconArrayTemp['begun'] = $this->translateString($tempPrefix.'icon',$addresseeParam);
                         }
                         $informationArray = $measureTimePoint[self::informationNode];
                         $isInformation = $this->checkInformation($informationArray);
@@ -83,38 +100,58 @@ class CompleteFormController extends ControllerAbstract
                             $anyDoc = 'true';
                         }
                         if ($this->getDocumentTranslation($informationArray)) {
-                            $pdfArray[self::informationNode] = [];
+                            $documentTranslationArray = $informationArray[self::documentTranslationNode][self::descriptionNode];
+                            $tempPrefix = $iconPrefix.self::informationNode.'.';
+                            $pdfArray[self::informationNode] = $this->translateString($tempPrefix.'text');
+                            $iconArrayTemp[self::informationNode] = $this->translateString($tempPrefix.'icon',array_merge($addresseeParam,['isEasy' => $this->getStringFromBool(array_key_exists(self::documentTranslationEasy,$documentTranslationArray)), 'isForeign' => $this->getStringFromBool(array_key_exists(self::documentTranslationOther,$documentTranslationArray))]));
                         }
                         if ($isInformationII) {
-                            $pdfArray[self::informationIINode] = array_merge($addresseeParam, [self::informationNode => $this->getInformationString($informationIIArray)]); // must be 'pre' or 'post' at this point
+                            $tempPrefix = $iconPrefix.self::informationIINode.'.';
+                            $tempParams = array_merge($addresseeParam, [self::informationIINode => $this->getInformationString($informationIIArray)]); // must be 'pre' or 'post' at this point
+                            $pdfArray[self::informationIINode] = $this->translateString($tempPrefix.'text',$tempParams);
+                            $iconArrayTemp[self::informationIINode] = $this->translateString($tempPrefix.'icon',$tempParams);
                         }
                         $measuresArray = $measureTimePoint[self::measuresNode];
                         foreach ([self::measuresNode, self::interventionsNode] as $type) {
                             if (array_key_exists($type.'PDF', $measuresArray)) {
-                                $pdfArray[$type] = [];
+                                $tempPrefix = $iconPrefix.$type.'.';
+                                $pdfArray[$type] = $this->translateString($tempPrefix.'text');
+                                $iconArrayTemp[$type] = $this->translateString($tempPrefix.'icon');
                             }
                         }
                         if (array_key_exists(self::otherSourcesPDF, $measuresArray[self::otherSourcesNode])) {
-                            $pdfArray[self::otherSourcesNode] = [];
+                            $tempPrefix = $iconPrefix.self::otherSourcesNode.'.';
+                            $pdfArray[self::otherSourcesNode] = $this->translateString($tempPrefix.'text');
+                            $iconArrayTemp[self::otherSourcesNode] = $this->translateString($tempPrefix.'icon');
                         }
                         $privacyArray = $measureTimePoint[self::privacyNode];
-                        if ($privacyArray!=='' && array_key_exists(self::createNode, $privacyArray) && ($privacyArray[self::createNode][self::chosen]===self::createSeparate || ($privacyArray[self::addOwnNode] ?? '')==='0')) {
-                            $pdfArray[self::privacyNode] = [];
+                        if ($privacyArray!=='' && array_key_exists(self::createNode,$privacyArray)) {
+                            $isSeparate = $privacyArray[self::createNode][self::chosen]===self::createSeparate;
+                            if ($isSeparate || ($privacyArray[self::addOwnNode] ?? '')==='0') {
+                                $tempPrefix = $iconPrefix.self::privacyNode.'.';
+                                $isResponsible = in_array($privacyArray[self::responsibilityNode] ?? '', self::responsibilityNotOwn);
+                                $isTransfer = ($privacyArray[self::transferOutsideNode] ?? '')==='yes';
+                                $pdfArray[self::privacyNode] = $this->translateString($tempPrefix.'text');
+                                $iconArrayTemp[self::privacyNode] = $this->translateString($tempPrefix.'icon', array_merge($committeeParams,['privacy' => $isSeparate ? self::createNode : (($isResponsible || $isTransfer ? 'other' : self::markingNode)), 'isResponsible' => $this->getStringFromBool($isResponsible), 'isTransfer' => $this->getStringFromBool($isTransfer)]));
+                            }
                         }
                         foreach (array_keys($pdfArray) as $key) {
                             if (!in_array($reviewProcess, self::reviewTypesPDF[$key]) || $key==='begun' && !$isInformation) { // add pdf only if applicable for the current review process and in case of 'fullBegun' if any information is given
                                 unset($pdfArray[$key]);
+                                unset($iconArrayTemp[$key]);
                             }
                         }
                     }
                     if ($pdfArray!==[]) {
                         $tempArray[$studyID][$groupID][$measureID] = $pdfArray;
+                        $iconArray[$studyID][$groupID][$measureID] = $iconArrayTemp;
                     }
                 }
             }
         }
         if ($tempArray!==[]) {
             $pdf['projectdetails'] = $tempArray;
+            $icons['projectdetails'] = $iconArray;
         }
         $references = array_unique($references);
         $completeFormArray = $this->xmlToArray($completeFormNode);
@@ -151,6 +188,7 @@ class CompleteFormController extends ControllerAbstract
                  'biasTitle' => $this->translateString($translationPrefix.'bias.title',$parameters),
                  'consentFurtherText' => $consentFurtherText,
                  'pdf' => $pdf,
+                 'icons' => $icons,
                  'names' => $names,
                  'isMultiple' => $isMultiple,
                  'finishText' => [$this->translateString($tempPrefix),$this->translateString($tempPrefix.'Missing'),$this->getFinishEndText($session,true,$this->checkSupervisor($committeeType,$position))],

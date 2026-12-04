@@ -2,7 +2,7 @@
 <html lang="{{ app.request.locale }}" spellcheck="true"> {# may already be set by the browser #}
     <head>
         <meta charset="UTF-8">
-        {% set pageTitle, transferInfo, transferData = pageTitle is not defined ? '' : 'pages.'~pageTitle, information is not defined or information in ['pre',''] ? ['info','pre'] : information is same as 'noPost' ? [''] : ['info','post'], information is not defined or information in ['pre','post',''] ? ['privacy'] : [''] %}
+        {% set pageTitle, transferInfo, transferData = pageTitle is not defined ? '' : 'pages.'~pageTitle, 'Begun' not in (reviewProcess ?? '') and 'Requested' not in (reviewProcess ?? '') and (information is not defined or information in ['pre','']) ? ['info','pre'] : 'Begun' in (reviewProcess ?? '') or 'Requested' in (reviewProcess ?? '') or information is same as 'noPost' ? [''] : ['info','post'], 'Begun' not in (reviewProcess ?? '') and 'Requested' not in (reviewProcess ?? '') and (information is not defined or information in ['pre','post','']) ? ['privacy'] : [''] %}
         {% include('_favico.html.twig') %}
         <title>{% block title %}{{ 'pages.tabName'|trans~(tabName is defined ? tabName : ((pageTitle is not same as '' ? pageTitle : 'pages.newForm')|trans)) }}{% endblock %}</title>
         {% block stylesheets %}

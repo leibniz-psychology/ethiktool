@@ -37,9 +37,7 @@
                         {% endif %}
                     {% endif %}
                 {% endfor %}
-                <div id="{{ type~'DescriptionDiv' }}" style="{{ boolToDisplay(visible) }}">
-                    {{ formRender.addTextfield(content[description],addresseeParamTextHint|merge(fontNormal)|merge({'hint': typePrefix~'textHint'})) }}
-                </div>
+                {{ formRender.addTextfield(content[description],addresseeParamTextHint|merge(fontNormal)|merge({'hint': typePrefix~'textHint', 'visibility': visible})) }}
                 {% if isClosedDependent %}
                     {% set tempPrefix = translationPrefix~'voluntary.voluntaryEnsure.' %}
                     <div class="mt-8" id="{{ ensureDiv }}" style="{{ boolToDisplay(anyYes) }}">

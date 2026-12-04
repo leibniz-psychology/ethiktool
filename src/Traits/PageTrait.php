@@ -13,71 +13,70 @@ trait PageTrait
 {
     use ReviewProcessTrait;
 
-    protected const toolVersionAttr = 'toolVersion';
-    protected const toolVersion = '4.8.0';
-    public static TranslatorInterface $translator;
+    protected const string toolVersionAttr = 'toolVersion';
+    protected const string toolVersion = '4.8.1';
+    protected TranslatorInterface $translator;
     /** @var string session key for the committee type */
-    protected const committeeType = 'committeeType';
+    protected const string committeeType = 'committeeType';
     /** @var string name of xml node for the committee */
-    protected const committee = 'committee';
+    protected const string committee = 'committee';
     /** @var string name of the variable for session, forms, and views containing all committee parameters for, e.g., translations */
-    protected const committeeParams = 'committeeParams';
+    protected const string committeeParams = 'committeeParams';
     /** @var string name of parameter indicating if current committee type is in beta status. */
-    protected const isCommitteeBeta = 'isCommitteeBeta';
+    protected const string isCommitteeBeta = 'isCommitteeBeta';
     /** @var array committee translation keys and values. Keys: headings for optgroups. values: key-value pairs of committees. keys: translation keys. values: either the value or an array if two or more institutions share the same committee. Each element in this array is again a key-value pair. */
-    protected const committeeTypes = ['newForm.committee.headings.use' => ['newForm.committee.types.TUC' => 'TUC', 'newForm.committee.types.EUB' => 'EUB', 'newForm.committee.types.UPB' => 'UPB', 'newForm.committee.types.UH1' => 'UH1', 'newForm.committee.types.PHT' => 'PHT', 'newForm.committee.types.BTU' => 'BTU'], 'newForm.committee.headings.beta' => ['newForm.committee.types.JGU' => 'JGU', 'newForm.committee.types.DLR' => 'DLR', 'newForm.committee.types.TUD' => 'TUD', 'newForm.committee.types.PHHDSRH' => ['newForm.committee.types.PHHD' => 'PHHD', 'newForm.committee.types.SRH' => 'SRH'], 'newForm.committee.types.BICC' => 'BICC', 'newForm.committee.types.HTW' => 'HTW', 'newForm.committee.types.OL' => ['newForm.committee.types.UOL' => 'UOL', 'newForm.committee.types.JHS' => 'JHS', 'newForm.committee.types.HZO' => 'HZO', 'newForm.committee.types.OFFIS' => 'OFFIS', 'newForm.committee.types.HIFMB' => 'HIFMB', 'newForm.committee.types.DLRO' => 'DLRO', 'newForm.committee.types.IDMT' => 'IDMT', 'newForm.committee.types.DFKIO' => 'DFKIO'], 'newForm.committee.types.UHS' => 'UHS'], 'newForm.committee.headings.test' => ['newForm.committee.types.testCommittee' => 'testCommittee']];
-    protected const committeeNoMedicine = ['BICC','PHT']; // committees with disabled medicine. Values must equal the values of $committeeTypes
+    protected const array committeeTypes = ['newForm.committee.headings.use' => ['newForm.committee.types.TUC' => 'TUC', 'newForm.committee.types.EUB' => 'EUB', 'newForm.committee.types.UPB' => 'UPB', 'newForm.committee.types.UH1' => 'UH1', 'newForm.committee.types.PHT' => 'PHT', 'newForm.committee.types.BTU' => 'BTU'], 'newForm.committee.headings.beta' => ['newForm.committee.types.JGU' => 'JGU', 'newForm.committee.types.DLR' => 'DLR', 'newForm.committee.types.TUD' => 'TUD', 'newForm.committee.types.PHHDSRH' => ['newForm.committee.types.PHHD' => 'PHHD', 'newForm.committee.types.SRH' => 'SRH'], 'newForm.committee.types.BICC' => 'BICC', 'newForm.committee.types.HTW' => 'HTW', 'newForm.committee.types.OL' => ['newForm.committee.types.UOL' => 'UOL', 'newForm.committee.types.JHS' => 'JHS', 'newForm.committee.types.HZO' => 'HZO', 'newForm.committee.types.OFFIS' => 'OFFIS', 'newForm.committee.types.HIFMB' => 'HIFMB', 'newForm.committee.types.DLRO' => 'DLRO', 'newForm.committee.types.IDMT' => 'IDMT', 'newForm.committee.types.DFKIO' => 'DFKIO'], 'newForm.committee.types.UHS' => 'UHS'], 'newForm.committee.headings.test' => ['newForm.committee.types.testCommittee' => 'testCommittee']];
+    protected const array committeeNoMedicine = ['BICC','PHT']; // committees with disabled medicine. Values must equal the values of $committeeTypes
 
     // constant variables
-    protected const passwordInput = 'passwordInput';
-    protected const requirements = 'requirements';
-    protected const technicalHint = 'technicalHint';
-    protected const committeeChange = 'committeeChange';
+    protected const string passwordInput = 'passwordInput';
+    protected const string requirements = 'requirements';
+    protected const string technicalHint = 'technicalHint';
+    protected const string committeeChange = 'committeeChange';
     /** Node name for nodes which indicate the selection of a radio button. */
-    protected const chosen = 'chosen'; // for nodes whose content indicates which answer was chosen, if any
-    protected const nameNode = 'name';
-    protected const descriptionNode = 'description'; // for nodes whose content is a description
-    protected const descriptionCap = 'Description';
-    protected const projectTitle = 'projectTitle';
-    protected const language = 'language'; // value needs to be the same as in ControllerAbstract
-    protected const choiceTextHint = 'multiple.choiceTextHint'; // dropdowns and above disabled text fields
-    protected const dummyParams = 'dummy'; // dummy key for parameter that is passed to the options array of the Form Builder
-    protected const structureDescription = 'structureDescription';
+    protected const string chosen = 'chosen'; // for nodes whose content indicates which answer was chosen, if any
+    protected const string nameNode = 'name';
+    protected const string descriptionNode = 'description'; // for nodes whose content is a description
+    protected const string descriptionCap = 'Description';
+    protected const string projectTitle = 'projectTitle';
+    protected const string choiceTextHint = 'multiple.choiceTextHint'; // dropdowns and above disabled text fields
+    protected const string dummyParams = 'dummy'; // dummy key for parameter that is passed to the options array of the Form Builder
+    protected const string structureDescription = 'structureDescription';
     // node names
-    protected const studyNode = 'study';
-    protected const groupNode = 'group';
-    protected const measureTimePointNode = 'measureTimePoint';
-    protected const committeeEUB = 'EUB';
-    protected const committeeTUC = 'TUC';
-    protected const committeeTUD = 'TUD';
-    protected const committeeBICC = 'BICC';
-    protected const committeePHT = 'PHT';
-    protected const position = 'position';
-    protected const positionsStudent = 'student'; // must equal one of the keys in $positions
-    protected const positionsPhd = 'phd'; // must equal one of the keys in $positions
-    protected const positionsStudentPhd = ['student','phd']; // values must equal the values of the preceding variables
-    protected const positionOther = 'positionOther'; // must equal one of the keys in $positions
-    protected const positionsTypes = ['professorship' => 'multiple.position.professorship', 'scientific' => 'multiple.position.scientific', 'phd' => 'multiple.position.phd', 'student' => 'multiple.position.student', 'positionOther' => 'multiple.position.positionOther'];
-    protected const applicantContributorsInfosTypes = ['name', 'institution', 'department', 'professorship', 'eMail', 'position', 'phone'];
-    protected const committeeNoProfessorship = ['PHT']; // committees where no professorship is asked
-    protected const institutionInfo = 'institution'; // must equal one value in $applicantContributorsInfosTypes
-    protected const department = 'department'; // must equal one value in $applicantContributorsInfosTypes
-    protected const professorship = 'professorship'; // must equal one value in $applicantContributorsInfosTypes
-    protected const institutionPosition = ['institution','position']; // values must equals the values in $applicantContributorsInfosTypes
-    protected const institutionTypes = ['institutionSame' => 'multiple.infos.institutionTypes.institutionSame', 'institutionOther' => 'multiple.infos.institutionTypes.institutionOther'];
-    protected const institutionSameOption = 'multiple.infos.institutionTypes.institutionSame'; // must equal one value in $institutionTypes
-    protected const institutionSame = 'institutionSame'; // must equal one key in $institutionTypes
-    protected const institutionOther = 'institutionOther'; // must equal one key in $institutionTypes
+    protected const string studyNode = 'study';
+    protected const string groupNode = 'group';
+    protected const string measureTimePointNode = 'measureTimePoint';
+    protected const string committeeEUB = 'EUB';
+    protected const string committeeTUC = 'TUC';
+    protected const string committeeTUD = 'TUD';
+    protected const string committeeBICC = 'BICC';
+    protected const string committeePHT = 'PHT';
+    protected const string position = 'position';
+    protected const string positionsStudent = 'student'; // must equal one of the keys in $positions
+    protected const string positionsPhd = 'phd'; // must equal one of the keys in $positions
+    protected const array positionsStudentPhd = ['student','phd']; // values must equal the values of the preceding variables
+    protected const string positionOther = 'positionOther'; // must equal one of the keys in $positions
+    protected const array positionsTypes = ['professorship' => 'multiple.position.professorship', 'scientific' => 'multiple.position.scientific', 'phd' => 'multiple.position.phd', 'student' => 'multiple.position.student', 'positionOther' => 'multiple.position.positionOther'];
+    protected const array applicantContributorsInfosTypes = ['name', 'institution', 'department', 'professorship', 'eMail', 'position', 'phone'];
+    protected const array committeeNoProfessorship = ['PHT']; // committees where no professorship is asked
+    protected const string institutionInfo = 'institution'; // must equal one value in $applicantContributorsInfosTypes
+    protected const string department = 'department'; // must equal one value in $applicantContributorsInfosTypes
+    protected const string professorship = 'professorship'; // must equal one value in $applicantContributorsInfosTypes
+    protected const array institutionPosition = ['institution','position']; // values must equals the values in $applicantContributorsInfosTypes
+    protected const array institutionTypes = ['institutionSame' => 'multiple.infos.institutionTypes.institutionSame', 'institutionOther' => 'multiple.infos.institutionTypes.institutionOther'];
+    protected const string institutionSameOption = 'multiple.infos.institutionTypes.institutionSame'; // must equal one value in $institutionTypes
+    protected const string institutionSame = 'institutionSame'; // must equal one key in $institutionTypes
+    protected const string institutionOther = 'institutionOther'; // must equal one key in $institutionTypes
     // contributor
-    protected const contributorNode = 'contributor';
-    protected const infosNode = 'infos';
-    protected const taskNode = 'tasks';
+    protected const string contributorNode = 'contributor';
+    protected const string infosNode = 'infos';
+    protected const string taskNode = 'tasks';
     // variables for adding hints that inputs on pages are going to be removed
-    private const pageNames = 'pageNames'; // key holding the page names with inputs
-    private const pageInputs = 'pageInputs'; // key holding the inputs that will be removed
+    private const string pageNames = 'pageNames'; // key holding the page names with inputs
+    private const string pageInputs = 'pageInputs'; // key holding the inputs that will be removed
     // session variables
-    protected const pdfParticipationArray = 'pdfParticipationArray'; // array of array with three elements containing the IDs of the participation documents to be created
-    protected const pdfParticipationCustom = 'pdfParticipationCustom'; // array with one sub-array for each study, group, and time point. Value for each time point is an array containing all values for which a custom pdf will be added
+    protected const string pdfParticipationArray = 'pdfParticipationArray'; // array of array with three elements containing the IDs of the participation documents to be created
+    protected const string pdfParticipationCustom = 'pdfParticipationCustom'; // array with one sub-array for each study, group, and time point. Value for each time point is an array containing all values for which a custom pdf will be added
 
     // functions
 
@@ -88,7 +87,7 @@ trait PageTrait
      */
     protected function getApplicantContributorsInfos(string $committeeType, bool $returnInfos = true): array
     {
-        return array_values(array_diff($returnInfos ? self::applicantContributorsInfosTypes : ['name', 'institution', 'department', 'professorship', 'eMail'],in_array($committeeType,self::committeeNoProfessorship) ? [self::professorship] : [])); // mandatory infos must equal values from ContributorsTrait->$applicantContributorsInfosTypes and in the translation file (multiple->infos)
+        return array_values(array_diff($returnInfos ? self::applicantContributorsInfosTypes : ['name', 'institution', 'department', 'professorship', 'eMail'],in_array($committeeType,self::committeeNoProfessorship, true) ? [self::professorship] : [])); // mandatory infos must equal values from ContributorsTrait->$applicantContributorsInfosTypes and in the translation file (multiple->infos)
     }
 
     /** Gets the committee type.
@@ -101,7 +100,7 @@ trait PageTrait
     }
 
     /** Creates an array containing all committees that are currently in beta.
-     * @return array beta committees
+     * @return array<int, string> beta committees
      */
     protected function getCommitteeTypesBeta(): array
     {
@@ -120,7 +119,7 @@ trait PageTrait
      */
     protected function checkSupervisor(string $committeeType, ?string $position): bool
     {
-        return in_array($committeeType,self::committeeSupervisor) && ($position===self::positionsStudent || in_array($committeeType,self::committeeSupervisorPhD) && $position===self::positionsPhd);
+        return in_array($committeeType,self::committeeSupervisor, true) && ($position===self::positionsStudent || in_array($committeeType,self::committeeSupervisorPhD) && $position===self::positionsPhd);
     }
 
     /** Checks if only finding is selected for risks.
@@ -306,7 +305,7 @@ trait PageTrait
      */
     protected function translateString(string $string, array $parameters = [], string $domain = 'messages'): string
     {
-        return self::$translator->trans($string, $parameters,$domain);
+        return $this->translator->trans($string, $parameters, $domain);
     }
 
     // functions involving xml

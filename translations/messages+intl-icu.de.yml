@@ -185,13 +185,11 @@ dateFormat: >-
          other { H:i:s}}
 
 header: # alternative texts for logos
-  ZPID: 'zur Website des ZPID'
-  TUC: 'zur Website der TU Chemnitz'
+  ZPID: 'Zur Website des ZPID'
+  TUC: 'Zur Website der TU Chemnitz'
   update:
     before: 'In wenigen Minuten (montags gegen 8 Uhr) beginnt die wöchentliche Wartung des Ethiktools. Bitte speichern Sie Ihren Ethikantrag und setzen Sie ihn später fort.'
     during: 'Momentan findet die wöchentliche Wartung des Ethiktools statt. Bitte arbeiten Sie ab 8:30 Uhr an Ihrem Ethikantrag weiter.'
-    upgradeBefore: 'Am Dienstag, dem 24.11.2026, finden in der Zeit von 12:30 Uhr bis 16 Uhr (MESZ) Wartungsarbeiten am Server statt. In diesem Zeitraum kann es zu Einschränkungen der Erreichbarkeit des Ethiktools kommen.'
-    upgradeDuring: 'Momentan finden Wartungsarbeiten am Server statt (bis 16 Uhr MESZ). Es kann zu Einschränkungen der Erreichbarkeit des Ethiktools kommen. Bitte setzen Sie die Arbeit an Ihrem Ethikantrag später fort.'
 
 committee:
   committeeNom: >-
@@ -1808,7 +1806,7 @@ projectdetails:
         risksMisinformation: 'z.B. bei Studien mit fiktiven Informationen, deren Wahrheitsgehalt über die Studie hinaus Bedeutung hat' # from here: risks
         risksEmotionalEmotional: 'z.B. längerfristige negative Stimmungsänderung, nachhaltige Täuschung mit persönlicher Relevanz'
         risksExhaustion: 'z.B. Muskelkater, Schmerzen, Kreislaufprobleme'
-        risksFinding: 'Bitte beachten Sie, dass die Aufdeckung von Befunden oder Verdachtsmomenten ethische Verantwortung und praktische Konsequenzen mit sich bringt. Bitte reflektieren Sie daher die möglichen Konsequenzen der Aufdeckung etwaiger Befunde/Verdachtsmomente bereits bei der Planung des Studiendesigns und prüfen Sie Alternativen.</br> Maßnahmen zur Minderung der Auftretenswahrscheinlichkeit und der Folgen müssen hier nicht angegeben werden; der Umgang mit etwaigen Befunden/Verdachtsmomenten wird separat erfragt.'
+        risksFinding: 'Bitte beachten Sie, dass die Aufdeckung von Befunden oder Verdachtsmomenten ethische Verantwortung und praktische Konsequenzen mit sich bringt. Bitte reflektieren Sie daher die möglichen Konsequenzen der Aufdeckung etwaiger Befunde/ Verdachtsmomente bereits bei der Planung des Studiendesigns und prüfen Sie Alternativen.</br> Maßnahmen zur Minderung der Auftretenswahrscheinlichkeit und der Folgen müssen hier nicht angegeben werden; der Umgang mit etwaigen Befunden/ Verdachtsmomenten wird separat erfragt.'
         risksIncidental: 'nahezu sichere diagnostische Befunde, z.B. Entdeckung eines Tumors beim Einsatz von bildgebenden Verfahren, psychische Diagnose in einem klinisch-diagnostischen Interview'
         risksSuspicion: 'z.B. Auffälligkeit in einem Screening-Fragebogen, in einem nicht-geeichten Laborverfahren zum Screening auf sensorische Einbußen'
         risksSocial: 'Diese Kategorie ist auch zu wählen, wenn Sie es aufgrund Ihrer Datenschutzmaßnahmen für unwahrscheinlich halten, dass z.B. Aussagen tatsächlich bekannt werden; es geht zunächst um das prinzipielle Risiko.'
@@ -1944,7 +1942,7 @@ projectdetails:
           noBurdensRisksContributors: 'keine Belastungen bzw. Risiken'
           burdensRisksContributorsEmotional: 'psychisch-emotionale Belastungen für Projektbeteiligte'
           burdensRisksContributorsPhysical: 'physische Belastungen/Risiken für Projektbeteiligte'
-          ethicalFinding: 'Konfrontation mit Zufallsbefunden/Verdachtsmomenten'
+          ethicalFinding: 'Konfrontation mit Zufallsbefunden/ Verdachtsmomenten'
           ethicalLegal: 'Konfrontation mit Tatsachen, die rechtliche Relevanz haben'
           ethicalOther: 'Sonstiges'
           burdensRisksContributorsOther: 'Sonstige Belastungen/Risiken für Projektbeteiligte'
@@ -1983,9 +1981,9 @@ projectdetails:
             consent: 'Die Studie dient ausschließlich Forschungszwecken. Eine medizinische oder psychologische Beurteilung der Daten erfolgt nicht. Es könnte uns jedoch ein ungewöhnliches Untersuchungsergebnis (Zufallsbefund bzw. Verdachtsmoment) im Rahmen ________ auffallen. In diesem Fall werden wir Sie, sofern Sie einverstanden sind, darüber informieren und Ihnen empfehlen, dieses Ergebnis diagnostisch weiter abklären zu lassen. Sofern bei dieser diagnostischen Abklärung eine Erkrankung festgestellt werden sollte, könnten Ihnen daraus unter Umständen Nachteile entstehen, z.B. der Abschluss einer privaten Krankenversicherung oder einer Lebensversicherung erschwert werden. Bitte beachten Sie: Auch wenn von uns kein ungewöhnliches Untersuchungsergebnis wahrgenommen wird, ist dies keine Bestätigung eines bestimmten Gesundheitsbildes/-zustands; die Untersuchung dient allein Forschungszwecken und stellt bzw. ersetzt keine ärztliche Diagnose.'
           useTemplate: 'Vorlage nutzen'
           types:
-            always: 'Die {addressee} werden immer über aufgetretene Zufallsbefunde/Verdachtsmomente informiert. (Mitteilung obligatorisch)'
-            consent: 'Die {addressee} können in der Einwilligung auswählen, ob sie über aufgetretene Zufallsbefunde/Verdachtsmomente informiert werden möchten. (Mitteilung optional)'
-            informingNo: 'Die {addressee} werden nicht über aufgetretene Zufallsbefunde/Verdachtsmomente informiert.'
+            always: 'Die {addressee} werden immer über aufgetretene Zufallsbefunde/ Verdachtsmomente informiert. (Mitteilung obligatorisch)'
+            consent: 'Die {addressee} können in der Einwilligung auswählen, ob sie über aufgetretene Zufallsbefunde/ Verdachtsmomente informiert werden möchten. (Mitteilung optional)'
+            informingNo: 'Die {addressee} werden nicht über aufgetretene Zufallsbefunde/ Verdachtsmomente informiert.'
           hint: 'Da Sie ausgewählt haben, dass die Mitteilung obligatorisch ist, wird den Einschlusskriterien automatisch hinzugefügt, dass die Teilnahme nur mit Einverständnis zur Mitteilung etwaiger Zufallsbefunde bzw. Verdachtsmomente möglich ist.'
           textHints:
             noTemplate: 'Wortlaut für die Studieninformation'
@@ -2199,13 +2197,13 @@ projectdetails:
             Mit der Teilnahme {information, select,
                                 post  {waren}
                                 other {sind {isOnlyFinding, select,
-                                              true  {über das Auftreten von Zufallsbefunden/Verdachtsmomenten hinaus}
+                                              true  {über das Auftreten von Zufallsbefunden/ Verdachtsmomenten hinaus}
                                               other {}}}} keine vorhersehbaren Nachteile oder Risiken verbunden.
           noTemplate: 'Aufgrund der Auswahl von <a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks" data-base-route-i-ds-param="{routeIDs}">Belastungen oder Risiken</a> kann keine Vorlage erstellt werden.'
       findingText:
-        title: 'Information über Zufallsbefunde/Verdachtsmomente:'
+        title: 'Information über Zufallsbefunde/ Verdachtsmomente:'
         template: >-
-          Die Studie dient ausschließlich Forschungszwecken. Eine medizinische oder psychologische Beurteilung der Daten erfolgt nicht. Es könnte uns jedoch ein ungewöhnliches Untersuchungsergebnis (Zufallsbefund/Verdachtsmoment) auffallen. In diesem Fall werden wir Sie{consent, select,
+          Die Studie dient ausschließlich Forschungszwecken. Eine medizinische oder psychologische Beurteilung der Daten erfolgt nicht. Es könnte uns jedoch ein ungewöhnliches Untersuchungsergebnis (Zufallsbefund/ Verdachtsmoment) auffallen. In diesem Fall werden wir Sie{consent, select,
                                                                           true  {, sofern Sie einverstanden sind, darüber informieren und Ihnen empfehlen, dieses Ergebnis diagnostisch weiter abklären zu lassen.}
                                                                           other { darüber informieren und Ihnen empfehlen, dieses Ergebnis diagnostisch weiter abklären zu lassen.}} Sofern bei dieser diagnostischen Abklärung eine Erkrankung festgestellt werden sollte, könnten {addressee, select,
                   children {Ihrem Kind}
@@ -2320,7 +2318,7 @@ projectdetails:
           otherSources: '<a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#otherSources" data-base-route-i-ds-param="{routeIDs}">Daten von anderen Stellen</a>: Hinzuziehung individuell zuordenbarer Daten'
           loan: '<a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#loan" data-base-route-i-ds-param="{routeIDs}">Geräteausgabe an Teilnehmende</a>: Ggf. werden personenbezogene Daten zur Bestätigung des Erhalts der Geräte verarbeitet.'
           online: '<a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#location" data-base-route-i-ds-param="{routeIDs}">Datenerhebung online</a>: Ggf. werden personenbezogene Daten (insbesondere IP-Adressen) zur technischen Qualitätssicherung verarbeitet.'
-          finding: '<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#finding" data-base-route-i-ds-param="{routeIDs}">Klinisch relevante Zufallsbefunde</a>: Ggf. werden personenbezogene Daten verarbeitet, um Teilnehmende über aufgetretene Zufallsbefunde/Verdachtsmomente zu informieren, insbesondere wenn die Rückmeldung nicht sofort, sondern zeitverzögert erfolgt.'
+          finding: '<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#finding" data-base-route-i-ds-param="{routeIDs}">Klinisch relevante Zufallsbefunde</a>: Ggf. werden personenbezogene Daten verarbeitet, um Teilnehmende über aufgetretene Zufallsbefunde/ Verdachtsmomente zu informieren, insbesondere wenn die Rückmeldung nicht sofort, sondern zeitverzögert erfolgt.'
           feedback: '<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#feedback" data-base-route-i-ds-param="{routeIDs}">Rückmeldung individueller Testergebnisse an Teilnehmende</a>: Ggf. werden personenbezogene Daten verarbeitet, insbesondere wenn die Rückmeldung nicht sofort, sondern zeitverzögert erfolgt.'
           compensation:
             immediately: >- # other is voucher for type
@@ -3020,7 +3018,6 @@ checkDoc:
                                                                       other       {sonstigen Position}}
       dataSource: 'Wenn es keinen <a class="linkInternal" href="landing" data-action="base#setDummySubmit" data-base-url-param="app_landing" data-base-page-param="Projectdetails">Projektteil</a> mit neu erhobenen Daten gibt, kann keine <a class="linkInternal" href="contributors" data-action="base#setDummySubmit" data-base-url-param="app_contributors">projektbeteiligte Person</a> die Funktion „{task}“ ausfüllen.'
   projectdetails:
-    missingTypes: 'Arten von {type}'
     pages:
       landing: 'Erläuterung der Projektstruktur' # '[] fehlt.'
       dataSource: # 'Antwort auf Frage nach [] fehlt.' unless otherwise stated
@@ -3397,12 +3394,12 @@ checkDoc:
           risksIncidental: 'Wenn „(f)MRT“ als <a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#measures" data-base-route-i-ds-param="{routeIDs}">Erhebungsmethode</a> ausgewählt wurde, muss „Zufallsbefunde“ als Risiko ausgewählt werden.'
           risksSuspicion: 'Wenn ein <a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#screening" data-base-route-i-ds-param="{routeIDs}">normierter Screening-Fragebogen</a> verwendet wird, muss „Verdachtsmomente“ als Risiko ausgewählt werden.' # 1:1 until here
         finding:
-          description: 'Zufallsbefunde/Verdachtsmomente' # 'Beschreibung der [] fehlt.'
+          description: 'Zufallsbefunde/ Verdachtsmomente' # 'Beschreibung der [] fehlt.'
           informing:
-            missing: 'Umgang mit den Zufallsbefunden/Verdachtsmomenten'
+            missing: 'Umgang mit den Zufallsbefunden/ Verdachtsmomenten'
             description: >-
               {type, select,
-                informingNo {Begründung für fehlende Information über Zufallsbefunde/Verdachtsmomente}
+                informingNo {Begründung für fehlende Information über Zufallsbefunde/ Verdachtsmomente}
                 other       {Wortlaut für die Studieninformation}}
             information: 'Wenn Zufallsbefunde oder Verdachtsmomente aufgedeckt werden könnten, muss es eine <a class="linkInternal" href="information" data-action="base#setDummySubmit" data-base-url-param="app_information#pre" data-base-route-i-ds-param="{routeIDs}">Vorab-Aufklärung</a> geben.'
             consent: 'Wenn Zufallsbefunde oder Verdachtsmomente aufgedeckt werden könnten, muss eine <a class="linkInternal" href="consent" data-action="base#setDummySubmit" data-base-url-param="app_consent#consent" data-base-route-i-ds-param="{routeIDs}">Einwilligung</a> erfolgen.'
@@ -3440,7 +3437,7 @@ checkDoc:
           otherTypes:
             ethicalOther: 'Benennung der sonstigen Kenntnis von Informationen über die Teilnehmenden'
             burdensRisksContributorsOther: 'Benennung der sonstigen Belastungen/Risiken für Projektbeteiligte'
-          ethicalFinding: 'Wenn für die Projektbeteiligten das Risiko der Konfrontation mit Zufallsbefunden/Verdachtsmomenten besteht, muss dies auch als Risiko für die Teilnehmenden ausgewählt werden.'
+          ethicalFinding: 'Wenn für die Projektbeteiligten das Risiko der Konfrontation mit Zufallsbefunden/ Verdachtsmomenten besteht, muss dies auch als Risiko für die Teilnehmenden ausgewählt werden.'
           ethicalLegal: 'Wenn für die Projektbeteiligten das Risiko der Konfrontation mit rechtlich relevanten Tatsachen besteht, müssen soziale, ökonomische oder politische Risiken für die Teilnehmenden ausgewählt werden.'
         burdensRisksUninvolved:
           otherTypes:
@@ -3863,27 +3860,75 @@ completeForm:
                                                 other {den ursprünglichen Anträgen mit den}} Aktenzeichen {reference}.}}}}
     consent: 'Die obigen Hinweise zur Bearbeitung meines Ethikantrags habe ich zur Kenntnis genommen.'
   pdf:
-    text: 'Aufgrund Ihrer Eingaben im Ethiktool ist es erforderlich, Ihrem Antrag zusätzliche PDF-Dateien beizufügen. Bitte wählen Sie diese hier aus. Die maximale Dateigröße einer Datei beträgt 2 MB. Die Gesamtgröße aller PDF-Dateien beträgt 7 MB.</br> Wenn Sie mehrere Dokumente für denselben Aspekt beifügen möchten, fügen Sie diese bitte außerhalb des Ethiktools zu einer PDF-Datei zusammen und wählen diese Datei dann hier aus.'
-    votes: 'Ergebnisschreiben der anderen Ethikkommission'
+    text: 'Aufgrund Ihrer Eingaben im Ethiktool ist es erforderlich, Ihrem Antrag zusätzliche PDF-Dateien beizufügen. Bitte wählen Sie diese Dateien hier aus. Die maximale Dateigröße einer Datei beträgt 2 MB. Die Gesamtgröße aller PDF-Dateien beträgt 7 MB.</br> Wenn Sie mehrere Dokumente für denselben Aspekt beifügen möchten, fügen Sie diese bitte außerhalb des Ethiktools zu einer PDF-Datei zusammen und wählen diese Datei dann hier aus.'
+    votes:
+      text: 'Ergebnisschreiben der anderen Ethikkommission'
+      icon: >-
+        Sie haben unter „Voten“ ausgewählt, dass das Forschungsprojekt von einer anderen Ethikkommission {result, select,
+              positive {positiv}
+              other    {negativ}} begutachtet wurde. Bitte fügen Sie hier - soweit möglich - das Ergebnisschreiben bei; andernfalls eine selbst formulierte PDF-Datei mit näheren Erläuterungen.
     projectdetails:
-      dataSet: 'Aufklärungs- und Einwilligungsschreiben für den ursprünglichen Forschungsdatensatz'
-      legitimization: 'Aufklärungs- und Einwilligungsschreiben für die Daten-Nachnutzung'
-      begun: >-
-        Teilnahmedokumente für die {addressee, select,
-                                      children {Erziehungsberechtigten}
-                                      wards    {gesetzlichen Vertretungspersonen}
-                                      other    {Teilnehmenden}}
-      information: 'Übersetzte Teilnahmedokumente'
-      informationII: >-
-        Teilnahmedokumente für die {information, select,
-                                      post  {nachträgliche }
-                                      other {Vorab-}}Aufklärung der {addressee, select,
-                                                                       children {Kinder}
-                                                                       other    {betreuten Personen}}
-      measures: 'Zusätzliche Materialien für die Erhebungsmethoden'
-      interventions: 'Zusätzliche Materialien für die Maßnahmen'
-      otherSources: 'Zusätzliche Materialien für die hinzugezogenen Daten anderer Stellen'
-      dataPrivacy: 'Datenschutzerklärung'
+      dataSet:
+        text: 'Aufklärungs- und Einwilligungsschreiben für den ursprünglichen Forschungsdatensatz'
+        icon: 'Sie haben unter „Datenbasis“ ausgewählt, dass Sie das Aufklärungs- und Einwilligungsschreiben für den ursprünglichen Forschungsdatensatz beifügen möchten.'
+      legitimization:
+        text: 'Aufklärungs- und Einwilligungsschreiben für die Daten-Nachnutzung'
+        icon: 'Sie haben unter „Datenbasis“ ausgewählt, dass die Personen explizit über dieses Nachnutzung-/Reanalyse-Projekt aufgeklärt werden und in die Datennutzung einwilligen.'
+      begun:
+        text: >-
+          Teilnahmedokumente für die {addressee, select,
+                                        children {Erziehungsberechtigten}
+                                        wards    {gesetzlichen Vertretungspersonen}
+                                        other    {Teilnehmenden}}
+        icon: 'Sie haben unter „Stammdaten“ ausgewählt, dass das Forschungsprojekt bereits begonnen hat. Bitte fügen Sie die in Verwendung befindlichen Teilnahmedokumente bei.'
+      information:
+        text: 'Übersetzte Teilnahmedokumente'
+        icon: >-
+          Sie haben unter „Aufklärung“ ausgewählt, dass die Teilnahmedokumente für die {addressee, select,
+                children {Erziehungsberechtigten}
+                wards    {gesetzlichen Vertretungspersonen}
+                other    {Teilnehmenden}} in {isEasy, select,
+                            true  {leichte bzw. einfache Sprache}
+                            other {}} {isForeign, select,
+                                        true  {{isEasy, select,
+                                                  true  {sowie}
+                                                  other {}} eine andere Sprache}
+                                        other {}} übersetzt werden.
+      informationII:
+        text: >-
+          Teilnahmedokumente für die {informationII, select,
+                                        post  {nachträgliche }
+                                        other {Vorab-}}Aufklärung der {addressee, select,
+                                                                         children {Kinder}
+                                                                         other    {betreuten Personen}}
+        icon: >-
+          Sie haben unter „Aufklärung II“ ausgewählt, dass die {addressee, select,
+                children {Kinder}
+                other    {betreuten Personen}} {informationII, select,
+                                                  post  {nachträglich}
+                                                  other {vorab}} über die Studienteilnahme aufgeklärt werden.
+      measures:
+        text: 'Zusätzliche Materialien für die Erhebungsmethoden'
+        icon: 'Sie haben unter „Datenerhebung“ ausgewählt, dass Sie ergänzende Materialien zu den Erhebungsmethoden beifügen möchten.'
+      interventions:
+        text: 'Zusätzliche Materialien für die Maßnahmen'
+        icon: 'Sie haben unter „Datenerhebung“ ausgewählt, dass Sie ergänzende Materialien zu den Maßnahmen beifügen möchten.'
+      otherSources:
+        text: 'Zusätzliche Materialien für die hinzugezogenen Daten anderer Stellen'
+        icon: 'Sie haben unter „Datenerhebung“ ausgewählt, dass individuell zuordenbare Daten von anderen Stellen hinzugezogen werden und Sie ergänzende Materialien für diese Daten beifügen möchten.'
+      dataPrivacy:
+        text: 'Datenschutzerklärung'
+        icon: >-
+          Sie haben unter „Datenschutz“ ausgewählt, dass Sie eine selbst erstellte Datenschutzerklärung beifügen möchten{privacy, select,
+                create  {.}
+                marking {, da Sie eine Kennzeichnung verwenden, welche sich nicht mit dem Ethiktool abbilden lässt.}
+                other   {, da {isResponsible, select,
+                                true  {die Verantwortung für die Verarbeitung personenbezogener Daten nicht allein bei {committeeDat} liegt}
+                                other {}} {isTransfer, select,
+                                            true  {{isResponsible, select,
+                                                      true  {und}
+                                                      other {}} personenbezogene Daten mit Dritten außerhalb des EWR geteilt werden}
+                                            other {}} und die Datenschutzerklärung daher nicht mit dem Ethiktool erstellt werden kann.}}
     upload: 'PDF-Datei auswählen'
   finish:
     title: 'Gesamtantrag herunterladen'

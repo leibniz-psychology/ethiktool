@@ -205,7 +205,7 @@
                                                 {{ formRender.addCheckbox(widget,checkbox in iconKeys ? {'checkIcon': [dataResearchIcons[checkbox]]} : {}) }}
                                             </div>
                                             {% if isTextfield %}
-                                                <div class="MetaData-Widget" id="{{ description.vars.name }}" style="{{ boolToDisplay(widget.vars.checked,1) }}; grid-template-columns: auto min-content">{{ form_widget(description,addClass('markInput',true)) }}{{ formRender.addPDFhint(transferData,addresseeType) }}</div>
+                                                <div class="MetaData-Widget" id="{{ description.vars.name }}" style="{{ boolToDisplay(widget.vars.checked,1) }}; grid-template-columns: auto min-content">{{ form_widget(description,addClass('markInput ms-1',true)) }}{{ formRender.addPDFhint(transferData,addresseeType) }}</div>
                                             {% endif %}
                                         {% endfor %}
                                     {% endfor %}
@@ -244,7 +244,7 @@
                                         <div class="grid topMarginButtons" style="grid-template-columns: minmax(min-content,max-content) min-content" {{ stimulus_action('base','setVisibility','change',{'multi': [[vars.name,[textfield.vars.name~'Div',type~'PersonalKeepConsentDiv']]]}) }}>
                                             {{ formRender.addCheckbox(widget,type is not same as 'reuse' ? {'checkIcon': [iconArrayPersonalKeep[type]]} : {}) }}
                                         </div>
-                                        {{ formRender.addTextfield(textfield,transferParam|merge(addStyle('margin-bottom: 2rem',true))|merge({'visibility': vars.checked})) }}
+                                        {{ formRender.addTextfield(textfield,transferParam|merge(addStyle('margin-bottom: 2rem',true))|merge({'visibility': vars.checked, 'divClasses': 'ms-1'})) }}
                                     {% endfor %}
                                 </div>
                                 {% if app.locale is same as 'de' %}

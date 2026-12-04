@@ -98,7 +98,7 @@ class AppDataController extends ControllerAbstract
         $modals = [];
         $modalPrefix = self::coreDataNode.'.modal.';
         $tempPrefix = $modalPrefix.'buttons.';
-        $tempArray = ['prefix' => $modalPrefix, 'modalWidth' => true, 'link' => 'app_coreData', 'leftButton' => $tempPrefix.'save', 'middleButton' => $tempPrefix.'cancel', 'rightButton' => $tempPrefix.'undo', 'middleCont' => false];
+        $tempArray = ['prefix' => $modalPrefix, 'modalWidth' => true, 'link' => 'app_coreData', 'leftButton' => $tempPrefix.'save', 'middleButton' => $tempPrefix.'cancel', 'rightButton' => $tempPrefix.'undo', 'middleCont' => false, 'preventKey' => true];
         $hasShortDocs = in_array($committeeType,self::reviewShortChoose,true);
         if (str_contains($reviewProcessOld,self::reviewProcessFull)) {
             $modals[] = array_merge($tempArray,['modalID' => 'fullShort', 'params' => array_merge($session->get(self::committeeParams),['type' => 'fullToShort', 'hasShortDocs' => $this->getStringFromBool($hasShortDocs && $hasTexts)])]); // fullDocs to shortDocs or fullDocs to shortNoDocs
@@ -115,7 +115,7 @@ class AppDataController extends ControllerAbstract
         // hint for requestedConfirm
         $committeeParams = $session->get(self::committeeParams);
         $requestedConfirmArray = [];
-        foreach (['true',$this->getStringFromBool(!in_array($committeeType,self::reviewShortChoose))] as $index => $bool) {
+        foreach (['true',$this->getStringFromBool(!in_array($committeeType,self::reviewShortChoose, true))] as $index => $bool) {
             $requestedConfirmArray[] = $this->translateString(self::coreDataNode.'.'.self::funding.'.'.self::requestedConfirm.'.headingHint',array_merge($committeeParams,['isFullNoChoose' => $bool, 'isFull' => $this->getStringFromBool($index===0)]));
         }
         $applicantInfos = $this->getApplicantContributorsInfos($committeeType);
@@ -142,7 +142,6 @@ class AppDataController extends ControllerAbstract
             }
             // update applicant in contributors
             $contributorsArray = $this->getContributors($session,true);
-            $old = $contributorsArray;
             $dataApplicant = $data[self::applicant];
             $tempArray = [];
             foreach ($applicantInfos as $info) {

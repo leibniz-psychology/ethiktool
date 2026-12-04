@@ -25,19 +25,19 @@ class ApplicationController extends PDFAbstract
     private array $measureTimePoint = []; // current measure time point
     private string $originNewTrans = ''; // translation of suffix for time points with new data colletion
     private string $originExistingTrans = ''; // translation of suffix for time poiunts with reanalysis
-    private const main = 'main'; // top part of the content of a box
-    private const sub = 'sub'; // bottom part (e.g., further description) of the content of a box
-    private const subHeading = 'subHeading'; // italic part of the heading
-    private const paragraph = 'paragraph'; // smaller heading above a box
-    private const paragraphSub = 'paragraphSub'; // hint below a paragraph
-    private const paragraphTop = 'paragraphTop'; // main heading above a paragraph
-    private const boxSub = 'boxSub'; // key for $boxContent
-    private const boxNumber = 'boxNumber'; // key for $boxContent
-    private const inputPage = 'inputPage'; // key for $boxContent
+    private const string main = 'main'; // top part of the content of a box
+    private const string sub = 'sub'; // bottom part (e.g., further description) of the content of a box
+    private const string subHeading = 'subHeading'; // italic part of the heading
+    private const string paragraph = 'paragraph'; // smaller heading above a box
+    private const string paragraphSub = 'paragraphSub'; // hint below a paragraph
+    private const string paragraphTop = 'paragraphTop'; // main heading above a paragraph
+    private const string boxSub = 'boxSub'; // key for $boxContent
+    private const string boxNumber = 'boxNumber'; // key for $boxContent
+    private const string inputPage = 'inputPage'; // key for $boxContent
     private string $documentHint = ''; // hint saying the wording is identical to participation information
-    private const noBox = 'noBox'; // key indicating that the box is empty
+    private const string noBox = 'noBox'; // key indicating that the box is empty
     private string $noBoxTrans; // translation of box content indicating that no inputs were necessary
-    private const dummyBox = 'dummyBox'; // key indicating that the levels should not be added to the box
+    private const string dummyBox = 'dummyBox'; // key indicating that the levels should not be added to the box
     private array $levelTrans; // translations of levels
     private bool $isReviewFull; // true if review process is full
     /** @var string[] boxes that are created for short review processes */
@@ -419,7 +419,7 @@ class ApplicationController extends PDFAbstract
                 }
                 $contributorTasks = $contributor[self::taskNode] ?: [];
                 $tasks = [];
-                foreach (array_diff(self::tasksNodes,!in_array($committeeType,self::committeeSupervisor) ? [self::taskSupervision] : []) as $task) {
+                foreach (array_diff(self::tasksNodes,in_array($committeeType,self::committeeSupervisor) ? [] : [self::taskSupervision]) as $task) {
                     $tasks[$task] = $task===self::otherTask ? $contributorTasks[self::otherTask] ?? '' : array_key_exists($task, $contributorTasks);
                 }
                 $nameTasks[$index] = [self::nameNode => $contributor[self::infosNode][self::nameNode], 'hasTasks' => in_array(true, $tasks) || $tasks[self::otherTask]!=='', self::taskNode => $tasks];
@@ -779,7 +779,7 @@ class ApplicationController extends PDFAbstract
                                         }
                                     }
                                     $this->addBoxContent(self::risksOccurrenceNode,$content,$subContent,boxSub: !$this->isReviewFull && !$isAnyOriginExisting);
-                                } elseif (in_array($type,[self::burdensRisksContributorsNode,self::burdensRisksUninvolvedNode])) { // compensation
+                                } elseif (in_array($type,[self::burdensRisksContributorsNode,self::burdensRisksUninvolvedNode], true)) { // compensation
                                     $isCompensation = $isAnyBurdensRisks[$type];
                                     $content = $isCompensation ? self::dummyBox : self::noBox;
                                     if (array_key_exists(self::burdensRisksCompensationNode,$typeArray)) {
@@ -1018,7 +1018,7 @@ class ApplicationController extends PDFAbstract
                     self::$isPageLink = false;
                 }
                 $sub = trim($curContent[self::sub]);
-                if (in_array($title, $additionalContent) && (($isAnySupplement[$title] ?? false) || $isAnyInformation && in_array($title,$informationContent,true) && (!in_array($title,[self::burdensNode,self::risksNode],true) || $hasDocs && $isNotShortService && ($title===self::burdensNode && $isAnyBurdensEveryday || $title===self::risksNode && $isAnyBurdensRisks[self::risksNode])) || in_array($title,[self::examinedPeopleNode,self::processingNode])) || $title==self::dataReuseNode) {
+                if (in_array($title, $additionalContent) && (($isAnySupplement[$title] ?? false) || $isAnyInformation && in_array($title,$informationContent,true) && (!in_array($title,[self::burdensNode,self::risksNode],true) || $hasDocs && $isNotShortService && ($title===self::burdensNode && $isAnyBurdensEveryday || $title===self::risksNode && $isAnyBurdensRisks[self::risksNode])) || in_array($title,[self::examinedPeopleNode,self::processingNode], true)) || $title==self::dataReuseNode) {
                     if ($title!==self::dataReuseNode) {
                         $isMain = $sub==='';
                         $content = $isMain ? $main : $sub;

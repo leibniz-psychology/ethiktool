@@ -28,17 +28,15 @@ class CompleteFormType extends TypeAbstract
         // PDFs
         $pdf = $options[self::dummyParams];
         if ($pdf!==[]) {
-            $tempPrefix = $translationPrefix.'pdf.';
             if (array_key_exists(self::voteNode,$pdf)) {
-                $this->addPDFfield($builder,self::voteNode,$tempPrefix.self::voteNode);
+                $this->addPDFfield($builder,self::voteNode);
             }
             if (array_key_exists('projectdetails',$pdf)) {
-                $tempPrefix .= 'projectdetails.';
                 foreach ($pdf['projectdetails'] as $studyID => $study) {
                     foreach ($study as $groupID => $group) {
                         foreach ($group as $measureID => $measure) {
                             foreach ($measure as $key => $value) {
-                                $this->addPDFfield($builder,$this->concatIDs([$studyID,$groupID,$measureID],$key),$tempPrefix.$key,$value);
+                                $this->addPDFfield($builder,$this->concatIDs([$studyID,$groupID,$measureID],$key));
                             }
                         }
                     }
@@ -92,11 +90,9 @@ class CompleteFormType extends TypeAbstract
 
     /** Adds a pdf element.
      * @param string $name internal name of the element
-     * @param string $label translation key for the label of the pdf button
-     * @param array $parameters parameters for the translation
      */
-    private function addPDFfield(FormBuilderInterface $builder, string $name, string $label, array $parameters = []): void
+    private function addPDFfield(FormBuilderInterface $builder, string $name): void
     {
-        $builder->add($name,FileType::class,['required' => false, 'label' => $label, self::labelParams => $parameters]);
+        $builder->add($name,FileType::class,['required' => false, 'label' => false]);
     }
 }

@@ -22,8 +22,8 @@ class ParticipationController extends PDFAbstract
      * @var mixed[][]|string[][]
      */
     private array $privacyAdditional; // if a paragraph has sub-paragraphs, the value of each element indicates whether text is added at the beginning (index 0) or end (index 1) of the paragraph. Length must equal the length of $privacyContent.
-    private const isPersonal = 'isPersonal'; // select parameter in translations
-    private const intermediateDocument = 'PDF/_intermediateDocument.html.twig';
+    private const string isPersonal = 'isPersonal'; // select parameter in translations
+    private const string intermediateDocument = 'PDF/_intermediateDocument.html.twig';
 
     /** @param array<int, mixed> $routeIDs */
     public function createPDF(Request $request, array $routeIDs = [], bool $markInput = false): Response
@@ -189,6 +189,8 @@ class ParticipationController extends PDFAbstract
                         }
                         $hasCustomPDF[self::measuresNode] = array_key_exists(self::measuresPDF, $measuresArray);
                         $hasCustomPDF[self::interventionsNode] = array_key_exists(self::interventionsPDF, $measuresArray);
+                        $otherSourcesArray = $measuresArray[self::otherSourcesNode];
+                        $hasCustomPDF[self::otherSourcesNode] = array_key_exists(self::otherSourcesPDF,$otherSourcesArray);
                         [$linkedString, $subHeadingsString, $parametersString, $subColonString] = ['linked', 'subHeadings', 'parameters', 'subColon'];
                         // create paragraphs which are added even if no information is given
                         // location
@@ -354,7 +356,7 @@ class ParticipationController extends PDFAbstract
                         if ($hasTerminateParticipants) {
                             $terminateParticipantsArray = $consentArray[self::terminateParticipantsNode];
                             $terminateParticipants = $terminateParticipantsArray[self::chosen];
-                            $terminateParticipantsDescription = $terminateParticipantsArray[self::descriptionNode] ?? '';
+                            $terminateParticipantsDescription = $this->addMarkInput($terminateParticipantsArray[self::descriptionNode] ?? '', self::$markInput);
                             $paragraphsAll[self::terminateParticipantsNode] = [$linkedString => self::consentNode, self::content => $terminateParticipantsDescription!=='' ? $terminateParticipantsDescription : ($terminateParticipants!=='' ? $this->translateString($projectdetailsPrefix.self::consentNode.'.'.self::terminateParticipantsNode.'.types.'.$terminateParticipants, $informationParam) : '')];
                         }
                         // voluntary
@@ -624,8 +626,6 @@ class ParticipationController extends PDFAbstract
                             $isPersonal = $isPersonal || $isSeparate || $isToolPersonal; // true if personal data is collected. Also true if processing is checked later. False if research data are personal, but marking is other.
                             $translationParams[self::isPersonal] = $this->getStringFromBool($isPersonal);
                             // other sources
-                            $otherSourcesArray = $measuresArray[self::otherSourcesNode];
-                            $hasCustomPDF[self::otherSourcesNode] = array_key_exists(self::otherSourcesPDF,$otherSourcesArray);
                             $otherSourcesSentence = '';
                             $translationPrefix = $participationPrefix.self::privacyNode.'.';
                             if ($otherSourcesArray[self::chosen]==='0') {
@@ -1203,7 +1203,7 @@ class ParticipationController extends PDFAbstract
                                                     ? self::projectStart
                                                     : ($isRequested ? self::funding : self::reviewProcessShort))), array_merge($tempParams, ['informationSentence' => $noInformationSentence])));
                                     $noDocStart .= $noInformationEnd;
-                                } elseif (!(self::$isCompleteForm && self::$savePDF)) {
+                                } elseif (!self::$isCompleteForm || !self::$savePDF) {
                                     $noDocStart .= ' '.$noInformationSentence.$noInformationEnd;
                                 }
                             }
@@ -1214,6 +1214,7 @@ class ParticipationController extends PDFAbstract
                             }
                             $isService = $reviewProcess===self::reviewShortService;
                             $serviceParagraphs = [self::informingNode, self::criteriaNode, self::procedureNode, self::compensationNode, self::risksOccurrenceNode, self::voluntaryNode];
+                            self::$routeIDs = $curRouteIDs;
                             foreach ($paragraphsAll as $key => $paragraph) {
                                 if (($key!==self::voluntaryNode || $isInformation) && ($key!==self::terminateParticipantsNode || !$isInformation) && ((!$isService && $key!==self::risksOccurrenceNode) || in_array($key, $serviceParagraphs,true))) {
                                     self::$linkedPage = $paragraph[$linkedString] ?? '';

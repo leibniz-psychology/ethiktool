@@ -647,16 +647,16 @@ projectdetails:
     risks:
       description: "Beschreibung der Risiken:\n"
       finding:
-        description: "Beschreibung der Zufallsbefunde/Verdachtsmomente:\n {description}"
+        description: "Beschreibung der Zufallsbefunde/ Verdachtsmomente:\n {description}"
         informing: >-
-          Umgang mit den Zufallsbefunden/Verdachtsmomenten:
+          Umgang mit den Zufallsbefunden/ Verdachtsmomenten:
           Die {addressee, select,
                 children {Erziehungsberechtigten}
                 wards    {gesetzlichen Vertretungspersonen}
                 other    {Teilnehmenden}} werden {type, select,
-                                                    always  {immer über aufgetretene Zufallsbefunde/Verdachtsmomente informiert (Mitteilung obligatorisch).}
-                                                    consent {können in der Einwilligung auswählen, ob sie über aufgetretene Zufallsbefunde/Verdachtsmomente informiert werden möchten (Mitteilung optional).}
-                                                    other   {werden nicht über aufgetretene Zufallsbefunde/Verdachtsmomente informiert. Die Begründung lautet wie folgt:
+                                                    always  {immer über aufgetretene Zufallsbefunde/ Verdachtsmomente informiert (Mitteilung obligatorisch).}
+                                                    consent {können in der Einwilligung auswählen, ob sie über aufgetretene Zufallsbefunde/ Verdachtsmomente informiert werden möchten (Mitteilung optional).}
+                                                    other   {werden nicht über aufgetretene Zufallsbefunde/ Verdachtsmomente informiert. Die Begründung lautet wie folgt:
                                                               {description}}}
     risksOccurrence: >-
       Nach Einschätzung der Antragstellenden bleibt nach Durchführung aller Maßnahmen {risksAfter, select,
@@ -772,7 +772,7 @@ participation:
     goals: 'Hintergrund und Zielsetzung der Studie'
     conflict: 'Mögliche Interessenkonflikte der Projektbeteiligten'
     procedure: 'Studienablauf'
-    informing: 'Zufallsbefunde/Verdachtsmomente'
+    informing: 'Zufallsbefunde/ Verdachtsmomente'
     compensation: 'Aufwandsentschädigung'
     pro: 'Vor- und Nachteile der Teilnahme'
     criteria: 'Ein- und Ausschlusskriterien für die Teilnahme'
@@ -1064,7 +1064,7 @@ participation:
                  children {Ihr Kind kann}
                  wards    {Die von Ihnen betreute Person kann}
                  other    {Sie können}} an der Studie teilnehmen, wenn}}
-    finding: 'Sie damit einverstanden sind, dass wir Sie ggf. über eine Auffälligkeit (Zufallsbefund/Verdachtsmoment) informieren'
+    finding: 'Sie damit einverstanden sind, dass wir Sie ggf. über eine Auffälligkeit (Zufallsbefund/ Verdachtsmoment) informieren'
     exclude: >-
       {information, select,
         post  {und weil nicht zutrifft, dass}
@@ -2076,8 +2076,8 @@ consent:
               other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#demonstrationPersonalKeepConsentDiv" data-base-route-i-ds-param="{routeIDs}">beispielhaften Demonstration</a>}}
       finding: >-
         das Informiertwerden über ggf. auftretende Auffälligkeiten ({savePDF, select,
-          true  {Zufallsbefunde/Verdachtsmomente)}
-          other {<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#findingDiv" data-base-route-i-ds-param="{routeIDs}">Zufallsbefunde/Verdachtsmomente</a>)}}
+          true  {Zufallsbefunde/ Verdachtsmomente)}
+          other {<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#findingDiv" data-base-route-i-ds-param="{routeIDs}">Zufallsbefunde/ Verdachtsmomente</a>)}}
     lastSplit: ' sowie '
   digital: 'Hinweis: Die Einwilligung erfolgt über das Anklicken eines entsprechenden Buttons.'
   oral: 'Hinweis: Die Einwilligung wird von einer projektbeteiligten Person dokumentiert.'

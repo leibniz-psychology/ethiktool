@@ -22,18 +22,18 @@ abstract class TypeAbstract extends AbstractType implements DataMapperInterface
 {
     use PageTrait;
 
-    public static TranslatorInterface $translator;
-    protected const labelParams = 'label_translation_parameters'; // key in the $options array for translation parameters of the label
-    protected const choiceParams = 'choice_translation_parameters'; // key in the $options array for translation parameters of choice options
-    protected const attrParams = 'attr_translation_parameters'; // key in tne $options array for translation parameters of attributes
+    protected const string labelParams = 'label_translation_parameters'; // key in the $options array for translation parameters of the label
+    protected const string choiceParams = 'choice_translation_parameters'; // key in the $options array for translation parameters of choice options
+    protected const string attrParams = 'attr_translation_parameters'; // key in tne $options array for translation parameters of attributes
     // variables for translation keys of hints
-    protected const textHint = 'textHint'; // above text fields
-    protected const textHintPlural = 'textHints'; // above text fields
+    protected const string textHint = 'textHint'; // above text fields
+    protected const string textHintPlural = 'textHints'; // above text fields
     private static string $reviewProcess = ''; // type of review process
     private static string $page = ''; // current page for which form elements are created
 
-    public function __construct(TranslatorInterface $translator) {
-        self::$translator = $translator;
+    public function __construct(TranslatorInterface $translator)
+    {
+        $this->translator = $translator;
     }
 
     // functions

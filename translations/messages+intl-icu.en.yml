@@ -190,8 +190,6 @@ header: # alternative texts for logos
   update:
     before: 'Weekly maintenance of the Ethiktool is about to take place (on Mondays at around 8 am). Please save your ethics proposal and resume later.'
     during: 'Weekly maintenance of the Ethiktool is ongoing. Please resume working on your ethics proposal at about 8:30 am.'
-    upgradeBefore: 'On Tuesday, 24th of November 2026, server maintenance is scheduled to take place between 12:30 pm and 4 pm (CEST). Availability of the Ethiktool may be limited during this period.'
-    upgradeDuring: 'Server maintenance is ongoing (until 4 pm CEST). Availability of the Ethiktool may be limited. Please resume working on your ethics proposal later.'
 
 committee:
   committeeNom: >-
@@ -688,7 +686,7 @@ main:
             Research projects involving medical, pharmaceutical or other research that may require an assessment in accordance with the Medicinal Products Act (Arzneimittelgesetz – AMG), the Medical Devices Act (Medizinproduktegesetz – MPG), the Medical Device Law Implementation Act (Medizinprodukterecht-Durchführungsgesetz – MPDG), or other statutory provisions must be submitted to a medical ethics committee.}
       other {You are creating a test ethics application that is <b>not designed to be submitted to an ethics review board</b>. Therefore, no eligibility requirements need to be fulfilled at this point.}}
   newFormModal:
-    title: 'jump to new proposal'
+    title: 'Jump to new proposal'
     content: 'A proposal is currently open. Any unsaved entries will be discarded. Would you still like to continue?'
   loadModal:
     title: 'Load proposal'
@@ -759,7 +757,7 @@ landing:
       textHint: 'The purpose of this description is to guide the ethics committee through the information that follows. Please focus on essential differences; details can be seen in the proposal form. For example, explain crucial differences in your procedures or in the type of prior information.'
     removeModal:
       title: >-
-        delete {type, select,
+        Delete {type, select,
           study {study}
           group {group}
           other {time point}}
@@ -1717,7 +1715,7 @@ projectdetails:
             medical: 'administration of substances'
             invasiveExtract: 'collection of body material'
             interventionsOther: 'other measure(s)'
-          headingHint: 'Please enter all measures/interventions specifically applied to participants for the purpose of the study. The term “measures“ is deliberately used in a very broad sense, ranging from asking a question all the way up to long-term interventions. Many measures are associated with the need to check inclusion and exclusion criteria (e.g., to ensure the safety of participants). Such criteria should be listed under “<a class="linkInternal" href="groups" data-action="base#setDummySubmit" data-base-url-param="app_groups#criteria" data-base-route-i-ds-param="{routeIDs}">Inclusion and exclusion criteria</a>“. If inclusion and exclusion criteria are recorded or documented beyond the self-report as part of the consent, please describe their measurement under data collection methods.'
+          headingHint: 'Please enter all measures/interventions specifically applied to participants for the purpose of the study. The term “measures“ is deliberately used in a very broad sense, ranging from asking a question all the way up to long-term interventions. Many measures are associated with the need to check inclusion and exclusion criteria (e.g., to ensure the safety of participants). Such criteria should be listed in the “<a class="linkInternal" href="groups" data-action="base#setDummySubmit" data-base-url-param="app_groups#criteria" data-base-route-i-ds-param="{routeIDs}">Inclusion and exclusion criteria</a>“ section. If inclusion and exclusion criteria are recorded or documented beyond the self-report as part of the consent, please describe their measurement under data collection methods.'
           textHints:
             description: 'Please describe the selected measures in more detail.'
         pdf: >- # other is interventions
@@ -1828,7 +1826,7 @@ projectdetails:
                                 other {in the debriefing}}.
         burdensRisksContributorsEmotional: 'e.g., through exposure to distressing content, public hostility due to the research objective' # from here: burdens risks contributors
         burdensRisksContributorsPhysical: 'e.g., through field work in war zones, areas of conflict/crisis, in areas posing a security risk, or due to the potential for confrontation with participants'
-        ethical: 'information that is already known to the participants themselves or is new to them, such as incidental findings/suspicions or aspects of legal relevance'
+        ethical: 'information that is already known to the participants themselves or is new to them, such as incidental findings/ suspicions or aspects of legal relevance'
         ethicalLegal: 'e.g., violent offences committed against or by participants (Note: Please also refer to the further <a href="https://www.konsortswd.de/wp-content/uploads/RatSWD_Output1.7_Kenntnissnahme-Straftaten_2023.pdf" target="_blank">information from RatSWD</a> (in German) on dealing with knowledge of criminal offences).'
         observation: 'e.g., in case of audio/video recordings in public spaces. This is to be distinguished from intentional observations as part of the study, such as within ethnographic research.' # from here: burdens risks uninvolved
         burdensRisksUninvolvedPhysical: 'e.g., collisions during studies in public space'
@@ -1944,7 +1942,7 @@ projectdetails:
           noBurdensRisksContributors: 'no burdens or risks'
           burdensRisksContributorsEmotional: 'psychological or emotional burdens for project contributors'
           burdensRisksContributorsPhysical: 'physical burdens/risks for project contributors'
-          ethicalFinding: 'confrontation with incidental findings/suspicions'
+          ethicalFinding: 'confrontation with incidental findings/ suspicions'
           ethicalLegal: 'confrontation with facts that have legal relevance'
           ethicalOther: 'other'
           burdensRisksContributorsOther: 'other burdens/risks for project contributors'
@@ -1983,10 +1981,10 @@ projectdetails:
             consent: 'The study is for research purposes only. A medical or psychological assessment of the data is not performed. However, we might notice an unusual test result (incidental finding or suspicion) in the context of ________. In this case, if you agree, we will inform you and recommend that you seek further diagnostic assessment. If a disease is detected during this diagnostic assessment, this could possibly result in disadvantages for you, e.g., make it more difficult to contract private health insurance or life insurance. Please note: Even if we do not find any unusual results, this does not confirm a specific health condition; the examination is for research purposes only and does not constitute or replace a medical diagnosis.'
           useTemplate: 'use template'
           types:
-            always: 'The {addressee} are informed of any incidental findings/suspicions that occur. (notification mandatory)'
-            consent: 'The {addressee} can select in the consent form whether they would like to be informed about incidental findings/suspicions that occur. (notification optional)'
-            informingNo: 'The {addressee} are not informed of any incidental findings/suspicions.'
-          hint: 'Because you selected that notification is mandatory, the inclusion criteria automatically contain that participation requires consent to be informed about incidental findings/suspicions.'
+            always: 'The {addressee} are informed of any incidental findings/ suspicions that occur. (notification mandatory)'
+            consent: 'The {addressee} can select in the consent form whether they would like to be informed about incidental findings/ suspicions that occur. (notification optional)'
+            informingNo: 'The {addressee} are not informed of any incidental findings/ suspicions.'
+          hint: 'Because you selected that notification is mandatory, the inclusion criteria automatically contain that participation requires consent to be informed about incidental findings/ suspicions.'
           textHints:
             noTemplate: 'Wording for the study information sheet'
             cloze: 'Please add the information in the template (e.g., “the ECG measurement“, “the language assessment“, “the hearing test“). Make sure your wording complements the sentence of the template text above.' # text hint
@@ -2199,13 +2197,13 @@ projectdetails:
             No foreseeable disadvantages or risks {information, select,
                                                     post  {were}
                                                     other {{isOnlyFinding, select,
-                                                              true  {beyond the occurrence of incidental findings/suspicions}
+                                                              true  {beyond the occurrence of incidental findings/ suspicions}
                                                               other {}} are}} associated with the participation.
           noTemplate: 'Due to selection of <a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks" data-base-route-i-ds-param="{routeIDs}">burdens and risks</a> no template can be generated.'
       findingText:
-        title: 'Information about incidental findings/suspicions:'
+        title: 'Information about incidental findings/ suspicions:'
         template: >-
-          The study is for research purposes only. A medical or psychological assessment of the data is not performed. However, we might notice an unusual test result (incidental finding/suspicion). In this case, {consent, select,
+          The study is for research purposes only. A medical or psychological assessment of the data is not performed. However, we might notice an unusual test result (incidental finding/ suspicion). In this case, {consent, select,
                                                   true  {if you agree, we will inform you and recommend that you seek further diagnostic assessment.}
                                                   other {we will inform you and recommend that you seek further diagnostic assessment.}} If a disease is detected during this diagnostic assessment, this could possibly result in disadvantages for {addressee, select,
                   children {your child}
@@ -2320,7 +2318,7 @@ projectdetails:
           otherSources: '<a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#otherSources" data-base-route-i-ds-param="{routeIDs}">Data from other sources</a>: Adding of individually traceable data'
           loan: '<a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#loan" data-base-route-i-ds-param="{routeIDs}">Handing out devices to participants</a>: Possibly, personal data are processed to confirm having received the device.'
           online: '<a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#location" data-base-route-i-ds-param="{routeIDs}">Online data collection</a>: Possibly, personal data (in particular IP addresses) are processed for technical quality assurance.'
-          finding: '<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#finding" data-base-route-i-ds-param="{routeIDs}">Clinically relevant incidental findings</a>: Possibly, personal data are processed to inform participants about incidental findings/suspicions, especially when the information is not given immediately but at a later point in time.'
+          finding: '<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#finding" data-base-route-i-ds-param="{routeIDs}">Clinically relevant incidental findings</a>: Possibly, personal data are processed to inform participants about incidental findings/ suspicions, especially when the information is not given immediately but at a later point in time.'
           feedback: '<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#feedback" data-base-route-i-ds-param="{routeIDs}">Communicating individual test results to participants</a>: Possibly, personal data are processed to inform participants about individual results, especially when feedback is not given immediately but at a later point in time.'
           compensation:
             immediately: >- # other is voucher for type
@@ -3020,7 +3018,6 @@ checkDoc:
                                                                 other       {other position}}
       dataSource: 'If no <a class="linkInternal" href="landing" data-action="base#setDummySubmit" data-base-url-param="app_landing" data-base-page-param="Projectdetails">part of the project</a> involves newly collected data, the function “{task}“ cannot be selected for any <a class="linkInternal" href="contributors" data-action="base#setDummySubmit" data-base-url-param="app_contributors">project contributor.</a>'
   projectdetails:
-    missingTypes: 'types of {type}'
     pages:
       landing: 'Description of the project structure' # '[] is missing.'
       dataSource: # 'Answer to question about [] is missing.' unless otherwise stated
@@ -3397,12 +3394,12 @@ checkDoc:
           risksIncidental: 'If “(f)MRI“ is selected as a <a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#measures" data-base-route-i-ds-param="{routeIDs}">data collection method</a>, “incidental findings“ must be selected in the list of risks.'
           risksSuspicion: 'If a <a class="linkInternal" href="measures" data-action="base#setDummySubmit" data-base-url-param="app_measures#screening" data-base-route-i-ds-param="{routeIDs}">normed screening questionnaire</a> is applied, “suspicions regarding mental or physical illness“ must be selected in the list of risks.'
         finding:
-          description: 'incidental findings/suspicions' # 'Description of [] is missing.'
+          description: 'incidental findings/ suspicions' # 'Description of [] is missing.'
           informing:
-            missing: 'handling of incidental findings/suspicions'
+            missing: 'handling of incidental findings/ suspicions'
             description: >-
               {type, select,
-                informingNo {Explanation for missing information regarding incidental findings/suspicions}
+                informingNo {Explanation for missing information regarding incidental findings/ suspicions}
                 other       {Wording for the study information sheet}}
             information: 'If incidental findings or suspicions might be revealed, <a class="linkInternal" href="information" data-action="base#setDummySubmit" data-base-url-param="app_information#pre" data-base-route-i-ds-param="{routeIDs}">prior information</a> must be provided.'
             consent: 'If incidental findings or suspicions might be revealed, <a class="linkInternal" href="consent" data-action="base#setDummySubmit" data-base-url-param="app_consent#consent" data-base-route-i-ds-param="{routeIDs}">consent</a> must be obtained.'
@@ -3440,7 +3437,7 @@ checkDoc:
           otherTypes:
             ethicalOther: 'Specification of other knowledge of information about participants'
             burdensRisksContributorsOther: 'Specification of other burdens/risks for project contributors'
-          ethicalFinding: 'If project contributors may be confronted with incidental findings/suspicions, this must be selected in the list of risks for participants as well.'
+          ethicalFinding: 'If project contributors may be confronted with incidental findings/ suspicions, this must be selected in the list of risks for participants as well.'
           ethicalLegal: 'If project contributors may be confronted with legally relevant facts, the selection for participants must include social, economic or political risks.'
         burdensRisksUninvolved:
           otherTypes:
@@ -3863,27 +3860,75 @@ completeForm:
                                           other {proposals with the case numbers}} {reference}.}}}}
     consent: 'I have taken note of the above information on the processing of my ethics proposal.'
   pdf:
-    text: 'Based on your entries in the Ethiktool, additional PDF documents are required to complement your proposal. Please add them here. The maximum size of a single file is 2 MB. The sum of all PDF files must not exceed 7 MB. </br> If you would like to add multiple documents for the same facet, please combine them into a single PDF file outside of the Ethiktool and then add that file here.'
-    votes: 'Decision letter of the other ethics committee'
+    text: 'Based on your entries in the Ethiktool, additional PDF documents are required to complement your proposal. Please add them here. The maximum size of a single file is 2 MB. The sum of all PDF files must not exceed 7 MB. </br> If you would like to add multiple documents for the same facet, please merge them into a single PDF file outside of the Ethiktool and then add that file here.'
+    votes:
+      text: 'Decision letter of the other ethics committee'
+      icon: >-
+        You selected on the “Votes“ page that this research project has been reviewed by another ethics committee before, resulting in a {result, select,
+                positive {positive}
+                other    {negative}} vote. Please add the decision letter, if possible; otherwise please provide an own PDF file with further explanations.
     projectdetails:
-      dataSet: 'Information and consent form for the original dataset'
-      legitimization: 'Information and consent form for data re-use'
-      begun: >-
-        Participant documents for the {addressee, select,
-                                          children {legal guardians}
-                                          wards    {legal guardians}
-                                          other    {participants}}
-      information: 'Translated participant documents'
-      informationII: >-
-        Participant documents for {information, select,
-                                      post  {after-the-fact}
-                                      other {prior}} information of the {addressee, select,
-                                                                       children {children}
-                                                                       other    {supervised individuals}}
-      measures: 'Additional materials on data collection methods'
-      interventions: 'Additional materials on interventions/measures'
-      otherSources: 'Additional materials on retrieval of data from other sources'
-      dataPrivacy: 'Data privacy statement'
+      dataSet:
+        text: 'Information and consent form for the original dataset'
+        icon: 'You selected on the “Data source“ page that you would like to add the original information and consent form.'
+      legitimization:
+        text: 'Information and consent form for data re-use'
+        icon: 'You selected on the “Data source“ page that participants are explicitly informed about this re-use/re-analysis project and give consent to their data being used.'
+      begun:
+        text: >-
+          Participant documents for the {addressee, select,
+                                            children {legal guardians}
+                                            wards    {legal guardians}
+                                            other    {participants}}
+        icon: 'You selected on the “Core data“ page that the research project has already started. Please add the participant documents that are in use.'
+      information:
+        text: 'Translated participant documents'
+        icon: >-
+          You selected on the “Information“ page that the participant documents for the {addressee, select,
+                children {legal guardians}
+                wards    {legal guardians}
+                other    {participants}} are translated into {isEasy, select,
+                            true  {easy or simple language}
+                            other {}}{isForeign, select,
+                                                               true  {{isEasy, select,
+                                                                         true  { and}
+                                                                         other {}} a foreign language}
+                                                               other {}}.
+      informationII:
+        text: >-
+          Participant documents for {informationII, select,
+                                        post  {after-the-fact}
+                                        other {prior}} information of the {addressee, select,
+                                                                         children {children}
+                                                                         other    {supervised individuals}}
+        icon: >-
+          You selected on the “Information II“ page that the {addressee, select,
+                children {children}
+                other    {supervised individuals}} receive {informationII, select,
+                                                                  post  {after-the-fact}
+                                                                  other {prior}} information about participation.
+      measures:
+        text: 'Supplementary materials on data collection methods'
+        icon: 'You selected on the “Data collection“ page that you would like to add supplementary materials on the data collection methods.'
+      interventions:
+        text: 'Supplementary materials on interventions/measures'
+        icon: 'You selected on the “Data collection“ page that you would like to add supplementary materials on the measures/interventions.'
+      otherSources:
+        text: 'Supplementary materials on retrieval of data from other sources'
+        icon: 'You selected on the “Data collection“ page that individually traceable data from other sources will be added and that you would like to add supplementary materials on these data.'
+      dataPrivacy:
+        text: 'Data privacy statement'
+        icon: >-
+          You selected on the “Data privacy“ page that you would like to add a self-formulated data privacy statement{privacy, select,
+                separate {.}
+                marking  { because the research data are labelled in a way that is not covered by the Ethiktool.}
+                other    { because {isResponsible, select,
+                                      true  {responsibility for the processing of personal data does not lie with {committeeDat} only}
+                                      other {}} {isTransfer, select,
+                                                  true  {{isResponsible, select,
+                                                            true  {and}
+                                                            other {}} personal data are shared with third parties outside of the EAA}
+                                                  other {}}, and therefore the data privacy statement cannot be generated with the Ethiktool.}}
     upload: 'Choose PDF file'
   finish:
     title: 'Download complete proposal'

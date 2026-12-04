@@ -647,15 +647,15 @@ projectdetails:
     risks:
       description: "Description of the risks:\n"
       finding:
-        description: "Description of incidental findings/suspicions:\n {description}"
+        description: "Description of incidental findings/ suspicions:\n {description}"
         informing: >-
-          Handling of incidental findings/suspicions:
+          Handling of incidental findings/ suspicions:
           The {addressee, select,
                 children {legal guardians}
                 wards    {legal guardians}
                 other    {participants}} {type, select,
-                                          always  {are informed of any incidental findings/suspicions that occur (notification mandatory).}
-                                          consent {can select in the consent form whether they would like to be informed about incidental findings/suspicions that occur (notification optional).}
+                                          always  {are informed of any incidental findings/ suspicions that occur (notification mandatory).}
+                                          consent {can select in the consent form whether they would like to be informed about incidental findings/ suspicions that occur (notification optional).}
                                           other   {are not informed of any incidental findings or suspicions. The justification is as follows:
                                                       {description}}}
     risksOccurrence: >-
@@ -772,7 +772,7 @@ participation:
     goals: 'Introduction and aims of the study'
     conflict: 'Potential conflicts of interest by the project contributors'
     procedure: 'Study procedure'
-    informing: 'Incidental findings/suspicions'
+    informing: 'Incidental findings/ suspicions'
     compensation: 'Compensation'
     pro: 'Advantages and disadvantages of participation'
     criteria: 'Inclusion and exclusion criteria'
@@ -1064,7 +1064,7 @@ participation:
                              children {Your child can}
                              wards    {The individual under your supervision can}
                              other    {You can}} participate in the study if }}
-    finding: 'you agree to us informing you of any unusual test results (incidental findings/suspicions)'
+    finding: 'you agree to us informing you of any unusual test results (incidental findings/ suspicions)'
     exclude: >-
       {information, select,
         post  {and because the following does not apply:}
@@ -2040,8 +2040,8 @@ consent:
   optionalHeading: 'Additionally, I take the following decisions:'
   finding: >-
     If the investigation points towards an unusual test result ({savePDF, select,
-          true  {incidental finding/suspicion}
-          other {<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#findingDiv" data-base-route-i-ds-param="{routeIDs}">incidental finding/suspicion</a>}}), informing me about this would allow me to possibly seek further diagnostic assessment. I was informed that knowing about a disease could lead to difficulties in contracting insurance for resulting adversities. I agree to being told about an unusual test result (incidental finding/suspicion).
+          true  {incidental finding/ suspicion}
+          other {<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#findingDiv" data-base-route-i-ds-param="{routeIDs}">incidental finding/ suspicion</a>}}), informing me about this would allow me to possibly seek further diagnostic assessment. I was informed that knowing about a disease could lead to difficulties in contracting insurance for resulting adversities. I agree to being told about an unusual test result (incidental finding/ suspicion).
   personalKeepConsent: >-
     I agree to the storage and use of personal research data {savePDF, select,
           true  {}
@@ -2076,8 +2076,8 @@ consent:
               other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy#demonstrationPersonalKeepConsentDiv" data-base-route-i-ds-param="{routeIDs}">exemplary demonstration</a>}}
       finding: >-
         being informed about unusual test results {savePDF, select,
-          true  {incidental findings/suspicions}
-          other {<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#findingDiv" data-base-route-i-ds-param="{routeIDs}">incidental findings/suspicions</a>}}
+          true  {incidental findings/ suspicions}
+          other {<a class="linkInternal" href="burdensRisks" data-action="base#setDummySubmit" data-base-url-param="app_burdensRisks#findingDiv" data-base-route-i-ds-param="{routeIDs}">incidental findings/ suspicions</a>}}
     lastSplit: ' as well as '
   digital: 'Note: Consent is given by clicking on a corresponding button.'
   oral: 'Note: Consent is documented by a project contributor.'

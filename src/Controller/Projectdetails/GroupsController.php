@@ -149,7 +149,7 @@ class GroupsController extends ControllerAbstract
                 }
             }
             // information measures
-            if (in_array($this->getInformation($appNode,$routeParams),self::prePostArray)) {
+            if (in_array($this->getInformation($appNode,$routeParams),self::prePostArray, true)) {
                 $isExaminedConsentOld = $this->checkElement(self::examinedConsentNode,$groupsNodeLoad->{self::examinedPeopleNode});
                 $isExaminedConsent = array_key_exists(self::examinedConsentNode,$data[self::examinedPeopleNode] ?: []);
                 if (!$isExaminedConsentOld && $isExaminedConsent) {

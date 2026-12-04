@@ -123,7 +123,7 @@
                             <div class="topMarginButtons" {{ stimulus_action('base','setVisibility','change',{'multi': [[type,isNotNew ? text~'Div' : (hasDocs ? pdfDiv : [])]]}) }}>
                                 {{ formRender.addCheckbox(checkbox) }}
                                 {% if isNotNew %}
-                                    {{ formRender.addTextfield(content[text],fontNormal|merge({'visibility': checkbox.vars.checked, 'attributes': {'style': 'margin-bottom: 1rem'}})) }}
+                                    {{ formRender.addTextfield(content[text],fontNormal|merge({'visibility': checkbox.vars.checked, 'attributes': {'style': 'margin-bottom: 1rem'}, 'divClasses': 'ms-1'})) }}
                                 {% elseif hasDocs %}
                                     <div id="{{ pdfDiv }}" class="mt-2 mb-3" style="{{ boolToDisplay(content.consentNew.vars.checked) }}">
                                         {{ formRender.addHint(tempPrefix~'pdf') }}
@@ -151,7 +151,7 @@
         </div> {# origin sources and all further questions #}
         {# modal #}
         {% if origin.vars.value is same as 'new' %}
-            {{ include('components/redirectModal.html.twig',modal|merge({'targetCont': dataSourceController, 'redirectTarget': 'originModal'})) }}
+            {{ include('components/redirectModal.html.twig',modal|merge({'targetCont': dataSourceController, 'redirectTarget': 'originModal', 'preventKey': true})) }}
         {% endif %}
         {{ formRender.addSubmitButtons() }}
     </div> {# entire form including stimulus controller #}

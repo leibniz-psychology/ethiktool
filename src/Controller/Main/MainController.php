@@ -75,7 +75,7 @@ class MainController extends ControllerAbstract
                 $reviewProcess = '';
                 $shortChange = false;
                 if (((string) $applicationProcessNode->{self::chosen})===self::reviewProcessShort) { // review process is short
-                    if ($isShortChoose && !$hasShortDocs && !in_array($this->getCurrentReviewProcess($appNode),[self::reviewShortBegun,self::reviewShortRequested])) { // old committee has no shortDocs, but new one has, and review process is neither begun nor requested
+                    if ($isShortChoose && !$hasShortDocs && !in_array($this->getCurrentReviewProcess($appNode),[self::reviewShortBegun,self::reviewShortRequested], true)) { // old committee has no shortDocs, but new one has, and review process is neither begun nor requested
                         $applicationProcessNode->addChild(self::shortDocsNode);
                         $reviewProcess = self::reviewShortService; // keep input for participation documents
                         $shortChange = true;
@@ -149,7 +149,7 @@ class MainController extends ControllerAbstract
                 $contributorsArray = $this->addZeroIndex($this->xmlToArray($contributorsNode)[self::contributorNode]);
                 // add/remove professorship
                 $isProfessorship = !in_array($committee,self::committeeNoProfessorship);
-                if ((!in_array($oldCommittee,self::committeeNoProfessorship))!==$isProfessorship) {
+                if ((!in_array($oldCommittee,self::committeeNoProfessorship, true))!==$isProfessorship) {
                     if ($isProfessorship) {
                         $this->insertElementBefore(self::professorship,$applicantNode->{self::eMailNode});
                     } else {
@@ -188,7 +188,7 @@ class MainController extends ControllerAbstract
                     $this->removeElement(self::supportNode,$coreDataNode);
                 }
                 // add/remove guidelines node
-                $hasGuidelinesOld = in_array($oldCommittee,self::committeeGuidelines);
+                $hasGuidelinesOld = in_array($oldCommittee,self::committeeGuidelines, true);
                 $hasGuidelines = in_array($committee,self::committeeGuidelines);
                 if (!$hasGuidelinesOld && $hasGuidelines) {
                     $coreDataNode->addChild(self::guidelinesNode);

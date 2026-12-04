@@ -19,9 +19,9 @@ class BurdensRisksType extends TypeAbstract
       foreach (self::burdensRisksTypes as $type => $selections) {
         $typePrefix = $translationPrefix.$type.'.';
         $otherTypes = self::burdensRisksOther[$type];
-        if (in_array($type,[self::risksOccurrenceNode,self::risksTriggerNode])) {
+        if (in_array($type,[self::risksOccurrenceNode,self::risksTriggerNode], true)) {
             foreach ($type===self::risksOccurrenceNode ? ['occurrenceBeforeOther','occurrenceAfterOther'] : ['triggerOther'] as $other) {
-                unset($otherTypes[array_search($other,$otherTypes)]);
+                unset($otherTypes[array_search($other,$otherTypes, true)]);
                 $this->addFormElement($builder,$this->appendText($other),'textarea',hint: $placeholder);
             }
         }
@@ -55,15 +55,15 @@ class BurdensRisksType extends TypeAbstract
     {
         $forms = iterator_to_array($forms);
         // burdens, risks, burdens risks contributors and burdens risks uninvolved
-        foreach (self::burdensRisksTypesAll as $type => $options) {
-            $typeArray = in_array($type,[self::risksOccurrenceNode,self::risksTriggerNode]) ? ($viewData[self::risksNode][$type] ?? []) : $viewData[$type] ?? [];
+        foreach (array_keys(self::burdensRisksTypesAll) as $type) {
+            $typeArray = in_array($type,[self::risksOccurrenceNode,self::risksTriggerNode], true) ? ($viewData[self::risksNode][$type] ?? []) : $viewData[$type] ?? [];
             $this->setSelectedCheckboxesMultiLevel($forms,$typeArray[$type.'Type'] ?? '');
             $tempVal = $type.self::descriptionCap;
             if (array_key_exists($tempVal,$forms)) {
                 $forms[$tempVal]->setData($this->getArrayValue($typeArray,self::descriptionNode)); // description
             }
             // compensation
-            if (in_array($type,[self::burdensRisksContributorsNode,self::burdensRisksUninvolvedNode])) {
+            if (in_array($type,[self::burdensRisksContributorsNode,self::burdensRisksUninvolvedNode], true)) {
                 $compensationNode = $type.'Compensation';
                 $tempArray = $typeArray[self::burdensRisksCompensationNode] ?? [];
                 $forms[$compensationNode]->setData($this->getArrayValue($tempArray,self::chosen));
@@ -100,7 +100,7 @@ class BurdensRisksType extends TypeAbstract
         $newData = [];
         // burdens, risks, burdens risks contributors and burdens risks uninvolved
         foreach (self::burdensRisksTypesAll as $type => $options) {
-            if (!in_array($type,[self::risksOccurrenceNode,self::risksTriggerNode])) {
+            if (!in_array($type,[self::risksOccurrenceNode,self::risksTriggerNode], true)) {
                 $selections = $this->getSelectedCheckboxesMultiLevel($forms,$options,self::burdensRisksOther[$type]);
                 $tempArray = [$type.'Type' => $selections];
                 $isRisks = $type===self::risksNode;

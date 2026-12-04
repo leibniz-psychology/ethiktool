@@ -97,7 +97,7 @@
                                 </div>
                                 <div {% if isOther or hasPDF %} class="mb-4" {% endif %} id="{{ hintDiv }}" style="{{ boolToDisplay(curWidget.vars.checked) }}">
                                     {% if isOther %}
-                                        {{ formRender.addTextfield(content[docTransString~'Description'],fontNormal|merge({'noTopMargin': true})) }}
+                                        {{ formRender.addTextfield(content[docTransString~'Description'],fontNormal|merge({'noTopMargin': true, 'divClasses': 'ms-1'})) }}
                                         {% if hasPDF %}
                                             <div class="mt-4" style="{{ boolToDisplay(not content.easy.vars.checked) }}" {{ stimulus_target(informationController,'pdf') }}>
                                                 {{ formRender.addHint(hint) }}

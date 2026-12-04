@@ -12,16 +12,16 @@ trait ContributorsTrait
     use PageTrait;
 
     // node names
-    protected const eMailNode = 'eMail';
-    protected const phoneNode = 'phone';
-    protected const tasksNodes = ['leader', 'research', 'experiment', 'contact', 'data', 'supervision', 'other'];
-    protected const taskLeader = 'leader'; // must equal one value in $taskNodes
-    protected const taskData = 'data'; // must equal one value in $taskNodes
+    protected const string eMailNode = 'eMail';
+    protected const string phoneNode = 'phone';
+    protected const array tasksNodes = ['leader', 'research', 'experiment', 'contact', 'data', 'supervision', 'other'];
+    protected const string taskLeader = 'leader'; // must equal one value in $taskNodes
+    protected const string taskData = 'data'; // must equal one value in $taskNodes
     // other variables
-    protected const otherDescription = 'otherDescription';
-    protected const otherTask = 'other'; // must be the same value as the key in "tasks"
-    protected const tasksTypes = ['leader' => 'contributors.tasks.leader', 'research' => 'contributors.tasks.research', 'experiment' => 'contributors.tasks.experiment', 'contact' => 'contributors.tasks.contact', 'data' => 'contributors.tasks.data', 'supervision' => 'contributors.tasks.supervision', 'other' => 'contributors.tasks.other']; // must be the same keys as in $tasksNode
-    protected const tasksMandatory = ['leader','experiment','contact','data','supervision']; // mandatory tasks. Must equal the keys from $tasksTypes and in the translation file (contributors->tasks)
+    protected const string otherDescription = 'otherDescription';
+    protected const string otherTask = 'other'; // must be the same value as the key in "tasks"
+    protected const array tasksTypes = ['leader' => 'contributors.tasks.leader', 'research' => 'contributors.tasks.research', 'experiment' => 'contributors.tasks.experiment', 'contact' => 'contributors.tasks.contact', 'data' => 'contributors.tasks.data', 'supervision' => 'contributors.tasks.supervision', 'other' => 'contributors.tasks.other']; // must be the same keys as in $tasksNode
+    protected const array tasksMandatory = ['leader','experiment','contact','data','supervision']; // mandatory tasks. Must equal the keys from $tasksTypes and in the translation file (contributors->tasks)
 
     // methods
 

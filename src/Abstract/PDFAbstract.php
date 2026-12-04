@@ -18,7 +18,7 @@ class PDFAbstract extends ControllerAbstract
     protected static string $linkedPage; // page where the heading is linked to
     protected static bool $isPageLink; // type of page where the heading is linked to, e.g., application data
     protected static string $routeIDs = '';
-    protected const fragment = 'fragment'; // key for $boxContent and for placeholder in translations
+    protected const string fragment = 'fragment'; // key for $boxContent and for placeholder in translations
 
     public function __construct(TranslatorInterface $translator, Pdf $pdf)
     {
@@ -49,7 +49,7 @@ class PDFAbstract extends ControllerAbstract
     protected function getSingleDocsHint(Request $request,string $type, array $allowedParam, bool $hasReviewDocs = true): string
     {
         try {
-            return self::$savePDF && !self::$isCompleteForm ? $this->translateStringPDF('singleDocuments.'.$type,array_merge($allowedParam,['isSingleDocs' => 'true', 'isComplete' => $this->getStringFromBool(CheckDocClass::getDocumentCheck($request,returnCheck: true)), 'hasReviewDocs' => $this->getStringFromBool($hasReviewDocs)])) : '';
+            return self::$savePDF && !self::$isCompleteForm ? $this->translateStringPDF('singleDocuments.'.$type,array_merge($allowedParam,['isSingleDocs' => 'true', 'isComplete' => $this->getStringFromBool(CheckDocClass::getDocumentCheck($request,$this->translator,returnCheck: true)), 'hasReviewDocs' => $this->getStringFromBool($hasReviewDocs)])) : '';
         } catch (\Throwable) {
             return '';
         }
@@ -69,7 +69,7 @@ class PDFAbstract extends ControllerAbstract
     }
 
     /** Creates a string containing all languages the participant documents are translated into.
-     * @param array $informationArray array containing the information of the information page
+     * @param array<string, mixed> $informationArray array containing the information of the information page
      * @return string all languages the participant documents are translated into
      */
     protected function getTranslatedDocuments(array $informationArray): string

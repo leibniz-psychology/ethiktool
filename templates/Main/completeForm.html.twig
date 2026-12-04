@@ -47,10 +47,12 @@
                     {{ formRender.addHeading(titlesPrefix~'pdf') }}
                     <div class="MetaData-Label">{{ (translationPrefix~'pdf.text')|trans|raw }}</div>
                     {% if pdf.votes is defined %}
-                        {{ _self.addPDF(content.votes,completeFormController) }}
+                        <div class="mt-2">
+                            {{ _self.addPDF(content.votes,completeFormController,pdf['votes'],icons['votes']) }}
+                        </div>
                     {% endif %}
                     {% if pdf.projectdetails is defined %}
-                        <div class="mt-2">{{ _self.addLevelPDF(content,pdf.projectdetails,names,isMultiple,'study',{'study': 0, 'group': 0, 'measureTimePoint': 0},completeFormController) }}</div>
+                        <div class="mt-2">{{ _self.addLevelPDF(content,pdf.projectdetails,names,isMultiple,'study',{'study': 0, 'group': 0, 'measureTimePoint': 0},completeFormController,icons['projectdetails']) }}</div>
                     {% endif %}
                 </div>
             {% endif %}
@@ -79,7 +81,7 @@
     {{ formRender.addPreview({},true,firstPage) }}
 {% endblock %}
 
-{% macro addLevelPDF(content,pdf,names,isMultiple,level,ids,stimCont) %}
+{% macro addLevelPDF(content,pdf,names,isMultiple,level,ids,stimCont,icons) %}
     {# Adds the pdf buttons for projectdetails. Input arguments:
         content:    form elements
         pdf:        array indicating which PDFs should be added
@@ -88,34 +90,41 @@
         level:      name of the current level
         ids:        array with keys 'study', 'group', and 'measureTimePoint' indicating the current IDs
         stimCont:   stimulus controller
+        icons:      translated texts for the icons
     #}
-    {% set isStudy, isMeasureTimePoint = level is same as 'study', level is same as 'measureTimePoint' %}
-    <div class="MetaData-Widget">
+    {% set isStudy, isMeasureTimePoint, isCurMultiple = level is same as 'study', level is same as 'measureTimePoint', isMultiple[level] ?? false %}
+    {% if isCurMultiple %}
+        <div class="MetaData-Widget">
+    {% endif %}
     {% for key, value in pdf %}
         {% if key matches '/^\\d+$/' %} {# level #}
-            {% set isCurMultiple = isMultiple[level] %}
             {% if isCurMultiple %}
                 {% set curKey = names[key] ?? [] %}
                 {% set curName = curKey[0] ?? '' %}
                 {{ (('projectdetails.headings.'~level)|trans)~' '~(key+1)~(not isMeasureTimePoint and isCurMultiple and curName is not same as '' ? ' ('~curName~')')~':' }}
             {% endif %}
-            {{ _self.addLevelPDF(content,value,curKey[1] ?? [],isMultiple, isStudy ? 'group' : (isMeasureTimePoint ? 'pdf' : 'measureTimePoint'),ids|merge({(level): key}),stimCont) }}
+            {{ _self.addLevelPDF(content,value,curKey[1] ?? [],isMultiple, isStudy ? 'group' : (isMeasureTimePoint ? 'pdf' : 'measureTimePoint'),ids|merge({(level): key}),stimCont,icons) }}
         {% else %} {# PDFs to be added #}
-            {{ _self.addPDF(content[key~ids['study']~'_'~ids['group']~'_'~ids['measureTimePoint']],stimCont) }}
+            {% set studyID, groupID, measureID = ids['study'], ids['group'], ids['measureTimePoint'] %}
+            {{ _self.addPDF(content[key~studyID~'_'~groupID~'_'~measureID],stimCont,value,icons[studyID][groupID][measureID][key]) }}
         {% endif %}
     {% endfor %}
-    </div>
+    {% if isCurMultiple %}
+        </div>
+    {% endif %}
 {% endmacro %}
 
-{% macro addPDF(form,stimCont) %}
+{% macro addPDF(form,stimCont,labelText,iconText) %}
     {# Adds a pdf button. Input arguments:
-        form:     form to be rendered
-        stimCont: stimulus controller
+        form:      form to be rendered
+        stimCont:  stimulus controller
+        labelText: translated text for the label
+        iconText:  translated text for the icon
     #}
     {% set id = form.vars.name %}
     <div class="MetaData-Widget mb-4">
         <div class="borderLight fitWidth">
-            {{ form_label(form,null,{'id': id}) }}
+            <span>{{ labelText }} {{ formRender.addIcon(iconText) }}</span>
             <div class="MetaData-Widget flex">
                 <label class="Upload my-1 fitWidth" for="{{ id }}">{{ 'completeForm.pdf.upload'|trans }}</label>
                 <div style="display: none">{{ form_widget(form,{'id': id, 'attr': addClass('fitWidth')|merge({'accept': 'application/pdf'})|merge(addTarget(stimCont,'pdf'))}) }}</div>

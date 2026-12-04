@@ -1,10 +1,64 @@
-# Ethiktool source code
-This repository contains the source code for the “Ethiktool” software, which is hosted by the Leibniz Institute for Psychology (ZPID) at https://ethiktool.org.
+# Ethiktool
 
-**Licence**: The source code provided in this repository, the Ethiktool, all its texts, content and links (including texts, content and links on all of its subpages) are licensed under the open source software licence “European Union Public Licence” in its version 1.2 of May 19th, 2017 (EUPL v. 1.2; see https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12 and the license tab) and constitute “the work” in terms of this licence. In particular, any derivative works (e.g., extension, modification) are also part of the work and subject to this licence. The work may only be distributed or communicated under the terms of this licence, and no additional terms or conditions may be offered or imposed on the work (“CopyLeft”).
+[![Main Workflow](https://github.com/leibniz-psychology/I3_Ethiktool/actions/workflows/wf-main.yml/badge.svg)](https://github.com/leibniz-psychology/I3_Ethiktool/actions/workflows/wf-main.yml)
+[![Docker](https://badgen.net/badge/icon/docker?icon=docker&label)](https://portal.azure.com/)
+![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=flat&logo=php&logoColor=white&label=8.2)
+![Symfony](https://img.shields.io/badge/symfony-6.3-informational)
 
-**About the Ethiktool**: The Ethiktool is a software for the dialogue-oriented user-guided generation of ethics applications and all participant documents for research involving human participants. The Ethiktool has been developed by a project team at ZPID and Chemnitz University of Technology (TUC) led by Prof. Alexandra Bendixen (TUC) and with financial support by the [Volkswagen Foundation](https://www.volkswagenstiftung.de/en/funding/funding-offer/pioneer-projects-impetus-german-research-system). More information on the project can be found [here](https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html).
+Web-frontend for the "Ethiktool" software, which supports applicants in writing their ethics proposal.
 
-**Using the Ethiktool**: Use of the Ethiktool is free of charge. We are happy to support you in introducing the Ethiktool at your institution and to include a version that is tailored to your institution into our software. If you are interested, please contact us at ethiktool@tu-chemnitz.de.
+## Project Overview
 
-You use the software on your own responsibility. Neither ZPID nor TUC nor any party otherwise connected to the Ethiktool assume any responsibility or liability for the correctness of the generated documents in terms of content or lawfulness, nor for the assessment of the ethical admissibility and legitimacy of the planned research. The responsibility to conduct the research in a legally and ethically impeccable manner remains solely with the researchers or – in cases that include responsibility or liability of other bodies – with those bodies.  The responsibility for ethics assessment remains solely with the applicable ethics committee or review board or with the persons, bodies and organisations that are commissioned by the respective committee or board.
+|               |                             |
+|:--------------|-----------------------------|
+| Product Owner |                             |
+| Developer     | [tw@leibniz-psychology.org] |
+| dev url       | [ethiktool.dev.zpid.org]    |
+| stg url       | [ethiktool.stg.zpid.org]    |
+| beta url      | [ethiktool.beta.zpid.org]   |
+| prod url      | [ethiktool.org]             |
+| Language      | PHP 8.4.x                   |
+| Framework     | Symfony 7.4.x               |
+| CSS           | Bootstrap 5.x, Tailwind     |
+| JS            | pure JS, popper.js          |
+
+## Test container
+
+To check and validate runtime/errors test locally.
+
+### Complete local
+
+Build your image and test it local
+
+```bash
+docker buildx build -t "ethiktool:local" .
+docker run -d --name ethiktool -p 8081:80 ethiktool:local
+```
+
+### Run Container-Registry-images locally
+
+To validate e.g. k8s errors, login to ACR, start local container and login:
+
+Login to ACR:
+
+```bash
+az login
+az acr login --name crzpiddev
+```
+
+Run the image:
+
+```bash
+docker run -d --name ethiktool -p 8081:80 crzpiddev.azurecr.io/ethiktool:latest
+docker exec -it ethiktool bash
+```
+
+Open in browser:
+
+[http://localhost:8081/en/main](http://localhost:8081/en/main)
+
+[tw@leibniz-psychology.org]: mailto:tw@leibniz-psychology.org
+[ethiktool.dev.zpid.org]: https://ethiktool.dev.zpid.org/de/main
+[ethiktool.stg.zpid.org]: https://ethiktool.stg.zpid.org/de/main
+[ethiktool.beta.zpid.org]: https://ethiktool.stg.zpid.org/de/main
+[ethiktool.org]: https://ethiktool.org/de/main

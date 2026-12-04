@@ -1,5 +1,5 @@
 {# used for loading a form into a modal #}
-<div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true" data-modal-form-target="modal" data-bs-backdrop="static" data-bs-keyboard="false" {% if formTarget is defined %} {{ stimulus_target(targetCont,formTarget) }} {% endif %}>
+<div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true" data-modal-form-target="modal" data-bs-backdrop="static" {% if formTarget is defined %} {{ stimulus_target(targetCont,formTarget) }} {% endif %}>
     <div class="modal-dialog modal-content" style="max-width: max-content">
         <div class="modal-header">
             <h5 class="modal-title" {% if labelTarget is defined %} {{ stimulus_target(targetCont,labelTarget) }} {% endif %}>{{ modalTitle }}</h5>

@@ -13,9 +13,9 @@ class LandingController extends ControllerAbstract
 {
     use LandingTrait;
 
-    private const copy = 'copy';
-    private const remove = 'remove';
-    private const edit = 'edit';
+    private const string copy = 'copy';
+    private const string remove = 'remove';
+    private const string edit = 'edit';
 
     #[Route(self::landing,self::landing)]
     public function showLanding(Request $request): Response

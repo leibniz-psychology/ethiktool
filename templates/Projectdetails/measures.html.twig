@@ -183,7 +183,7 @@
                 {% if isOther %}
                     {% set other = content[value~'Text'] %}
                     <div class="MetaData-Widget mb-1 grid" id="{{ other.vars.name }}" style="{{ isCheckedStyle }}">
-                        {{ form_widget(other) }}
+                        {{ form_widget(other,{'attr': addClass('ms-1')}) }}
                         {# documentation #}
                         {% if value in documentationTypes|keys %}
                             <div class="my-4" id="{{ value~'Div' }}">

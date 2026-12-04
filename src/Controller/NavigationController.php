@@ -26,7 +26,7 @@ class NavigationController extends ControllerAbstract
             // application data
             $windows[self::appDataNodeName] = [$this->setSubMenu(self::appDataNodeName,$request,cutName: false)];
             // contributors
-            $windows[self::contributorsNodeName] = [self::label => 'app_contributors', self::error => CheckDocClass::getDocumentCheck($request,'contributors')];
+            $windows[self::contributorsNodeName] = [self::label => 'app_contributors', self::error => CheckDocClass::getDocumentCheck($request,$this->translator,'contributors')];
             // project details
             $projectDetailsArray = [];
             foreach ($this->addZeroIndex($this->xmlToArray($appNode->{self::projectdetailsNodeName})[self::studyNode]) as $studyIndex => $study) {
@@ -36,7 +36,7 @@ class NavigationController extends ControllerAbstract
                     }
                 }
             }
-            $windows[self::projectdetailsNodeName] = [[self::label => $this->translateString('pages.projectdetails.title'), self::route => 'app_landing', self::subPages => $projectDetailsArray, self::error => CheckDocClass::getDocumentCheck($request,self::projectdetailsNodeName)]];
+            $windows[self::projectdetailsNodeName] = [[self::label => $this->translateString('pages.projectdetails.title'), self::route => 'app_landing', self::subPages => $projectDetailsArray, self::error => CheckDocClass::getDocumentCheck($request,$this->translator,self::projectdetailsNodeName)]];
         } else {
             foreach (array_keys($windows) as $page) {
                 $isNotContributors = $page!==self::contributorsNodeName;

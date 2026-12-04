@@ -40,55 +40,55 @@ abstract class ControllerAbstract extends AbstractController
     use ProjectdetailsTrait;
     use CompleteFormTrait;
     use BetaCommitteeTrait;
-    protected const pageTitle = 'pageTitle'; // variable name for the twig variable for the title of the page
-    public const submitDummy = 'submitDummy'; // name of the form element that hold the route to redirect to; needed in TypeAbstract, therefore public
-    protected const landing = 'landing'; // name of the session variable
-    protected const content = 'content'; // name of the variable that is passed to the template
-    protected const routeOrder = ['app_coreData','app_votes','app_medicine','app_summary','app_contributors','app_landing','app_dataSource','app_groups','app_information','app_informationII','app_consent','app_measures','app_burdensRisks','app_compensation','app_texts','app_informationIII','app_legal','app_dataPrivacy','app_dataReuse','app_contributor']; // must equal the route names
+    protected const string pageTitle = 'pageTitle'; // variable name for the twig variable for the title of the page
+    public const string submitDummy = 'submitDummy'; // name of the form element that hold the route to redirect to; needed in TypeAbstract, therefore public
+    protected const string landing = 'landing'; // name of the session variable
+    protected const string content = 'content'; // name of the variable that is passed to the template
+    protected const array routeOrder = ['app_coreData','app_votes','app_medicine','app_summary','app_contributors','app_landing','app_dataSource','app_groups','app_information','app_informationII','app_consent','app_measures','app_burdensRisks','app_compensation','app_texts','app_informationIII','app_legal','app_dataPrivacy','app_dataReuse','app_contributor']; // must equal the route names
     // constant variables for node names
-    protected const docName = 'document'; // array of documents. Each time an input is made, a copy is added. If the page is left, all copies except the most recent one are removed.
-    protected const docNameRecent = 'documentRecent'; // Same as 'document' but including changes on other pages. Will be used if the xml-file or the single documents are downloaded before the page is left, but only on pages whose inputs may affect other pages. Therefore, the key only exists on such pages.
-    protected const contributorsSessionName = 'contributors'; // name of the key in the session where the most recent contributors are stored
-    public const fileName = 'fileName'; // needed in NewFormType, therefore public
-    protected const saveNodeName = 'saveDate';
-    protected const pdfNodeName = 'pdfDate';
-    protected const appDataNodeName = 'AppData';
-    protected const contributorsNodeName = 'Contributors';
-    protected const projectdetailsNodeName = 'Projectdetails';
-    protected const completeFormNodeName = 'CompleteForm';
-    protected const language = 'language'; // value needs to be the same as in PageTrait
+    protected const string docName = 'document'; // array of documents. Each time an input is made, a copy is added. If the page is left, all copies except the most recent one are removed.
+    protected const string docNameRecent = 'documentRecent'; // Same as 'document' but including changes on other pages. Will be used if the xml-file or the single documents are downloaded before the page is left, but only on pages whose inputs may affect other pages. Therefore, the key only exists on such pages.
+    protected const string contributorsSessionName = 'contributors'; // name of the key in the session where the most recent contributors are stored
+    public const string fileName = 'fileName'; // needed in NewFormType, therefore public
+    protected const string saveNodeName = 'saveDate';
+    protected const string pdfNodeName = 'pdfDate';
+    protected const string appDataNodeName = 'AppData';
+    protected const string contributorsNodeName = 'Contributors';
+    protected const string projectdetailsNodeName = 'Projectdetails';
+    protected const string completeFormNodeName = 'CompleteForm';
+    protected const string language = 'language'; // value needs to be the same as in PageTrait
     protected static bool $savePDF = false; // indicates if the pdf should be saved
     protected static bool $isCompleteForm = false; // indicates if the complete proposal should be created
-    protected const customPDForder = [self::dataSetNode, self::legitimizationNode, self::privacyNode, 'begun', self::informationNode, self::informationIINode, self::measuresNode, self::interventionsNode, self::otherSourcesNode]; // order of custom PDFs
-    public const loadInput = 'loadInput'; // form element that holds the loaded xml-file; needed in TypeAbstract, therefore public
-    protected const subPages = 'subPages';
-    protected const label = 'label';
-    protected const route = 'route';
-    protected const routeIDs = 'routeIDs';
-    protected const error = 'error';
+    protected const array customPDForder = [self::dataSetNode, self::legitimizationNode, self::privacyNode, 'begun', self::informationNode, self::informationIINode, self::measuresNode, self::interventionsNode, self::otherSourcesNode]; // order of custom PDFs
+    public const  string loadInput = 'loadInput'; // form element that holds the loaded xml-file; needed in TypeAbstract, therefore public
+    protected const string subPages = 'subPages';
+    protected const string label = 'label';
+    protected const string route = 'route';
+    protected const string routeIDs = 'routeIDs';
+    protected const string error = 'error';
 
-    protected const fileNameTemp = 'fileNameTemp';
-    protected const committeeTemp = 'committeeTemp';
-    protected const requirementsTemp = 'requirementsTemp';
-    protected const technicalHintTemp = 'technicalHintTemp';
-    protected const committeeChangeTemp = 'committeeChangeTemp';
-    protected const wrongPassword = 'wrongPassword'; // session variable indicating that a wrong password was entered
-    protected const tempFolder = 'tmpFiles'; // name of folder where PDFs will be temporarily saved if the complete proposal is created. Must be equal to the name in knp_snappy.yaml
-    protected const newForm = 'newForm'; // name of session variable indicating that a new proposal was created successfully
-    protected const pdfLoad = 'pdfLoadFailure'; // name of session variable indicating that a custom pdf could not be added
-    protected const xmlLoad = 'xmlFailure'; // name of session variable indicating that the xml could not be loaded
-    protected const loadSuccess = 'loadSuccess'; // name of session variable indicating the xml was successfully loaded
-    protected const errorModal = 'errorMessage'; // name of session variable indicating that an error occurred and the user was redirected to the main page
-    protected const preview = 'preview'; // name of the session variable indicating the position of the preview
+    protected const string fileNameTemp = 'fileNameTemp';
+    protected const string committeeTemp = 'committeeTemp';
+    protected const string requirementsTemp = 'requirementsTemp';
+    protected const string technicalHintTemp = 'technicalHintTemp';
+    protected const string committeeChangeTemp = 'committeeChangeTemp';
+    protected const string wrongPassword = 'wrongPassword'; // session variable indicating that a wrong password was entered
+    protected const string tempFolder = 'tmpFiles'; // name of folder where PDFs will be temporarily saved if the complete proposal is created. Must be equal to the name in knp_snappy.yaml
+    protected const string newForm = 'newForm'; // name of session variable indicating that a new proposal was created successfully
+    protected const string pdfLoad = 'pdfLoadFailure'; // name of session variable indicating that a custom pdf could not be added
+    protected const string xmlLoad = 'xmlFailure'; // name of session variable indicating that the xml could not be loaded
+    protected const string loadSuccess = 'loadSuccess'; // name of session variable indicating the xml was successfully loaded
+    protected const string errorModal = 'errorMessage'; // name of session variable indicating that an error occurred and the user was redirected to the main page
+    protected const string preview = 'preview'; // name of the session variable indicating the position of the preview
     private string $previewTab = 'previewTab'; // name of the session variable indicating the active preview tab
     private string $previewTabApplication = 'tabApplication'; // name of application preview tab
-    protected const quit = 'quit'; // name of session variable indicating that the proposal should be saved before quitting the tool
-    protected const pageErrors = 'pageErrors'; // name of twig variable containing the errors on a single page
-    protected const dummyString = 'dummyString'; // dummy string used as a placeholder if multiple elements are listed separated by a comma except for the last two elements
-    private const answerYes = 'yes'; // answer for brief report (same for following three variables)
-    private const answerNo = 'no';
-    private const answerUnclear = 'unclear';
-    private const answerRestricted = 'restricted';
+    protected const string quit = 'quit'; // name of session variable indicating that the proposal should be saved before quitting the tool
+    protected const string pageErrors = 'pageErrors'; // name of twig variable containing the errors on a single page
+    protected const string dummyString = 'dummyString'; // dummy string used as a placeholder if multiple elements are listed separated by a comma except for the last two elements
+    private const string answerYes = 'yes'; // answer for brief report (same for following three variables)
+    private const string answerNo = 'no';
+    private const string answerUnclear = 'unclear';
+    private const string answerRestricted = 'restricted';
     private Fpdi $fpdi; // used for merging PDFs
     private string $failureName;
     private PdfCollection $pdfParticipation;
@@ -96,7 +96,7 @@ abstract class ControllerAbstract extends AbstractController
 
     public function __construct(TranslatorInterface $translator)
     {
-        self::$translator = $translator;
+        $this->translator = $translator;
     }
 
     // functions
@@ -176,11 +176,13 @@ abstract class ControllerAbstract extends AbstractController
     {
         $session = $request->getSession();
         $committeeParams = $session->get(self::committeeParams) ?? [self::committeeType => 'noCommittee', self::toolVersionAttr => self::toolVersion];
+        $xml = $this->getXMLfromSession($session);
         $returnArray = array_merge($committeeParams,
             [self::content => $form,
              'isUpdateTime' => $this->getUpdateTimeString(),
              self::committeeParams => $committeeParams,
-             'committeeBeta' => $this->getCommitteeTypesBeta()]);
+             'committeeBeta' => $this->getCommitteeTypesBeta(),
+              self::reviewProcess => $xml ? $this->getCurrentReviewProcess($xml) : '']);
         if ($pageTitle!=='') {
             $returnArray[self::pageTitle] = $pageTitle;
             $returnArray[self::preview] = (int) ($session->get(self::preview) ?? 0);
@@ -214,16 +216,9 @@ abstract class ControllerAbstract extends AbstractController
     protected function getUpdateTimeString(): string
     {
         try { // set times for maintenance messages
-            $currentTime = $this->getCurrentTime();
-            $date = $currentTime;
+            $date = $this->getCurrentTime();
             $timeString = strtotime($date->format('H:i:s'));
-            $date = $date->format('l')==='Monday' ? ($timeString>=strtotime('7:30:00') ? ($timeString<strtotime('8:00:00') ? 'before' : ($timeString<strtotime('8:30:00') ? 'during' : '')) : '') : '';
-            // upgrade
-            if ($date==='') {
-                $currentUnix = $currentTime->format('U');
-                $date = $currentUnix>=mktime(8,30,0,11,23,26) ? ($currentUnix<mktime(12,30,0,11,24,26) ? 'upgradeBefore' : ($currentUnix<mktime(16,00,0,11,24,26) ? 'upgradeDuring' : '')) : '';
-            }
-            return $date;
+            return $date->format('l')==='Monday' ? ($timeString>=strtotime('7:30:00') ? ($timeString<strtotime('8:00:00') ? 'before' : ($timeString<strtotime('8:30:00') ? 'during' : '')) : '') : '';
         } catch (\Throwable) {
             return '';
         }
@@ -381,8 +376,7 @@ abstract class ControllerAbstract extends AbstractController
                         $session->clear();
                         $session->set(self::xmlLoad,'');
                     }
-                } catch (\Throwable $throwable) { // xml-file could not be loaded
-                    dd($throwable);
+                } catch (\Throwable) { // xml-file could not be loaded
                     $session->set(self::xmlLoad, '');
                 }
                 return $this->redirectToRoute('app_main');
@@ -666,9 +660,9 @@ abstract class ControllerAbstract extends AbstractController
             $appDataArray = $this->xmlToArray($appNode->{self::appDataNodeName});
             foreach ([self::coreDataNode,self::voteNode,self::medicine,self::summary] as $page) {
                 $hasPage = $appDataArray[$page]!=='';
-                $tempArray[] = [self::label => $this->translateString($tempVal.$page),self::route => $hasPage ? 'app_'.$page : '',self::error => $hasPage && CheckDocClass::getDocumentCheck($request,$page)];
+                $tempArray[] = [self::label => $this->translateString($tempVal.$page),self::route => $hasPage ? 'app_'.$page : '',self::error => $hasPage && CheckDocClass::getDocumentCheck($request,$this->translator,$page)];
             }
-            $returnArray = [self::label => $this->translateString($tempVal.'title'),self::route => 'app_landing',self::subPages => $tempArray, self::error => CheckDocClass::getDocumentCheck($request,self::appDataNodeName)];
+            $returnArray = [self::label => $this->translateString($tempVal.'title'),self::route => 'app_landing',self::subPages => $tempArray, self::error => CheckDocClass::getDocumentCheck($request,$this->translator,self::appDataNodeName)];
         } elseif ($isOverview) { // overview of one combination in the sidebar
             if ($this->getMultiStudyGroupMeasure($appNode)) {
                 $headingTrans = $this->getProjectdetailsHeadings();
@@ -677,14 +671,14 @@ abstract class ControllerAbstract extends AbstractController
                     self::label => $headingTrans[self::studyNode].($studyID+1).'/ '.$headingTrans[self::groupNode].($groupID+1).'/ '.$headingTrans[self::measureTimePointNode].($measureID+1),
                     self::route => 'app_landing',
                     self::routeIDs => $curRouteIDs,
-                    self::error => CheckDocClass::getDocumentCheck($request,self::projectdetailsNodeName,routeIDs: $curRouteIDs)];
+                    self::error => CheckDocClass::getDocumentCheck($request,$this->translator,self::projectdetailsNodeName,routeIDs: $curRouteIDs)];
             } else { // only one study, group, and measure time point
                 $curRouteIDs = [self::studyID => 1, self::groupID => 1, self::measureID => 1];
                 $returnArray = [
                     self::label => $this->translateString('projectdetails.sidebar'),
                     self::route => 'app_landing',
                     self::routeIDs => $curRouteIDs,
-                    self::error => CheckDocClass::getDocumentCheck($request,self::projectdetailsNodeName,routeIDs: $curRouteIDs)];
+                    self::error => CheckDocClass::getDocumentCheck($request,$this->translator,self::projectdetailsNodeName,routeIDs: $curRouteIDs)];
             }
         } else { // overview of one measure time point
             $reviewProcess = $session->get(self::reviewProcess);
@@ -712,7 +706,7 @@ abstract class ControllerAbstract extends AbstractController
                     [self::label => $this->translateString($prefix.$page.(str_contains($page,self::informationNode) ? $sidebarSuffix : '')),
                         self::route => $route,
                         self::routeIDs => $routeIDs,
-                        self::error => $route!=='' && CheckDocClass::getDocumentCheck($request,$page,routeIDs: $routeIDs)];
+                        self::error => $route!=='' && CheckDocClass::getDocumentCheck($request,$this->translator,$page,routeIDs: $routeIDs)];
             }
         }
         return $returnArray;
@@ -884,7 +878,7 @@ abstract class ControllerAbstract extends AbstractController
     }
 
     /** Checks if burdens or risks except 'noBurdens' and 'noRisks' are selected.
-     * @param array $burdensRisksArray array containing the burdens and risks information
+     * @param array<string, mixed> $burdensRisksArray array containing the burdens and risks information
      * @param bool $checkFinding if true, then for risks, true is only returned if not only finding is selected
      * @return bool true if burdens or risks are selected, false otherwise
      */
@@ -1181,7 +1175,7 @@ abstract class ControllerAbstract extends AbstractController
     {
         $tempArray = ['committeeType' => $committeeType, self::toolVersionAttr => self::toolVersion, self::isCommitteeBeta => in_array($committeeType,$this->getCommitteeTypesBeta(),true)];
         foreach (['committeeNom','committeeGen','committeeDat','committeeAcc','committeeLocation','committeeLocationPure','committeeLocationDat','committeeLocationGen'] as $type) {
-            $tempArray[$type] = self::$translator->trans('committee.'.$type,['committee' => $committeeType],'messages',$locale);
+            $tempArray[$type] = $this->translator->trans('committee.'.$type,['committee' => $committeeType],'messages',$locale);
         }
         if ($setSession) {
             $session->set(self::committeeParams,$tempArray); // separate elements
@@ -1241,7 +1235,7 @@ abstract class ControllerAbstract extends AbstractController
     protected function getErrors(Request $request, string $page = '', bool $returnCheck = false, SimpleXMLElement|bool $element = null ): string|bool
     {
         try {
-            return CheckDocClass::getDocumentCheck($request, $page, $returnCheck, $element, false);
+            return CheckDocClass::getDocumentCheck($request,$this->translator, $page, $returnCheck, $element, false);
         } catch (\Throwable) {
             return ''; // no need to return false if $returnCheck is true because an empty string is considered false
         }
@@ -1940,6 +1934,7 @@ abstract class ControllerAbstract extends AbstractController
 
     /** Updates the xml-file.
      * @param SimpleXMLElement $xml loaded xml-file
+     * @throws \DOMException
      */
     private function updateXML(Request $request, SimpleXMLElement $xml): void
     {
@@ -2047,7 +2042,7 @@ abstract class ControllerAbstract extends AbstractController
             }
             // updates for versions before 4.4.0
             $hasGuidelines = $this->checkElement(self::guidelinesNode,$coreDataNode);
-            if ($isSmaller440 && in_array($committeeType,self::committeeSupport) && !$this->checkElement(self::supportNode,$coreDataNode)) { // support question may have been removed accidentally in 4.3.0
+            if ($isSmaller440 && in_array($committeeType,self::committeeSupport, true) && !$this->checkElement(self::supportNode,$coreDataNode)) { // support question may have been removed accidentally in 4.3.0
                 if ($hasGuidelines) {
                     $this->insertElementBefore(self::supportNode,$coreDataNode->{self::guidelinesNode});
                 } else {
@@ -2055,7 +2050,7 @@ abstract class ControllerAbstract extends AbstractController
                 }
             }
             // updates for versions before 4.5.0
-            if ($isSmaller450 && !$this->checkElement(self::guidelinesNode,$coreDataNode) && in_array($committeeType,self::committeeGuidelines)) { // TODO: remove
+            if ($isSmaller450 && !$this->checkElement(self::guidelinesNode,$coreDataNode) && in_array($committeeType,self::committeeGuidelines, true)) { // TODO: remove
                 $coreDataNode->addChild(self::guidelinesNode);
             }
             // updates for versions before 4.6.0
@@ -2454,7 +2449,7 @@ abstract class ControllerAbstract extends AbstractController
                                     $compensationDescription = $hasCompensation ? trim(htmlspecialchars((string)$compensationNode->{self::descriptionNode})) : '';
                                     if ($isBurdens) {
                                         if ($hasCompensation) {
-                                            $curNode->{self::descriptionNode} = trim(((string)$curNode->{self::descriptionNode})."\n".$compensationDescription); // move compensation description to burdens description
+                                            $curNode->{self::descriptionNode} = trim($curNode->{self::descriptionNode}."\n".$compensationDescription); // move compensation description to burdens description
                                         }
                                         $this->removeElement('burdensNoDescription', $burdensRisksNode); // remove description if 'no burdens' was selected
                                         $this->updateMultiSelectionOther($typeNode, $burdensTypesNodeCloned, ['sensitive' => 'burdensSensitive']);
@@ -2603,14 +2598,12 @@ abstract class ControllerAbstract extends AbstractController
                             // updates for versions before 4.6.0
                             $isFull = str_contains($reviewProcess,self::reviewProcessFull);
                             $dataReuseNode = $measureTimePointNode->{self::dataReuseNode};
-                            if ($isSmaller460) {
-                                if ($isFull) {
-                                    $this->insertElementBefore(self::countryNode, $measuresNode->{self::durationNode});
-                                    if ($this->checkElement(self::confirmIntroNode,$dataReuseNode)) {
-                                        $this->insertElementBefore(self::disseminationNode,$dataReuseNode->{self::confirmIntroNode});
-                                    } else {
-                                        $dataReuseNode->addChild(self::disseminationNode);
-                                    }
+                            if ($isSmaller460 && $isFull) {
+                                $this->insertElementBefore(self::countryNode, $measuresNode->{self::durationNode});
+                                if ($this->checkElement(self::confirmIntroNode,$dataReuseNode)) {
+                                    $this->insertElementBefore(self::disseminationNode,$dataReuseNode->{self::confirmIntroNode});
+                                } else {
+                                    $dataReuseNode->addChild(self::disseminationNode);
                                 }
                             }
                             // updates for versions before 4.7.0
@@ -2691,7 +2684,6 @@ abstract class ControllerAbstract extends AbstractController
     /** Updates the type of pre or preComplete information.
      * @param SimpleXMLElement $informationNode parent node of the node to be updated
      * @param string $type name of the node to be updated
-     * @return void
      */
     private function updateInformationType(SimpleXMLElement $informationNode, string $type): void
     {
@@ -2703,9 +2695,8 @@ abstract class ControllerAbstract extends AbstractController
 
     /** Updates a multi selection by removing all children from $typeNode that have no equivalent in $types.
      * @param SimpleXMLElement $typeNode Node where children may get removed
-     * @param array $types names of children that are not removed
+     * @param string[] $types names of children that are not removed
      * @param string $otherNode name of node that gets created and where all descriptions of removed elements will be added
-     * @return void
      */
     private function updateMultiSelection(SimpleXMLElement $typeNode, array $types, string $otherNode): void
     {
@@ -2731,8 +2722,7 @@ abstract class ControllerAbstract extends AbstractController
 
     /** Moves nodes into sub-categories.
      * @param SimpleXMLElement $node node that gets updated
-     * @param array $categories new category order
-     * @return void
+     * @param array<string, string[]> $categories new category order
      */
     private function updateMultiSelectionOrder(SimpleXMLElement $node, array $categories): void
     {
@@ -2756,8 +2746,7 @@ abstract class ControllerAbstract extends AbstractController
     /** For each key in $options, if $oldNode has a child with that name, a child with the respective value is created for $newNode (if not already existing). This node is added a child with name $value.'Other'.
      * @param SimpleXMLElement $newNode node where the new nodes may be appended
      * @param SimpleXMLElement $oldNode node where existence of children is checked
-     * @param array $options keys: node names to be checked in $oldNode, values: names of children that may be added to $newNode
-     * @return void
+     * @param array<string, string> $options keys: node names to be checked in $oldNode, values: names of children that may be added to $newNode
      */
     private function updateMultiSelectionOther(SimpleXMLElement $newNode, SimpleXMLElement $oldNode, array $options): void
     {
@@ -2775,7 +2764,6 @@ abstract class ControllerAbstract extends AbstractController
 
     /** Removes the template selection for con and eventually adds a description node.
      * @param SimpleXMLElement $conNode node containing the information about the cons
-     * @return void
      */
     protected function removeConTemplate(SimpleXMLElement $conNode): void
     {
@@ -2880,7 +2868,7 @@ abstract class ControllerAbstract extends AbstractController
      */
     protected function translateStringPDF(string $string, array $parameters = []): string
     {
-        return self::$translator->trans($string,$parameters,'pdf');
+        return $this->translator->trans($string,$parameters,'pdf');
     }
 
     /** Gets the tool version from the xml-file.
@@ -2897,7 +2885,7 @@ abstract class ControllerAbstract extends AbstractController
      * @return array<string, bool|string> array with following parameters: bool isAnonymized: whether personal research data are anonymized, bool isPurposeReuse: whether personal research data are kept for reuse, bool dataReuse: whether the privacy document should is/can be created by the tool ('tool') or not ('noTool'), string personal: how the data is processed
      */
     protected function getPrivacyReuse(array $privacyArray): array
-    { // added here because it is used by updateNodesByReviewProcess
+    {
         $returnParams = ['personal' => 'noTool', 'isAnonymized' => false, 'isPurposeReuse' => false, self::dataReuseNode => 'noTool'];
         if (array_key_exists(self::createNode,$privacyArray)) {
             $create = $privacyArray[self::createNode][self::chosen];
@@ -2971,7 +2959,7 @@ abstract class ControllerAbstract extends AbstractController
      */
     protected function getFirstInclusion(string $addressee, string $limit, string $minAge, string $maxAge, string $locale): string
     {
-        return self::$translator->trans('projectdetails.pages.groups.criteria.include.addressee',[self::addressee => $addressee, 'limits' => $limit, 'minAge' => $minAge, 'maxAge' => $maxAge],'messages',$locale);
+        return $this->translator->trans('projectdetails.pages.groups.criteria.include.addressee',[self::addressee => $addressee, 'limits' => $limit, 'minAge' => $minAge, 'maxAge' => $maxAge],'messages',$locale);
     }
 
     /** Adds the legal nodes to the xml-document. Which nodes are added depends on the information, the location and the loan question.
@@ -3083,7 +3071,7 @@ abstract class ControllerAbstract extends AbstractController
      * @return array of the node
      */
     protected function xmlToArray(SimpleXMLElement $element): array
-    { // added here because it is used by updateNodesByReviewProcess
+    {
         return $this->convertEmptyArray(json_decode(json_encode($element),true));
     }
 

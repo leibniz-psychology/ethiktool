@@ -11,6 +11,7 @@ use DateTime;
 use Exception;
 use Symfony\Component\HttpFoundation\Request;
 use SimpleXMLElement;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class CheckDocClass extends ControllerAbstract
 {
@@ -71,13 +72,12 @@ class CheckDocClass extends ControllerAbstract
     private bool $allInformationSelected = true; // gets false if any pre or post information is not answered
     private bool $anyInformation = false; // gets true if any information is pre or post
     // prefixes
-    private const appDataPrefix = 'checkDoc.appData.';
-    private const contributorsPrefix = 'checkDoc.contributors.';
-    private const projectdetailsPrefix = 'checkDoc.projectdetails.pages.';
-    private const missingPrefix = 'checkDoc.missing.';
-    private const missingSingle = 'checkDoc.missing.single';
-    private const missingMultiple = 'checkDoc.missing.multiple';
-    private const missingTypes = 'checkDoc.projectdetails.missingTypes';
+    private const string appDataPrefix = 'checkDoc.appData.';
+    private const string contributorsPrefix = 'checkDoc.contributors.';
+    private const string projectdetailsPrefix = 'checkDoc.projectdetails.pages.';
+    private const string missingPrefix = 'checkDoc.missing.';
+    private const string missingSingle = 'checkDoc.missing.single';
+    private const string missingMultiple = 'checkDoc.missing.multiple';
 
     /** Creates an object of CheckDocClass and checks the document for errors. If an xml document is passed, the entire document is checked.
      * @param string $page if not an empty string, only the errors on a single page are checked
@@ -88,9 +88,9 @@ class CheckDocClass extends ControllerAbstract
      * @return string|bool if \$page is an empty string and \$returnCheck is true: true is no errors were found, false otherwise; otherwise: string with errors or message that no errors were found
      * @throws Exception if an error occurs during the check
      */
-    public static function getDocumentCheck(Request $request, string $page = '', bool $returnCheck = false, SimpleXMLElement|bool $element = null, bool $onlyError = true, array $routeIDs = []): string|bool
+    public static function getDocumentCheck(Request $request, TranslatorInterface $translator, string $page = '', bool $returnCheck = false, SimpleXMLElement|bool $element = null, bool $onlyError = true, array $routeIDs = []): string|bool
     {
-        $checkDoc = new CheckDocClass(self::$translator);
+        $checkDoc = new CheckDocClass($translator);
         $session = $request->getSession();
         // set variables
         $appNode = $checkDoc->getXMLfromSession($session,getRecent: true);
@@ -387,7 +387,8 @@ class CheckDocClass extends ControllerAbstract
             if ($this->checkLabel==='') {
                 $this->checkLabel = $this->getNoError();
             }
-        } catch (\Throwable) {
+        } catch (\Throwable $throwable) {
+            dd($throwable);
             return '';
         }
         return $this->getReviewMissing().$this->checkLabel;
@@ -541,7 +542,7 @@ class CheckDocClass extends ControllerAbstract
         }
         // applicant
         $applicant = $this->coreDataArray[self::applicant];
-        $this->checkMissingContent($applicant,$this->translateArray('multiple.infos.',array_diff(self::applicantContributorsInfosTypes,array_merge([self::phoneNode],in_array($this->committeeType,self::committeeNoProfessorship) ? [self::professorship] : [])),true), parameter: $this->committeeParam, hash: self::applicant);
+        $this->checkMissingContent($applicant,$this->translateArray('multiple.infos.',array_diff(self::applicantContributorsInfosTypes,array_merge([self::phoneNode],in_array($this->committeeType,self::committeeNoProfessorship, true) ? [self::professorship] : [])),true), parameter: $this->committeeParam, hash: self::applicant);
         $name = $applicant[self::nameNode];
         if ($name!=='' && count(explode(' ',(string) $name))===1) {
             $this->addCheckLabelString($translationPrefix.self::nameNode,self::nameNode);
@@ -1229,7 +1230,7 @@ class CheckDocClass extends ControllerAbstract
         $hasInterventions = $interventions!==[];
         // burdens, risks, burdens risks contributors and burdens risks uninvolved
         foreach (array_keys(self::burdensRisksTypesAll) as $type) {
-            if (!in_array($type,[self::risksOccurrenceNode,self::risksTriggerNode])) {
+            if (!in_array($type,[self::risksOccurrenceNode,self::risksTriggerNode], true)) {
                 $typeArray = $pageArray[$type];
                 $selections = $typeArray[$type.'Type'];
                 $typeParam = ['type' => $type];
@@ -1367,7 +1368,7 @@ class CheckDocClass extends ControllerAbstract
                                 $this->checkMissingChosen($typeArray, $translationPage.self::risksAfterNode, 2, self::risksAfterNode,name: self::risksAfterNode);
                             }
                         }
-                    } elseif (in_array($type, [self::burdensRisksContributorsNode, self::burdensRisksUninvolvedNode]) && $isNotNo) {
+                    } elseif (in_array($type, [self::burdensRisksContributorsNode, self::burdensRisksUninvolvedNode], true) && $isNotNo) {
                         // compensation
                         $tempPrefix = $translationPage.self::burdensRisksCompensationNode.'.';
                         $tempArray = $typeArray[self::burdensRisksCompensationNode];
@@ -2200,26 +2201,7 @@ class CheckDocClass extends ControllerAbstract
         return $examined!=='' && !array_key_exists(self::closedNode,$examined);
     }
 
-    /** Checks measures or interventions for missing descriptions.
-     * @param array|string $selections selected options
-     * @param string $type must equal 'measures' or 'interventions'
-     * @return array all selected options
-     */
-    private function checkMeasuresInterventions(array|string $selections, string $type): array
-    {
-        $returnArray = [];
-        $otherTypes = self::measuresInterventionsOther[$type];
-        foreach ($selections as $key => $value) {
-            if (is_array($value)) {
-                $returnArray = array_merge($returnArray,$this->checkMeasuresInterventions($value,$type));
-            } elseif (in_array($key,$otherTypes,true) && $value==='') { // selected option
-                $this->errorMessage = self::projectdetailsPrefix.self::measuresNode.'.'.$type.'.otherTypes.'.$key;
-                $this->addCheckLabelString(self::missingSingle,$key,colorRed: false);
-                $returnArray[] = $key;
-            }
-        }
-        return $returnArray;
-    }
+    // methods for individual pages. Added here because at least one method calls a function defined afterward.
 
     /** Checks if the responsibility and transfer outside questions are answered consistently with the collected (personal) data.
      * @param string $responsibility answer to responsibility question
@@ -2240,24 +2222,6 @@ class CheckDocClass extends ControllerAbstract
             } elseif ($checkBoth && $allPersonalAnswered && !$hasPersonal && $isAnswered && !$isNotApplicable) {
                 $this->addCheckLabelString($translationPrefix.'personalTo'.$type);
             }
-        }
-    }
-
-    // methods for individual pages. Added here because at least one method calls a function defined afterward.
-    /** Checks for error of the compensation question on the burdens/risks page.
-     * @param array<string, mixed> $pageArray array containing the elements of the questions for the type
-     * @param string $type type to be checked. Must equal 'burdens', 'risks', or 'burdensRisksContributors
-     * @param array<string, string> $params parameters for the translation
-     */
-    private function checkBurdensRisksCompensation(array $pageArray, string $type, array $params): void
-    {
-        $compensation = $pageArray[self::burdensRisksCompensationNode];
-        $compensationString = self::projectdetailsPrefix.self::burdensRisksNode.'.compensation';
-        $typePrefix = $type.'Compensation';
-        $tempVal = $this->checkMissingChosen($compensation,$compensationString,2,$this->addDiv($typePrefix),true,parameters: array_merge($params,['isNoCompensation' => 'false']));
-        if ($tempVal<2) { // check only if selection was made
-            $isCompensation = $tempVal===0;
-            $this->checkMissingContent($compensation,[self::descriptionNode => $compensationString],$isCompensation,parameter: array_merge($params,['isNoCompensation' => $this->getStringFromBool(!$isCompensation)]),hash: $this->addDiv($typePrefix,true,false));
         }
     }
 
@@ -2412,7 +2376,7 @@ class CheckDocClass extends ControllerAbstract
 
     /** Checks missing descriptions of checkboxes that may have multiple levels.
      * @param array|string $selections selected options
-     * @param array $otherTypes options where a description is needed
+     * @param string[] $otherTypes options where a description is needed
      * @param string $translationPrefix part of the translation key for the error message. Will be prefixed by 'checkDoc.projectdetails.pages.' and suffixed by '.otherTypes.'
      * @return array all selected options
      */

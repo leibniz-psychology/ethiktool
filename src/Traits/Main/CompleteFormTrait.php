@@ -9,13 +9,13 @@ trait CompleteFormTrait
 {
     use PageTrait;
 
-    protected const consent = 'consent';
-    protected const bias = 'bias';
-    protected const noBias = 'noBias';
-    protected const biasParticipate = 'participate';
-    protected const biasAccess = 'access';
-    protected const biasTypes = ['noBias','participate','access']; // values must equal the values of the preceding variables
-    protected const consentFurther = 'consentFurther';
+    protected const string consent = 'consent';
+    protected const string bias = 'bias';
+    protected const string noBias = 'noBias';
+    protected const string biasParticipate = 'participate';
+    protected const string biasAccess = 'access';
+    protected const array biasTypes = ['noBias','participate','access']; // values must equal the values of the preceding variables
+    protected const string consentFurther = 'consentFurther';
 
     // functions
 

@@ -4,16 +4,16 @@
 {# width must sum up to 100% with the two divs in threeColumns #}
 <div class="border rounded-lg shadow-sm sticky top-0 bg-mono-50 overflow-hidden fitHeight" id="sidebar" style="min-width: min-content; max-width: max-content; width: 20%" {{ stimulus_target('base','sidebar') }}>
     {# filename and project title #}
-    {% for key, value in content %}
-        <div class="MetaData-Label gap-x-4 d-flex {% if not isFilename%} px-2 {% endif %}">
-            <div class="whitespace-nowrap">{{ value['title'] }}</div>
+    <div class="MetaData-Label gap-x-4 d-grid {% if not isFilename %} px-2 {% endif %}" style="grid-template-columns: repeat(2,auto)">
+        {% for key, value in content %}
+            <div class="whitespace-nowrap" style="grid-column: 1">{{ value['title'] }}</div>
             {% set title = value['titleValue']  %}
             {% if key is same as 'projectTitle' and (title|length)>50 %}
                 {% set title = title|slice(0,49)~'...' %}
             {% endif %}
-            <div style="word-break: break-word">{{ title }}</div>
-        </div>
-    {% endfor %}
+            <div style="word-break: break-word; grid-column: 2">{{ title }}</div>
+        {% endfor %}
+    </div>
     {# new form, load form, save #}
     <div class="{{ buttonClasses }}" style="{{ buttonWidth }}">
         <a class="Button_primary_act {% if isNewForm %} a_disabled {% endif %}" {% if not isNewForm %} {% if isFilename %} data-bs-toggle="modal" data-bs-target="#{{ modalID }}" {% endif %} href="{{ path('app_newForm') }}" {% endif %}>{{ 'pages.newForm'|trans }}</a>

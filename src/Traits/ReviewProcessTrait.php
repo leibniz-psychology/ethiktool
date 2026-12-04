@@ -9,25 +9,25 @@ use Symfony\Component\HttpFoundation\Session\Session;
 /** Contains variables with all questions in the Ethiktool as well as variables and functions regarding the review process. */
 trait ReviewProcessTrait
 {
-    protected const reviewProcess = 'reviewProcess'; // node name for type of review process (following two variables)
-    protected const reviewProcessFull = 'full';
-    protected const reviewProcessShort = 'short';
-    protected const reviewShortNoDocs = 'shortNoDocs'; // without participant documents
-    protected const reviewShortDocs = 'shortDocs'; // with participants documents that are reviewed
-    protected const reviewShortService = 'shortService'; // with participant documents that are not reviewed
-    protected const reviewShortRequested = 'shortRequested'; // without participant documents because funding is requested
-    protected const reviewShortBegun = 'shortBegun'; // without participant documents because data collection has already started
-    protected const reviewFullRequested = 'fullRequested'; // without participant documents because funding is requested
-    protected const reviewFullBegun = 'fullBegun'; // without participant documents because data collection has already started
-    protected const reviewFullDocs = 'fullDocs'; // with participant documents
-    protected const reviewDocs = ['shortDocs','shortService','fullDocs']; // types of review processes for which participant documents are created. Must equal some of the preceding variables
-    protected const reviewShortChoose = ['EUB','TUD','PHHD','SRH','BICC','testCommittee']; // committees where, for short applications, it can be chosen whether participant documents should be created
-    protected const committeeSupervisor = ['EUB','JGU','UH1','PHHD','SRH','BICC']; // committees where a supervisor must be added if the position is student. Values must equal the values of AppDataTrait->$committeeStudent
-    protected const taskSupervision = 'supervision'; // must equal one value in ContributorsTrait->$taskNodes
+    protected const string reviewProcess = 'reviewProcess'; // node name for type of review process (following two variables)
+    protected const string reviewProcessFull = 'full';
+    protected const string reviewProcessShort = 'short';
+    protected const string reviewShortNoDocs = 'shortNoDocs'; // without participant documents
+    protected const string reviewShortDocs = 'shortDocs'; // with participants documents that are reviewed
+    protected const string reviewShortService = 'shortService'; // with participant documents that are not reviewed
+    protected const string reviewShortRequested = 'shortRequested'; // without participant documents because funding is requested
+    protected const string reviewShortBegun = 'shortBegun'; // without participant documents because data collection has already started
+    protected const string reviewFullRequested = 'fullRequested'; // without participant documents because funding is requested
+    protected const string reviewFullBegun = 'fullBegun'; // without participant documents because data collection has already started
+    protected const string reviewFullDocs = 'fullDocs'; // with participant documents
+    protected const array reviewDocs = ['shortDocs','shortService','fullDocs']; // types of review processes for which participant documents are created. Must equal some of the preceding variables
+    protected const array reviewShortChoose = ['EUB','TUD','PHHD','SRH','BICC','testCommittee']; // committees where, for short applications, it can be chosen whether participant documents should be created
+    protected const array committeeSupervisor = ['EUB','JGU','UH1','PHHD','SRH','BICC']; // committees where a supervisor must be added if the position is student. Values must equal the values of AppDataTrait->$committeeStudent
+    protected const string taskSupervision = 'supervision'; // must equal one value in ContributorsTrait->$taskNodes
 
     /** Each element is one projectdetails page. The structure of each page-element is equivalent to the structure of the xml-file. Each sub-element is one sub-element of the respective xml node. Each of these elements contains all application types for which the question is asked. If the question is a sub-question (i.e., a child of another question in the xml file), the application types are the same as for the parent question. Used if the review process changes to add/remove nodes in the xml file.
      */
-    protected const reviewQuestions = [
+    protected const array reviewQuestions = [
         // data source
         'dataSource' => [
             'origin' => ['shortNoDocs','shortDocs','shortService','shortBegun','shortRequested','fullBegun','fullRequested','fullDocs'],
@@ -193,7 +193,7 @@ trait ReviewProcessTrait
 
     /** Each element is one page of the Ethiktool. Each sub-element contains all Form elements for that page that are created using TypeAbstract->addFormElement(). The array of each sub-element contains the application types for which the question is asked. If the element is (part of) a sub-question, the application types are the same as for the main question.
      */
-    protected const formTypeQuestions = [
+    protected const array formTypeQuestions = [
         // no array for New form because, if on that page, no proposal is open, i.e., no application type is active
         // application data
         // votes
@@ -1077,7 +1077,7 @@ trait ReviewProcessTrait
     ]; // formTypeQuestions
 
     /** Each key is one page. Each value is an array indicating the application types for which the page may be active. Contains only the projectdetails pages. */
-    protected const reviewTypePages = [
+    protected const array reviewTypePages = [
         'dataSource' => ['shortNoDocs','shortDocs','shortService','shortBegun','shortRequested','fullBegun','fullRequested','fullDocs'],
         'groups' => ['shortNoDocs','shortDocs','shortService','shortBegun','shortRequested','fullBegun','fullRequested','fullDocs'],
         'information' => ['shortNoDocs','shortDocs','shortService','shortBegun','shortRequested','fullBegun','fullRequested','fullDocs'],
@@ -1096,7 +1096,7 @@ trait ReviewProcessTrait
 
     /** Each key is a pdf that may have to be added if the complete proposal is created. Each value is an array indicating the application types for which the pdf may have to be added. Only PDFs for projectdetails are listed here, i.e., not the votes pdf.
      */
-    protected const reviewTypesPDF = [ // keys must equal the values in ControllerAbstract::customPDForder
+    protected const array reviewTypesPDF = [ // keys must equal the values in ControllerAbstract::customPDForder
         'dataSet' => ['shortDocs','shortBegun','fullBegun','fullDocs'],
         'legitimization' => ['shortDocs','shortBegun','fullBegun','fullDocs'],
         'dataPrivacy' => ['shortDocs','fullDocs'],
@@ -1105,7 +1105,7 @@ trait ReviewProcessTrait
         'informationII' => ['fullBegun','fullDocs'],
         'measures' => ['fullBegun','fullRequested','fullDocs'],
         'interventions' => ['fullBegun','fullRequested','fullDocs'],
-        'otherSources' => ['fullBegun','fullRequested','fullDocs']
+        'otherSources' => ['shortNoDocs','shortDocs','shortService','shortBegun','shortRequested','fullBegun','fullRequested','fullDocs']
     ];
 
     /** Each key in one page. Each value is an array. The keys are the keys from the sub-arrays of $reviewQuestions. The values indicate which nodes must have which values for the node (the key) to be created in the xml-file. The values are arrays with the following structure:
@@ -1120,7 +1120,7 @@ trait ReviewProcessTrait
      *
      * Example 2: [node => [[[node1,node2],[node3,node4]],[value1,[value2,value3]],[new1,new2]]]: If node1 has the value value1 and node2 either the value value2 or value3, then 'node' is created with children 'new1' and 'new2'.
      */
-    protected const pageDependencies = [
+    protected const array pageDependencies = [
         'dataSource' => [
             'dataSourceVotes' => [['dataSource','origin','originSources','research'],''],
             'dataSet' => [[['dataSource','dataSourceVotes','committeeResult','chosen'],['dataSource','dataSourceVotes','chosen']],['negative','1'],[],true], // may be removed again if second check is true and vote contributors is answered with yes and review process begun is possible

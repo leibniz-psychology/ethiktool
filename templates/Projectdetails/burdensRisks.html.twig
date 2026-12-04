@@ -113,7 +113,7 @@
                                     {% endif %}
                                     {% if isOther %}
                                         {% set other = content[otherText] %}
-                                        <div class="MetaData-Widget mb-1 grid" id="{{ other.vars.name }}" style="{{ visibility }}; {% if isTransfer %} grid-template-columns: auto min-content; {% endif %}">
+                                        <div class="MetaData-Widget mb-1 ms-1 grid" id="{{ other.vars.name }}" style="{{ visibility }}; {% if isTransfer %} grid-template-columns: auto min-content; {% endif %}">
                                             {{ form_widget(other,isTransfer ? {'attr': addClass('markInput')} : {}) }}
                                             {% if isTransfer %}
                                                 {{ formRender.addPDFhint(transferArrayValue[0],transferArrayValue[1]) }}

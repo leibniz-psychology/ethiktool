@@ -46,8 +46,8 @@ class ContributorType extends TypeAbstract
     public function mapFormsToData(Traversable $forms, mixed &$viewData): void
     {
         $forms = iterator_to_array($forms);
-        $viewData = array_fill_keys(array_diff(self::tasksNodes,!in_array($this->committeeType,self::committeeSupervisor) ? [self::taskSupervision] : []),'');
-        $noForms = [self::language,ControllerAbstract::submitDummy,ControllerAbstract::loadInput];
+        $viewData = array_fill_keys(array_diff(self::tasksNodes,in_array($this->committeeType,self::committeeSupervisor, true) ? [] : [self::taskSupervision]),'');
+        $noForms = ['language',ControllerAbstract::submitDummy,ControllerAbstract::loadInput];
         foreach ($forms as $key => $element) {
             if (!in_array($key,$noForms,true) && $element->getData()) {
                 $viewData[$this->splitStringByInt($key)] .= ','.$this->splitStringByInt($key,false);
