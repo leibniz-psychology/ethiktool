@@ -1,7 +1,7 @@
 {% set logoSize, maxWidth, flexRowClasses, request = 'height: 100px; width: 100px;', 'max-width: 1600px;', 'flex flex-row', app.request %}
 {% set requestAttributes, background, flexClasses = request.attributes, 'background: linear-gradient(to right,#240d46 0%,#2b2171 100%);', flexRowClasses~' flex-nowrap' %}
 {% set route, curLocale = requestAttributes.get('_route'), request.getLocale() %}
-{% set headerModals, infoModal, isNotQuit = ['aboutUs','aboutTool','technicalHints','termsOfUse','contactModal'], 'components/infoModal.html.twig', route is not same as 'app_quit' %}
+{% set headerModals, infoModal, isNotQuitPrivacy, titleTrans = ['aboutUs','aboutTool','technicalHints','termsOfUse','privacyStatement','contactModal'], 'components/infoModal.html.twig', route not in ['app_quit','app_privacyStatement'], 'main.title'|trans %}
 <div class="bg-white relative z-20">
     <div class="mx-auto winWidth" style="{{ maxWidth }}">
         <div class="{{ flexClasses }} justify-between" style="max-width: 1600px">
@@ -16,24 +16,35 @@
             <div class="lg:flex flex-col justify-between align-self-center">
                 <div class="{{ flexRowClasses }} justify-end gap-3">
                     {% for modal in headerModals %}
-                        <a href="" data-bs-toggle="modal" data-bs-target="#{{ modal }}">{{ (modal~'.title')|trans }}</a>
+                        {% if modal is not same as 'privacyStatement' %}
+                            <a href="" data-bs-toggle="modal" data-bs-target="#{{ modal }}">{{ (modal~'.title')|trans }}</a>
+                        {% else %}
+                            <a href="{{ path('app_privacyStatement') }}" target="_blank">{{ (modal~'.title')|trans }}</a>
+                        {% endif %}
                     {% endfor %}
                     <span style="margin-left: 8px" class="{{ flexRowClasses }} gap-1">
                         {% for locale in appLocales %}
                             <a id="{{ locale }}" {{ stimulus_target('base','language') }} {% if locale is same as curLocale %} class="font-bold text-secondary" {% endif %}
-                               href="{{ isNotQuit ? path(route,requestAttributes.get('_route_params')) : '/'~locale~'/quit' }}">{{ locale|upper }}</a>
+                               href="{{ isNotQuitPrivacy ? path(route,requestAttributes.get('_route_params')) : '/'~locale~'/'~(route|slice(4)) }}">{{ locale|upper }}</a>
                         {% endfor %}
                     </span>
                 </div>
             </div>
         </div>
     </div>
+    {% set headerClasses = 'block mx-auto sm:w-full font-serif text-5xl text-white whitespace-nowrap' %}
     <header style="{{ background}} height: 150px">
         <div class="HeaderBackground winWidth" style="height: 150px">
             <div class="fitWidth">
-                <a href="/{{ curLocale }}" id="header" class="block mx-auto sm:w-full font-serif text-5xl text-white whitespace-nowrap" {% if committeeType is not same as '' and route is not same as 'app_quit' or route is same as 'app_newForm' %} {{ stimulus_action('base','setDummySubmit','click') }} {% endif %}>
-                    <span class="font-semibold font-serif">{{ 'main.title'|trans }}</span>
-                </a>
+                {% if route is not same as 'app_privacyStatement' %}
+                    <a href="/{{ curLocale }}" id="header" class="{{ headerClasses }}" {% if committeeType is not same as '' and route is not same as 'app_quit' or route is same as 'app_newForm' %} {{ stimulus_action('base','setDummySubmit','click') }} {% endif %}>
+                        <span class="font-semibold font-serif">{{ titleTrans }}</span>
+                    </a>
+                {% else %}
+                    <span class="{{ headerClasses }}">
+                        <span class="font-semibold font-serif">{{ titleTrans }}</span>
+                    </span>
+                {% endif %}
             </div>
         </div>
     </header>

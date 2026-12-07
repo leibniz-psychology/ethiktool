@@ -859,8 +859,11 @@ class ParticipationController extends PDFAbstract
 
                             // consent -> one array containing all the information needed for the consent because it may be a separate document
                             $optionalConsent = []; // consent for finding or personalKeep if informing/keep is optional
+                            $optionalConsentData = []; // same as $optionalConsent, but contains only personalKeep if consent to data processing is separate
                             $obligatoryConsent = []; // consent for finding or personalKeep if informing/keep is obligatory
+                            $obligatoryConsentData = []; // same as $obligatoryConsent, but contains only personalKeep if consent to data processing is separate
                             $dataSpecialParam = ['isDataSpecial' => $this->getStringFromBool($isDataSpecial)];
+                            $isPreUTR = $isPre && $committeeType==='UTR';
                             $consentHint = ''; // hint if consent is not given by signing
                             if ($isConsent) { // consent is given
                                 self::$linkedPage = self::consentNode;
@@ -974,13 +977,23 @@ class ParticipationController extends PDFAbstract
                                                     } elseif ($type===self::personalKeepTeaching) {
                                                         $isTeachingConsent = true;
                                                     }
-                                                    $optionalConsent[] = $this->translateStringPDF($tempVal,array_merge($translationSaveParam,['type' => $type]));
+                                                    $optionalTrans = $this->translateStringPDF($tempVal,array_merge($translationSaveParam,['type' => $type]));
+                                                    if (!$isPreUTR) {
+                                                        $optionalConsent[] = $optionalTrans;
+                                                    } else {
+                                                        $optionalConsentData[] = $optionalTrans;
+                                                    }
                                                 } elseif ($description==='obligatory') {
                                                     $tempArray[] = $this->translateStringPDF($obligatoryPersonalPrefix.'types.'.$type,$translationSaveParam);
                                                 }
                                             }
                                             if ($tempArray!==[]) {
-                                                $obligatoryConsent[] = $this->translateStringPDF($obligatoryPersonalPrefix.'start').$this->replaceDummyString($tempArray);
+                                                $obligatoryTrans = $this->translateStringPDF($obligatoryPersonalPrefix.'start').$this->replaceDummyString($tempArray);
+                                                if (!$isPreUTR) {
+                                                    $obligatoryConsent[] = $obligatoryTrans;
+                                                } else {
+                                                    $obligatoryConsentData[] = $obligatoryTrans;
+                                                }
                                             }
                                         }
                                         // access if research data is personal -> if research data is not personal, but marking is personal, access is asked
@@ -1170,6 +1183,8 @@ class ParticipationController extends PDFAbstract
                                     $levelIDs[] = $this->translateString($tempPrefix.$level).' '.$infos['id'];
                                 }
                             }
+                            $obligatoryStart = $this->translateStringPDF($obligatoryPrefix.'start');
+                            $lastSplit = $obligatoryPrefix.'lastSplit';
                             $parameters = array_merge($parameters, $savePDFParam, $projectTitleParam, $privacyParameters,
                                 ['participationHeading' => $participationHeading,
                                     'supervisorString' => ($coreDataArray[self::qualification] ?? '')==='0' && count($supervisorNames)===count(array_diff(array_unique($contributorsIndices),['0'])) ? $this->translateStringPDF($introContributorsPrefix.self::qualification,array_merge($translationSaveParam,[self::applicant => $this->addMarkInput($contributors[0][self::infosNode][self::nameNode],self::$markInput), 'contributors' => $this->replaceDummyString($supervisorNames)])) : '',
@@ -1185,7 +1200,9 @@ class ParticipationController extends PDFAbstract
                                     'yesTrans' => $this->translateString('buttons.yes'), // for optional consent
                                     'noTrans' => $this->translateString('buttons.no'), // for optional consent
                                     'optionalConsent' => $optionalConsent,
-                                    'obligatoryConsent' => $obligatoryConsent!==[] ? $this->translateStringPDF($obligatoryPrefix.'start').$this->replaceDummyString($obligatoryConsent,replace: $obligatoryPrefix.'lastSplit').'.' : '',
+                                    'optionalConsentData' => $optionalConsentData,
+                                    'obligatoryConsent' => $obligatoryConsent!==[] ? $obligatoryStart.$this->replaceDummyString($obligatoryConsent,replace: $lastSplit).'.' : '',
+                                    'obligatoryConsentData' => $obligatoryConsentData!==[] ? $obligatoryStart.$this->replaceDummyString($obligatoryConsentData, replace: $lastSplit).'.' : '',
                                     'oralOtherHint' => $this->translateStringPDF($participationPrefix.'oralOther',array_merge($translationSaveParam,$informationParam,['type' => $informationType, 'otherDescription' => $isPre ? ($preTypeArray[self::descriptionNode] ?? '') : ($postTypeArray[self::descriptionNode] ?? '')])),
                                     self::isPersonal => $this->getStringFromBool($isPersonal || $isMarkingOtherPersonal),
                                     'privacyParameters' => $privacyParameters]);

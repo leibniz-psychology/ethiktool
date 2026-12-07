@@ -94,7 +94,7 @@ class MeasuresType extends TypeAbstract
         if (array_key_exists(self::loanNode,$forms)) {
             $tempArray = $viewData[self::loanNode];
             $forms[self::loanNode]->setData($tempArray[self::chosen]);
-            $this->setChosenArray($forms,$tempArray,self::loanReceipt,$this->createPrefixArray(self::loanReceipt));
+            $this->setChosenArray($forms,$tempArray,self::loanReceipt,$this->createAppendArray(self::loanReceipt));
         }
         // location
         $this->setChosenArray($forms,$viewData,self::locationNode,[self::descriptionNode => self::locationNode.self::descriptionCap]);

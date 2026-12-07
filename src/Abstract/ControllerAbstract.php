@@ -1949,7 +1949,7 @@ abstract class ControllerAbstract extends AbstractController
         $isMajorSmaller3 = $major<'3';
         $isMajorSmaller4 = $major<'4';
         $is200 = $isMajor2 && $minor==='0' && $patch==='0';
-        $isSmallerCurrent = $isMajorSmaller4 || $minor<'8';
+        $isSmallerCurrent = $isMajorSmaller4 || $minor<'8' || $patch<'2';
         $isSmaller221 = $isMajor1 || $isMajor2 && $minor<='2' && $patch<'1';
         $isSmaller240 = $isMajor1 || $isMajor2 && $minor<'4';
         $isSmaller250 = $isMajor1 || $isMajor2 && $minor<'5';
@@ -1966,6 +1966,7 @@ abstract class ControllerAbstract extends AbstractController
         $isSmaller450 = $isMajorSmaller4 || $minor<'5';
         $isSmaller460 = $isMajorSmaller4 || $minor<'6';
         $isSmaller470 = $isMajorSmaller4 || $minor<'7';
+        $isSmaller480 = $isMajorSmaller4 || $minor<'8';
         $coreDataNode = $xml->{self::appDataNodeName}->{self::coreDataNode};
         $isConflict = false;
         $conflictDescription = '';
@@ -2398,8 +2399,8 @@ abstract class ControllerAbstract extends AbstractController
                                 }
                             }
                             // updates for versions before 3.2.0
+                            $contributorNode = $measureTimePointNode->{self::contributorNode};
                             if ($isSmaller320) {
-                                $contributorNode = $measureTimePointNode->{self::contributorNode};
                                 if ($hasSupervisor && $this->checkElement(self::taskLeader, $contributorNode)) { // add 'supervision' node
                                     if (!$this->checkElement(self::taskSupervision,$contributorNode)) { // if version 1 is loaded, node was already added
                                         $this->insertElementBefore(self::taskSupervision, $contributorNode->{'other'});
@@ -2642,28 +2643,36 @@ abstract class ControllerAbstract extends AbstractController
                                 }
                             }
                             // updates for versions before 4.8.0
-                            if ($isOnlyFinding && ((string) $conNode->{self::conTemplate})==='1' && $this->checkElement(self::descriptionNode,$conNode)) { // only risks incidental was selected -> (again) allow template to be used, but keep text
-                                $conNode->{self::conTemplate} = '';
-                            }
-                            $hasDissemination = $this->checkElement(self::disseminationNode,$dataReuseNode);
-                            $disseminationNode = $hasDissemination ? $dataReuseNode->{self::disseminationNode}[0] : null;
-                            $dissemination = $hasDissemination ? $this->xmlToArray($disseminationNode) : [];
-                            if (count($dissemination)>1 && array_key_exists(self::disseminationThesis,$dissemination)) { // either only thesis or any of the other options can be selected
-                                unset($dissemination[self::disseminationThesis]);
-                                $this->removeElement(self::disseminationThesis,$disseminationNode);
-                            }
-                            if ($committeeType===self::committeePHT && $hasCreate && $create===self::createTool) { // privacy statement can not be created by the tool anymore
-                                $processing = (string) $privacyNode->{self::processingNode};
-                                $this->removeAllChildNodes($privacyNode);
-                                $privacyNode->addChild(self::processingNode,$processing);
-                                $this->addChosenNode($privacyNode,self::createNode);
-                                $this->removeAllChildNodes($dataReuseNode);
-                                if ($hasDissemination) {
-                                    $this->arrayToXml($dissemination,$dataReuseNode->addChild(self::disseminationNode));
+                            if ($isSmaller480) {
+                                if ($isOnlyFinding && ((string) $conNode->{self::conTemplate})==='1' && $this->checkElement(self::descriptionNode,$conNode)) { // only risks incidental was selected -> (again) allow template to be used, but keep text
+                                    $conNode->{self::conTemplate} = '';
                                 }
-                                $dataReuseNode->addChild(self::confirmIntroNode);
+                                $hasDissemination = $this->checkElement(self::disseminationNode,$dataReuseNode);
+                                $disseminationNode = $hasDissemination ? $dataReuseNode->{self::disseminationNode}[0] : null;
+                                $dissemination = $hasDissemination ? $this->xmlToArray($disseminationNode) : [];
+                                if (count($dissemination)>1 && array_key_exists(self::disseminationThesis,$dissemination)) { // either only thesis or any of the other options can be selected
+                                    unset($dissemination[self::disseminationThesis]);
+                                    $this->removeElement(self::disseminationThesis,$disseminationNode);
+                                }
+                                if ($committeeType===self::committeePHT) { // privacy statement can not be created by the tool anymore
+                                    $this->updatePrivacy($measureTimePointNode);
+                                }
                             }
-
+                            // updates for versions before 4.8.2
+                            if (!in_array($committeeType,self::committeeSupervisor)) { // task 'supervision' may have mistakenly been added
+                                $this->removeElement(self::taskSupervision,$contributorNode);
+                            }
+                            if ($committeeType==='UPB') { // privacy statement can not be created by the tool anymore
+                                $this->updatePrivacy($measureTimePointNode);
+                            }
+                            foreach (['moneyDescription' => self::descriptionNode, 'hoursDescription' => self::hourAdditionalNode2] as $key => $value) { // inputs are now floats, therefore decimals must be delimited by a dot
+                                if ($this->checkElement($key, $compensationNode)) {
+                                    $descriptionNode = $compensationNode->{$key};
+                                    if ($this->checkElement($value,$descriptionNode)) {
+                                        $descriptionNode->{$value} = str_replace(',','.', (string) $descriptionNode->{$value});
+                                    }
+                                }
+                            }
                         } // if new data is collected
                     } // foreach measure time point
                 } // foreach group
@@ -2691,6 +2700,29 @@ abstract class ControllerAbstract extends AbstractController
         $chosen = (string) $typeNode;
         $informationNode->{$type} = '';
         $typeNode->addChild(self::chosen,$chosen);
+    }
+
+    /** If the input node has a child 'create' whose 'chosen' node is 'tool', it is removed as well as all further nodes. Additionally, the data reuse nodes (except for dissemination) are also cleared.
+     * @param SimpleXMLElement $measureTimePointNode node containing all information of the current measure time point
+     * @return void
+     */
+    private function updatePrivacy(SimpleXMLElement $measureTimePointNode): void
+    {
+        $privacyNode = $measureTimePointNode->{self::privacyNode};
+        if ($this->checkElement(self::createNode,$privacyNode) && ((string) $privacyNode->{self::createNode}->{self::chosen})===self::createTool) {
+            $processing = (string) $privacyNode->{self::processingNode};
+            $this->removeAllChildNodes($privacyNode);
+            $privacyNode->addChild(self::processingNode,$processing);
+            $this->addChosenNode($privacyNode,self::createNode);
+            $dataReuseNode = $measureTimePointNode->{self::dataReuseNode};
+            $hasDissemination = $this->checkElement(self::disseminationNode,$dataReuseNode);
+            $dissemination = $hasDissemination ? $this->xmlToArray($dataReuseNode->{self::disseminationNode}) : [];
+            $this->removeAllChildNodes($dataReuseNode);
+            if ($hasDissemination) {
+                $this->arrayToXml($dissemination,$dataReuseNode->addChild(self::disseminationNode));
+            }
+            $dataReuseNode->addChild(self::confirmIntroNode);
+        }
     }
 
     /** Updates a multi selection by removing all children from $typeNode that have no equivalent in $types.

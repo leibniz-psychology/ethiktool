@@ -216,6 +216,7 @@ committee:
       IDMT  {die Kommission für Forschungsfolgenabschätzung und Ethik der Carl von Ossietzky Universität Oldenburg}
       DFKIO {die Kommission für Forschungsfolgenabschätzung und Ethik der Carl von Ossietzky Universität Oldenburg}
       UHS   {die Ethikkommission des Senats der Universität Hildesheim}
+      UTR   {die Kommission für Forschungsethik und Forschungssicherheit der Universität Trier}
       other {die Test-Ethikkommission}}
   committeeGen: >-
     {committee, select,
@@ -241,6 +242,7 @@ committee:
       IDMT  {der Kommission für Forschungsfolgenabschätzung und Ethik der Carl von Ossietzky Universität Oldenburg}
       DFKIO {der Kommission für Forschungsfolgenabschätzung und Ethik der Carl von Ossietzky Universität Oldenburg}
       UHS   {der Ethikkommission des Senats der Universität Hildesheim}
+      UTR   {der Kommission für Forschungsethik und Forschungssicherheit der Universität Trier}
       other {der Test-Ethikkommission}}
   committeeDat: >-
     {committee, select,
@@ -266,6 +268,7 @@ committee:
       IDMT  {der Kommission für Forschungsfolgenabschätzung und Ethik der Carl von Ossietzky Universität Oldenburg}
       DFKIO {der Kommission für Forschungsfolgenabschätzung und Ethik der Carl von Ossietzky Universität Oldenburg}
       UHS   {der Ethikkommission des Senats der Universität Hildesheim}
+      UTR   {der Kommission für Forschungsethik und Forschungssicherheit der Universität Trier}
       other {der Test-Ethikkommission}}
   committeeAcc: >-
     {committee, select,
@@ -291,6 +294,7 @@ committee:
       IDMT  {die Kommission für Forschungsfolgenabschätzung und Ethik der Carl von Ossietzky Universität Oldenburg}
       DFKIO {die Kommission für Forschungsfolgenabschätzung und Ethik der Carl von Ossietzky Universität Oldenburg}
       UHS   {die Ethikkommission des Senats der Universität Hildesheim}
+      UTR   {die Kommission für Forschungsethik und Forschungssicherheit der Universität Trier}
       other {die Test-Ethikkommission}}
   committeeLocation: >-
     {committee, select,
@@ -316,6 +320,7 @@ committee:
       IDMT  {das Fraunhofer IDMT Oldenburg}
       DFKIO {das DFKI Oldenburg}
       UHS   {die Universität Hildesheim}
+      UTR   {die Universität Trier}
       other {die Institution der Test-Ethikkommission}}
   committeeLocationPure: >-
     {committee, select,
@@ -341,6 +346,7 @@ committee:
       IDMT  {Fraunhofer IDMT Oldenburg}
       DFKIO {DFKI Oldenburg}
       UHS   {Universität Hildesheim}
+      UTR   {Universität Trier}
       other {Institution der Test-Ethikkommission}}
   committeeLocationDat: >-
     {committee, select,
@@ -366,6 +372,7 @@ committee:
       IDMT  {dem Fraunhofer IDMT Oldenburg}
       DFKIO {dem DFKI Oldenburg}
       UHS   {der Universität Hildesheim}
+      UTR   {der Universität Trier}
       other {der Institution der Test-Ethikkommission}}
   committeeLocationGen: >-
     {committee, select,
@@ -391,6 +398,7 @@ committee:
       IDMT  {des Fraunhofer IDMT Oldenburg}
       DFKIO {des DFKI Oldenburg}
       UHS   {der Universität Hildesheim}
+      UTR   {der Universität Trier}
       other {der Institution der Test-Ethikkommission}}
 
 newForm: # placed immediately after 'committee' to have the committee names all in one place
@@ -425,6 +433,7 @@ newForm: # placed immediately after 'committee' to have the committee names all 
       IDMT: 'Fraunhofer IDMT Oldenburg'
       DFKIO: 'DFKI Oldenburg'
       UHS: 'Hildesheim: Ethikkommission des Senats der Universität Hildesheim'
+      UTR: 'Trier: Kommission für Forschungsethik und Forschungssicherheit der Universität Trier'
       testCommittee: 'Test-Ethikkommission'
   password:
     title: 'Passwort:'
@@ -467,6 +476,7 @@ newForm: # placed immediately after 'committee' to have the committee names all 
         IDMT  {mailto:antraege.ethikkommissionen@uol.de">Geschäftsstelle der Kommission für Forschungsfolgenabschätzung und Ethik</a>}
         DFKIO {mailto:antraege.ethikkommissionen@uol.de">Geschäftsstelle der Kommission für Forschungsfolgenabschätzung und Ethik</a>}
         UHS   {mailto:ethikkommission@uni-hildesheim.de">Geschäftsstelle der Ethikkommission</a>}
+        UTR   {mailto:ethik@uni-trier.de">Geschäftsstelle der Ethikkommission</a>}
         other {}}.}} Bei technischen Fragen zum Ethiktool können Sie sich gern an den <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool-Support</a> wenden.
   buttons:
     save: 'Antrag anlegen'
@@ -478,7 +488,7 @@ pages:
     title: 'Hauptseite'
     pageTitle: 'Ethiktool'
     completeForm: 'Gesamtantrag'
-    about: 'Das Ethiktool'
+  privacyStatement: 'Datenschutz'
   newForm: 'Neuer Antrag'
   landing: 'Übersicht '
   appData:
@@ -549,7 +559,7 @@ main:
     Das Ethiktool erzeugt am Ende alle Dokumente, die durch die Ethikkommission begutachtet werden: das Antragsformular und die Teilnahmedokumente (Informations- und Einwilligungstexte), die sich an die teilnahmeinteressierten Personen richten (sofern diese selbst einwilligungsfähig sind - andernfalls erzeugt das Ethiktool die Dokumente für die Bezugspersonen).
 
     Weitere Informationen finden Sie in den Abschnitten „Über uns“ und „Über das Ethiktool“. Bitte beachten Sie die technischen Hinweise und die Nutzungsbedingungen des Ethiktools.
-    Gern können Sie sich ausführlicher auf unserer <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html" target="_blank">Projekt-Webseite</a> informieren.
+    Gern können Sie sich ausführlicher auf unserer <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html" target="_blank">Projekt-Webseite</a> informieren.
 
     <i>Bitte beachten Sie: Momentan können mit dem Ethiktool erstellte Anträge bei {numCommittees} Kommissionen eingereicht werden. Das Ethiktool wird derzeit für den Einsatz an weiteren Standorten vorbereitet{numCommitteesBeta, select,
                   null  {.}
@@ -577,16 +587,16 @@ main:
              Forschungsprojekte, bei denen medizinische, pharmazeutische Forschung oder anderweitige Forschung durchgeführt wird, die ggf. eine Bewertung nach Arzneimittelgesetz (AMG), Medizinproduktegesetz (MPG) bzw. Medizinprodukterecht-Durchführungsgesetz (MPDG) oder anderen gesetzlichen Vorgaben erfordert, müssen bei einer medizinischen Ethikkommission eingereicht werden.}
       EUB   {Antragsberechtigt sind Mitglieder und Angehörige der Universität Bielefeld. Studierende können ebenfalls einen Ethikantrag für ihre Abschlussarbeit oder andere studentische Forschungsprojekte einreichen; die Lehrpersonen bzw. Betreuenden müssen den Antrag vor der Einreichung gelesen und genehmigt haben.
 
-             Ein Antrag soll in der Regel <i>vor</i> der Durchführung eines Forschungsprojekts gestellt werden. In begründeten Ausnahmefällen kann die Ethik-Kommission eine nachträgliche Prüfung vornehmen. Weitere Informationen zur Verfahrensweise bei nachträglichen Begutachtungen finden Sie <a href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/faq/index.xml" target="_blank">hier</a>.
+             Ein Antrag soll in der Regel <i>vor</i> der Durchführung eines Forschungsprojekts gestellt werden. In begründeten Ausnahmefällen kann die Ethik-Kommission eine nachträgliche Prüfung vornehmen. Weitere Informationen zur Verfahrensweise bei nachträglichen Begutachtungen finden Sie <a class="linkExternal" href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/faq/index.xml" target="_blank">hier</a>.
 
              Forschungsprojekte, bei denen medizinische, pharmazeutische Forschung oder anderweitige Forschung durchgeführt wird, die ggf. eine Bewertung nach Arzneimittelgesetz (AMG), Medizinproduktegesetz (MPDG) oder anderen gesetzlichen Vorgaben erfordert, müssen bei einer medizinischen Ethikkommission eingereicht werden.
 
-             Forschungsprojekte mit Ärztinnen bzw. Ärzten als Projektbeteiligte müssen normalerweise durch eine medizinische Ethikkommission geprüft werden. In Einzelfällen ist eine Begutachtung durch die nicht-medizinische Ethik-Kommission der Universität Bielefeld möglich. Weitere Informationen finden Sie <a href="https://www.uni-bielefeld.de/fakultaeten/medizin/forschung/foerderung/ethikkommission/" target="_blank">hier</a>.}
+             Forschungsprojekte mit Ärztinnen bzw. Ärzten als Projektbeteiligte müssen normalerweise durch eine medizinische Ethikkommission geprüft werden. In Einzelfällen ist eine Begutachtung durch die nicht-medizinische Ethik-Kommission der Universität Bielefeld möglich. Weitere Informationen finden Sie <a class="linkExternal" href="https://www.uni-bielefeld.de/fakultaeten/medizin/forschung/foerderung/ethikkommission/" target="_blank">hier</a>.}
       JGU   {Antragsberechtigt sind Mitglieder des Psychologischen Instituts der Johannes Gutenberg-Universität Mainz. Antragsberechtigt sind außerdem Forscherinnen und Forscher, die einen Antrag auf eigene Stelle (z.B. bei der DFG) vorbereiten, um im Rahmen ihres Projekts in einer Abteilung des Psychologischen Instituts der JGU Mainz zu arbeiten; in diesem Fall ist den Antragsunterlagen eine kurze Erklärung der Abteilungsleiterin bzw. des Abteilungsleiters der aufnehmenden Abteilung beizulegen.
 
              Der Ethikantrag muss <i>vor</i> der Durchführung eines Forschungsprojekts gestellt werden; ein rückwirkendes Ethikvotum ist ausgeschlossen.
 
-             Forschungsprojekte, bei denen medizinische, pharmazeutische Forschung oder anderweitige Forschung durchgeführt wird, die ggf. eine Bewertung nach Arzneimittelgesetz (AMG), Medizinproduktegesetz (MPG) bzw. Medizinprodukterecht-Durchführungsgesetz (MPDG) oder anderen gesetzlichen Vorgaben erfordert, müssen bei einer medizinischen Ethikkommission eingereicht werden. (Zu weiteren Eingrenzungen siehe auch: <a href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>.)}
+             Forschungsprojekte, bei denen medizinische, pharmazeutische Forschung oder anderweitige Forschung durchgeführt wird, die ggf. eine Bewertung nach Arzneimittelgesetz (AMG), Medizinproduktegesetz (MPG) bzw. Medizinprodukterecht-Durchführungsgesetz (MPDG) oder anderen gesetzlichen Vorgaben erfordert, müssen bei einer medizinischen Ethikkommission eingereicht werden. (Zu weiteren Eingrenzungen siehe auch: <a class="linkExternal" href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>.)}
       DLR   {Antragsberechtigt sind Mitarbeitende des DLR; das schließt auch Studierende mit laufendem Arbeitsvertrag am DLR ein. Studierende ohne Arbeitsvertrag am DLR besprechen bitte mit einer wissenschaftlich beteiligten Person am DLR, ob diese den Ethikantrag beim DLR stellt oder ob die Ethikkommission der Universität zuständig ist, an der das Studium absolviert wird.
 
              Ein Antrag soll in der Regel <i>vor</i> der Durchführung eines Forschungsprojekts gestellt werden. In begründeten Ausnahmefällen kann eine nachträgliche Begutachtung erfolgen. Bitte nehmen Sie in solchen Fällen vorab Kontakt zur Geschäftsstelle Forschungsethik des DLR auf und klären Sie, ob eine Ausnahmegenehmigung für die nachträgliche Begutachtung erteilt werden kann.
@@ -643,47 +653,59 @@ main:
     
              Der Ethikantrag ist vor Beginn des Forschungsprojekts zu stellen; das Votum der Kommission muss vor Beginn der Datenerhebung vorliegen. Eine rückwirkende Begutachtung ist nicht möglich.
     
-             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
+             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
       JHS   {Antragsberechtigt sind Wissenschaftlerinnen und Wissenschaftler der Carl von Ossietzky Universität Oldenburg sowie von Hochschulen und Einrichtungen, die über Kooperationsvereinbarungen mit der Universität verbunden sind. Bei Abschlussarbeiten und Projekten im Rahmen des Studiums liegt die Verantwortung für die Antragstellung gegenüber der Kommission bei der oder dem Prüfungsverantwortlichen.
     
              Der Ethikantrag ist vor Beginn des Forschungsprojekts zu stellen; das Votum der Kommission muss vor Beginn der Datenerhebung vorliegen. Eine rückwirkende Begutachtung ist nicht möglich.
     
-             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
+             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
       HZO   {Antragsberechtigt sind Wissenschaftlerinnen und Wissenschaftler der Carl von Ossietzky Universität Oldenburg sowie von Hochschulen und Einrichtungen, die über Kooperationsvereinbarungen mit der Universität verbunden sind. Bei Abschlussarbeiten und Projekten im Rahmen des Studiums liegt die Verantwortung für die Antragstellung gegenüber der Kommission bei der oder dem Prüfungsverantwortlichen.
     
              Der Ethikantrag ist vor Beginn des Forschungsprojekts zu stellen; das Votum der Kommission muss vor Beginn der Datenerhebung vorliegen. Eine rückwirkende Begutachtung ist nicht möglich.
     
-             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
+             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
       OFFIS {Antragsberechtigt sind Wissenschaftlerinnen und Wissenschaftler der Carl von Ossietzky Universität Oldenburg sowie von Hochschulen und Einrichtungen, die über Kooperationsvereinbarungen mit der Universität verbunden sind. Bei Abschlussarbeiten und Projekten im Rahmen des Studiums liegt die Verantwortung für die Antragstellung gegenüber der Kommission bei der oder dem Prüfungsverantwortlichen.
     
              Der Ethikantrag ist vor Beginn des Forschungsprojekts zu stellen; das Votum der Kommission muss vor Beginn der Datenerhebung vorliegen. Eine rückwirkende Begutachtung ist nicht möglich.
     
-             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
+             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
       HIFMB {Antragsberechtigt sind Wissenschaftlerinnen und Wissenschaftler der Carl von Ossietzky Universität Oldenburg sowie von Hochschulen und Einrichtungen, die über Kooperationsvereinbarungen mit der Universität verbunden sind. Bei Abschlussarbeiten und Projekten im Rahmen des Studiums liegt die Verantwortung für die Antragstellung gegenüber der Kommission bei der oder dem Prüfungsverantwortlichen.
     
              Der Ethikantrag ist vor Beginn des Forschungsprojekts zu stellen; das Votum der Kommission muss vor Beginn der Datenerhebung vorliegen. Eine rückwirkende Begutachtung ist nicht möglich.
     
-             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
+             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
       DLRO  {Antragsberechtigt sind Wissenschaftlerinnen und Wissenschaftler der Carl von Ossietzky Universität Oldenburg sowie von Hochschulen und Einrichtungen, die über Kooperationsvereinbarungen mit der Universität verbunden sind. Bei Abschlussarbeiten und Projekten im Rahmen des Studiums liegt die Verantwortung für die Antragstellung gegenüber der Kommission bei der oder dem Prüfungsverantwortlichen.
     
              Der Ethikantrag ist vor Beginn des Forschungsprojekts zu stellen; das Votum der Kommission muss vor Beginn der Datenerhebung vorliegen. Eine rückwirkende Begutachtung ist nicht möglich.
     
-             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
+             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
       IDMT  {Antragsberechtigt sind Wissenschaftlerinnen und Wissenschaftler der Carl von Ossietzky Universität Oldenburg sowie von Hochschulen und Einrichtungen, die über Kooperationsvereinbarungen mit der Universität verbunden sind. Bei Abschlussarbeiten und Projekten im Rahmen des Studiums liegt die Verantwortung für die Antragstellung gegenüber der Kommission bei der oder dem Prüfungsverantwortlichen.
     
              Der Ethikantrag ist vor Beginn des Forschungsprojekts zu stellen; das Votum der Kommission muss vor Beginn der Datenerhebung vorliegen. Eine rückwirkende Begutachtung ist nicht möglich.
     
-             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
+             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
       DFKIO {Antragsberechtigt sind Wissenschaftlerinnen und Wissenschaftler der Carl von Ossietzky Universität Oldenburg sowie von Hochschulen und Einrichtungen, die über Kooperationsvereinbarungen mit der Universität verbunden sind. Bei Abschlussarbeiten und Projekten im Rahmen des Studiums liegt die Verantwortung für die Antragstellung gegenüber der Kommission bei der oder dem Prüfungsverantwortlichen.
     
              Der Ethikantrag ist vor Beginn des Forschungsprojekts zu stellen; das Votum der Kommission muss vor Beginn der Datenerhebung vorliegen. Eine rückwirkende Begutachtung ist nicht möglich.
     
-             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
+             Forschungsvorhaben, bei denen medizinische oder pharmazeutische Forschung durchgeführt wird oder die unter gesetzliche Regelungen wie das Arzneimittelgesetz (AMG), das Medizinprodukterecht (MPG/MPDG), das Transfusionsgesetz (TFG), das Strahlenschutzgesetz oder § 15 der Berufsordnung der Ärztekammer Niedersachsen fallen, werden von der Medizinischen Ethikkommission der Fakultät VI begutachtet. Das gilt in der Regel auch, wenn Ärztinnen oder Ärzte am Vorhaben beteiligt sind, wenn Patientinnen und Patienten untersucht werden, die im Rahmen der Studie ambulant oder stationär behandelt werden, oder wenn Medikamente verabreicht bzw. invasive Prozeduren durchgeführt werden. Über die Zuordnung eines Antrags zu einer der beiden Kommissionen entscheidet die Geschäftsstelle in Absprache mit den Vorsitzenden beider Kommissionen. Weitere Informationen finden Sie unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen</a>.}
       UHS   {Antragsberechtigt sind gemäß § 3(2) der Ordnung der Ethikkommission des Senats der Universität Hildesheim alle Mitglieder der Universität. Anträge zur Begutachtung von Abschluss- und Qualifizierungsarbeiten von Studierenden und Promovierenden nimmt die Kommission nur an, wenn der Antrag durch die Betreuerin oder den Betreuer gestellt wird. Antragstellende aus dem Fachbereich 1 Erziehungs- und Sozialwissenschaften sollen ihren Antrag bei der Ethikkommission des Fachbereichs 1 stellen.
     
             Ein Antrag soll in der Regel vor der Durchführung eines Forschungsprojekts gestellt werden. In begründeten Ausnahmefällen kann die Ethikkommission eine nachträgliche Prüfung vornehmen.
     
             Forschungsprojekte, bei denen medizinische, pharmazeutische Forschung oder anderweitige Forschung durchgeführt wird, die ggf. eine Bewertung nach Arzneimittelgesetz (AMG), Medizinproduktegesetz (MPG) bzw. Medizinprodukterecht-Durchführungsgesetz (MPDG) oder anderen gesetzlichen Vorgaben erfordert, müssen bei einer medizinischen Ethikkommission eingereicht werden.}
+      UTR   {Antragsberechtigt sind Personen, die an der Universität Trier eigenständig wissenschaftlich tätig sind. Dies schließt Promovierende ausdrücklich ein. Die Kommission ist grundsätzlich nicht für die forschungsethische Begutachtung studentischer Abschlussarbeiten zuständig.
+      
+            <u class="font-bold">Bitte nutzen Sie standardmäßig den Kurzantrag. Sollte sich die Notwendigkeit eines Vollantrags während der Eingabe ergeben, wird Ihnen dies oben rechts angezeigt.</u>
+  
+            <u class="font-bold">Umgang mit studentischen Abschlussarbeiten</u>
+            Im Falle studentischer Abschlussarbeiten liegt die Verantwortung für die Berücksichtigung forschungsethischer Aspekte bei den jeweils betreuenden Lehrenden. Dies umfasst insbesondere die Beratung der Studierenden hinsichtlich der Einhaltung der einschlägigen Standards guter wissenschaftlicher Praxis sowie die Prüfung, ob das konkrete Forschungsvorhaben einer ethischen Begutachtung durch die Kommission bedarf. Ist dies gegeben, sind die Gründe schriftlich durch die/den Antragstellende/n darzulegen. Das Ethiktool kann als Hilfestellung bei der Identifikation ethisch sensibler Aspekte genutzt werden: ist ein Kurzantrag nicht mehr ausreichend für das studentische Projekt, so ist ein Votum einzuholen.
+            Die Einreichung und Kommunikation mit der Kommission erfolgt ausschließlich durch die/den Antragstellende/n; die Studierenden sind nach § 5, Absatz (1) der Satzung der Ethikkommission nicht antragsberechtigt.
+            Sollte sich nachträglich die Notwendigkeit eines Votums ergeben – bspw. durch eine Publikation – , besteht die Möglichkeit, ein „<b>Exemption from review</b>“ zu beantragen. Diese Möglichkeit ist beschränkt auf studentische Abschlussarbeiten und setzt voraus, dass die einschlägigen Standards eingehalten wurden. Um eine problemlose Abwicklung eines „Exemption from review“ zu gewährleisten, empfehlen wir auch bei Abschlussarbeiten ohne Votumsbedarf nachdrücklich die Nutzung des Ethiktools vor der Datenerhebung zur Gewährleistung konsistenter Dokumente.
+          
+            Forschungsprojekte, bei denen medizinische, pharmazeutische Forschung oder anderweitige Forschung durchgeführt wird, die ggf. eine Bewertung nach Arzneimittelgesetz (AMG), Medizinproduktegesetz (MPG) bzw. Medizinprodukterecht-Durchführungsgesetz (MPDG) oder anderen gesetzlichen Vorgaben erfordert, müssen gemäß § 5 a Heilberufsgesetz bei der Ethik-Kommission der Landesärztekammer Rheinland-Pfalz eingereicht werden.
+    
+            Antworten auf weitere Fragen zur Antragserstellung finden Sie in den <a class="linkExternal" href="https://www.uni-trier.de/forschung/kontakt/kommission-fuer-forschungsethik-und-forschungssicherheit" target="_blank">FAQs</a> der Ethikkommission.}
       other {Sie erstellen einen Test-Ethikantrag, für den <b>keine Einreichung bei einer Ethikkommission</b> vorgesehen ist. Daher sind auch keine Voraussetzungen für die Antragstellung zu erfüllen.}}
   newFormModal:
     title: 'Wechsel zu Neuer Antrag'
@@ -962,8 +984,8 @@ coreData:
         other {}}
     choice: >-
       {committeeType, select,
-        EUB   {Die Planung des Forschungsprojekts beruht auf anderen ethischen Richtlinien (<a href="https://www.konsortswd.de/ratswd/best-practice-forschungsethik/ethikleitlinien-kodices/" target="_blank">eine Übersicht finden Sie hier</a>), und zwar:}
-        BICC  {Die Planung des Forschungsprojekts beruht auf folgenden ethischen Richtlinien (<a href="https://www.konsortswd.de/ratswd/best-practice-forschungsethik/ethikleitlinien-kodices/" target="_blank">eine Übersicht finden Sie hier</a>):}
+        EUB   {Die Planung des Forschungsprojekts beruht auf anderen ethischen Richtlinien (<a class="linkExternal" href="https://www.konsortswd.de/ratswd/best-practice-forschungsethik/ethikleitlinien-kodices/" target="_blank">eine Übersicht finden Sie hier</a>), und zwar:}
+        BICC  {Die Planung des Forschungsprojekts beruht auf folgenden ethischen Richtlinien (<a class="linkExternal" href="https://www.konsortswd.de/ratswd/best-practice-forschungsethik/ethikleitlinien-kodices/" target="_blank">eine Übersicht finden Sie hier</a>):}
         other {}}
   settle:
     title: 'Welche der folgenden Punkte haben Sie bereits geklärt?'
@@ -1015,8 +1037,8 @@ medicine:
     textHint: >-
       Forschungsprojekte, bei denen eine gesetzliche Vorgabe zur Prüfung durch eine medizinische Ethikkommission vorliegt, müssen - unabhängig von der Konstellation und Zugehörigkeit der Antragstellenden - bei einer medizinischen Ethikkommission eingereicht werden.
       {committeeType, select,
-        EUB   {Weitere Informationen zu den Zuständigkeiten und weiteren, einzureichenden Unterlagen finden Sie <a href="https://www.uni-bielefeld.de/fakultaeten/medizin/forschung/foerderung/ethikkommission/" target="_blank">hier</a>.}
-        JGU   {(Zu weiteren Eingrenzungen siehe auch: <a href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>.)}
+        EUB   {Weitere Informationen zu den Zuständigkeiten und weiteren, einzureichenden Unterlagen finden Sie <a class="linkExternal" href="https://www.uni-bielefeld.de/fakultaeten/medizin/forschung/foerderung/ethikkommission/" target="_blank">hier</a>.}
+        JGU   {(Zu weiteren Eingrenzungen siehe auch: <a class="linkExternal" href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>.)}
         TUD   {Zur Abgrenzung der Zuständigkeiten des Ethikbeirats und der medizinischen Ethikkommission der TU Dresden finden Sie demnächst hier einen Link mit weiterführenden Informationen.}
         other {}}
         Wenn aus dem Projekt perspektivisch AMG-/MPG-/MPDG-relevante Forschung entstehen kann, beschreiben Sie bitte, warum Sie davon ausgehen, dass die hier beantragte Forschung noch keinen medizinrelevanten Charakter hat und somit von {committeeDat} begutachtet werden kann.
@@ -1827,7 +1849,7 @@ projectdetails:
         burdensRisksContributorsEmotional: 'z.B. durch Konfrontation mit unangenehmen Inhalten, durch öffentliche Anfeindung aufgrund des Forschungsziels' # from here: burdens risks contributors
         burdensRisksContributorsPhysical: 'z.B. durch Erhebungen in Kriegs- und Krisengebieten, in Konfliktzonen, in sicherheitsgefährdeten Bereichen, durch Konfrontationspotential mit Teilnehmenden'
         ethical: 'Informationen, die den Teilnehmenden selbst bereits bekannt oder auch für diese neu sind, wie Zufallsbefunde, Verdachtsmomente oder Aspekte mit rechtlicher Relevanz'
-        ethicalLegal: 'z.B. an den Teilnehmenden verübte oder seitens der Teilnehmenden begangene Gewaltdelikte (Hinweis: Bitte beachten Sie auch die weiterführenden <a href="https://www.konsortswd.de/wp-content/uploads/RatSWD_Output1.7_Kenntnissnahme-Straftaten_2023.pdf" target="_blank">Handreichung des RatSWD</a> zum Umgang mit der Kenntnisnahme von Straftaten.'
+        ethicalLegal: 'z.B. an den Teilnehmenden verübte oder seitens der Teilnehmenden begangene Gewaltdelikte (Hinweis: Bitte beachten Sie auch die weiterführenden <a class="linkExternal" href="https://www.konsortswd.de/wp-content/uploads/RatSWD_Output1.7_Kenntnissnahme-Straftaten_2023.pdf" target="_blank">Handreichung des RatSWD</a> zum Umgang mit der Kenntnisnahme von Straftaten.'
         observation: 'z.B. bei Ton-/Bildaufnahmen im öffentlichen Raum. Davon abzugrenzen sind absichtliche Beobachtungen als Teil der Studie, etwa im Rahmen ethnografischer Forschung.' # from here: burdens risks uninvolved
         burdensRisksUninvolvedPhysical: 'z.B. Zusammenstöße bei Studien im öffentlichen Raum'
         represent: 'z.B. durch gesellschaftspolitische Schlussfolgerungen aus den Forschungsergebnissen'
@@ -2810,7 +2832,7 @@ projectdetails:
                                    purpose     {anonymisierten Forschungsdaten}
                                    personal    {personenbezogenen Forschungsdaten}
                                    other       {anonymen Forschungsdaten}} anderen zur Nachnutzung zur Verfügung gestellt?
-        headingHint: 'Dem Open-Science-Prinzip und gängigen <a href="https://doi.org/10.5281/zenodo.14281892" target="_blank">Richtlinien der DFG</a> und anderer Institutionen folgend, sollten die Forschungsdaten - wann immer möglich - u.a. aus Gründen der Nachvollziehbarkeit und Nachnutzbarkeit der Forschung zugänglich gemacht werden. Dabei sollten die FAIR-Prinzipien („Findable, Accessible, Interoperable, Re-Usable“) sowie fachspezifisch einschlägige Empfehlungen zu Standards, Methoden und Infrastrukturen berücksichtigt werden, wie beispielsweise die <a href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">Empfehlungen der DGPs-Kommission „Open Science“</a>.'
+        headingHint: 'Dem Open-Science-Prinzip und gängigen <a class="linkExternal" href="https://doi.org/10.5281/zenodo.14281892" target="_blank">Richtlinien der DFG</a> und anderer Institutionen folgend, sollten die Forschungsdaten - wann immer möglich - u.a. aus Gründen der Nachvollziehbarkeit und Nachnutzbarkeit der Forschung zugänglich gemacht werden. Dabei sollten die FAIR-Prinzipien („Findable, Accessible, Interoperable, Re-Usable“) sowie fachspezifisch einschlägige Empfehlungen zu Standards, Methoden und Infrastrukturen berücksichtigt werden, wie beispielsweise die <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">Empfehlungen der DGPs-Kommission „Open Science“</a>.'
         types:
           yes: 'Ja'
           anonymous: 'Ja, anonyme Forschungsdaten'
@@ -2838,7 +2860,7 @@ projectdetails:
                                                 purpose     {personenbezogenen Forschungsdaten}
                                                 personal    {personenbezogenen Forschungsdaten}
                                                 other       {anonymen Forschungsdaten}} zur Nachnutzung zur Verfügung gestellt?
-        headingHint: 'Bitte legen Sie fest, wie und unter welchen Voraussetzungen die Daten bereitgestellt werden. Die <a href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">Empfehlungen der DGPs-Kommission „Open Science“</a> unterscheiden beispielsweise unter Berücksichtigung ethischer und datenschutzrechtlicher Anforderungen zwischen Bereitstellungsoptionen „von komplett offenen Daten ohne Nutzungsbeschränkungen („Zugriffsklasse 0“) über an standardisierte Bedingungen (z.B. die Nachnutzung für rein wissenschaftliche Zwecke) geknüpfte Datenbereitstellung („Zugriffsklasse 1“) über individualisierte Nutzungsverträge („Zugriffsklasse 2“) bis hin zu einem gesicherten Datenzugriff, der nur unter streng kontrollierten Bedingungen (z.B. in einem Forschungsdatenzentrum) erfolgen kann („Zugriffsklasse 3“).“ (Zitat entnommen aus „Management und Bereitstellung von Forschungsdaten in der Psychologie: Überarbeitung der DGPs-Empfehlungen“, abrufbar unter <a href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">https://doi.org/10.1026/0033-3042/a000514</a>).'
+        headingHint: 'Bitte legen Sie fest, wie und unter welchen Voraussetzungen die Daten bereitgestellt werden. Die <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">Empfehlungen der DGPs-Kommission „Open Science“</a> unterscheiden beispielsweise unter Berücksichtigung ethischer und datenschutzrechtlicher Anforderungen zwischen Bereitstellungsoptionen „von komplett offenen Daten ohne Nutzungsbeschränkungen („Zugriffsklasse 0“) über an standardisierte Bedingungen (z.B. die Nachnutzung für rein wissenschaftliche Zwecke) geknüpfte Datenbereitstellung („Zugriffsklasse 1“) über individualisierte Nutzungsverträge („Zugriffsklasse 2“) bis hin zu einem gesicherten Datenzugriff, der nur unter streng kontrollierten Bedingungen (z.B. in einem Forschungsdatenzentrum) erfolgen kann („Zugriffsklasse 3“).“ (Zitat entnommen aus „Management und Bereitstellung von Forschungsdaten in der Psychologie: Überarbeitung der DGPs-Empfehlungen“, abrufbar unter <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">https://doi.org/10.1026/0033-3042/a000514</a>).'
         start: >- # other is anonymous
           {isSecond, select,
             true  {Zudem}
@@ -3780,28 +3802,29 @@ completeForm:
   bias:
     title: >- # TODO: add links for TUD, PHHD
       Bitte prüfen Sie die {committeeType, select,
-          TUC   {<a href="https://www.tu-chemnitz.de/tu/ethik/mitglieder.php" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          EUB   {<a href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/personen/index.xml" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          JGU   {<a href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          DLR   {<a href="https://intranet.dlr.de/Seiten/ImUeberblick.aspx?vTerms=AtAGlance&termId=3934fbe8-cc12-401a-ab48-0381fcbb4186" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          TUC   {<a class="linkExternal" href="https://www.tu-chemnitz.de/tu/ethik/mitglieder.php" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          EUB   {<a class="linkExternal" href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/personen/index.xml" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          JGU   {<a class="linkExternal" href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          DLR   {<a class="linkExternal" href="https://intranet.dlr.de/Seiten/ImUeberblick.aspx?vTerms=AtAGlance&termId=3934fbe8-cc12-401a-ab48-0381fcbb4186" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
           TUD   {aktuelle Zusammensetzung {committeeGen}}
-          UH1   {<a href="https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          UPB   {<a href="https://www.uni-paderborn.de/universitaet/ethik-kommission" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          PHHD  {<a href="" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          SRH   {<a href="https://www.srh-university.de/de/forschung/ethikkommission/" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          BICC  {<a href="https://biccde.sharepoint.com/sites/biccjanus/SitePages/Ethics-Committee.aspx" target="_blank">aktuelle Zusammensetzung {committeeGen}</a> (interner Link)}
-          PHT   {<a href="https://ph-tirol.ac.at/ethikkommission" target="_blank"</a>aktuelle Zusammensetzung {committeeGen}</a>}
-          BTU   {<a href="https://www.b-tu.de/universitaet/gremien-und-vertretungen/ethikkommision" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          HTW   {<a href="https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          UOL   {<a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          JHS   {<a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          HZO   {<a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          OFFIS {<a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          HIFMB {<a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          DLRO  {<a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          IDMT  {<a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          DKFIO {<a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
-          UHS   {<a href="https://www.uni-hildesheim.de/organe-und-gremien/senat/kommissionen/ethikkommission" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          UH1   {<a class="linkExternal" href="https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          UPB   {<a class="linkExternal" href="https://www.uni-paderborn.de/universitaet/ethik-kommission" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          PHHD  {<a class="linkExternal" href="" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          SRH   {<a class="linkExternal" href="https://www.srh-university.de/de/forschung/ethikkommission/" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          BICC  {<a class="linkExternal" href="https://biccde.sharepoint.com/sites/biccjanus/SitePages/Ethics-Committee.aspx" target="_blank">aktuelle Zusammensetzung {committeeGen}</a> (interner Link)}
+          PHT   {<a class="linkExternal" href="https://ph-tirol.ac.at/ethikkommission" target="_blank"</a>aktuelle Zusammensetzung {committeeGen}</a>}
+          BTU   {<a class="linkExternal" href="https://www.b-tu.de/universitaet/gremien-und-vertretungen/ethikkommision" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          HTW   {<a class="linkExternal" href="https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          UOL   {<a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          JHS   {<a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          HZO   {<a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          OFFIS {<a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          HIFMB {<a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          DLRO  {<a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          IDMT  {<a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          DKFIO {<a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/kommissionsmitglieder" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          UHS   {<a class="linkExternal" href="https://www.uni-hildesheim.de/organe-und-gremien/senat/kommissionen/ethikkommission" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
+          UTR   {<a class="linkExternal" href="https://www.uni-trier.de/fileadmin/forschung/forschung/Downloads/Ethik/Mitglieder_-_Organisation_Senatskommissionen_Kommission_fuer_Forschungsethik_und_Forschungssicherheit.pdf" target="_blank">aktuelle Zusammensetzung {committeeGen}</a>}
           other {aktuelle Zusammensetzung {committeeGen}}} und teilen Sie uns nachfolgend mögliche Befangenheiten mit:
     types:
       noBias: 'Es liegt keine Befangenheit eines Mitglieds der Ethikkommission vor.'
@@ -3811,28 +3834,29 @@ completeForm:
   consentFurther:
     text: >- # TODO: check PHHD link, add links for TUD, PHT
       Grundlage für die Begutachtung sind die Regelungen bzw. die Geschäftsordnung für {committeeAcc} in der aktuell gültigen Fassung{committeeType, select,
-        TUC   {, abrufbar unter <a href="https://www.tu-chemnitz.de/tu/ethik/ordnung.php" target="_blank">https://www.tu-chemnitz.de/tu/ethik/ordnung.php</a>}
-        EUB   {, abrufbar unter "Regelungen" bzw. "Geschäftsordnung" auf der <a href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/informationen-und-beratun/index.xml" target="_blank">Webseite {committeeGen}</a>}
-        JGU   {, abrufbar unter <a href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>}
-        DLR   {, abrufbar <a href="https://intranet.dlr.de/Seiten/ImUeberblick.aspx?vTerms=AtAGlance&termId=3934fbe8-cc12-401a-ab48-0381fcbb4186" target="_blank">im Intranet des DLR</a>}
+        TUC   {, abrufbar unter <a class="linkExternal" href="https://www.tu-chemnitz.de/tu/ethik/ordnung.php" target="_blank">https://www.tu-chemnitz.de/tu/ethik/ordnung.php</a>}
+        EUB   {, abrufbar unter "Regelungen" bzw. "Geschäftsordnung" auf der <a class="linkExternal" href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/informationen-und-beratun/index.xml" target="_blank">Webseite {committeeGen}</a>}
+        JGU   {, abrufbar unter <a class="linkExternal" href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>}
+        DLR   {, abrufbar <a class="linkExternal" href="https://intranet.dlr.de/Seiten/ImUeberblick.aspx?vTerms=AtAGlance&termId=3934fbe8-cc12-401a-ab48-0381fcbb4186" target="_blank">im Intranet des DLR</a>}
         TUD   {. Diese Regelungen sind mit der offiziellen Beschlussfassung hier abrufbar}
-        UH1   {, abrufbar unter <a href="https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/" target="_blank">https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/</a>}
-        UPB   {, abrufbar unter <a href="https://www.uni-paderborn.de/universitaet/ethik-kommission/regelungen-interne-links" target="_blank">https://www.uni-paderborn.de/universitaet/ethik-kommission/regelungen-interne-links</a>}
-        PHHD  {, abrufbar <a href="https://www.ph-heidelberg.de/fileadmin/user_upload/download-center/Alle-Dokumente_Verwaltung_extern_oeffentlich/02_2026_Geschaeftsordnung_der_gemeinsamen_Ethikkommission_PH_Heidelberg_und_SRH.pdf" target="_blank">hier</a>}
-        SRH   {, abrufbar unter <a href="https://www.srh-university.de/de/forschung/ethikkommission" target="_blank">https://www.srh-university.de/de/forschung/ethikkommission</a>}
-        BICC  {, abrufbar unter <a href="https://biccde.sharepoint.com/sites/biccjanus/SitePages/Ethics-Committee.aspx" target="_blank">im Intranet des BICC</a>}
+        UH1   {, abrufbar unter <a class="linkExternal" href="https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/" target="_blank">https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/</a>}
+        UPB   {, abrufbar unter <a class="linkExternal" href="https://www.uni-paderborn.de/universitaet/ethik-kommission/regelungen-interne-links" target="_blank">https://www.uni-paderborn.de/universitaet/ethik-kommission/regelungen-interne-links</a>}
+        PHHD  {, abrufbar <a class="linkExternal" href="https://www.ph-heidelberg.de/fileadmin/user_upload/download-center/Alle-Dokumente_Verwaltung_extern_oeffentlich/02_2026_Geschaeftsordnung_der_gemeinsamen_Ethikkommission_PH_Heidelberg_und_SRH.pdf" target="_blank">hier</a>}
+        SRH   {, abrufbar unter <a class="linkExternal" href="https://www.srh-university.de/de/forschung/ethikkommission" target="_blank">https://www.srh-university.de/de/forschung/ethikkommission</a>}
+        BICC  {, abrufbar unter <a class="linkExternal" href="https://biccde.sharepoint.com/sites/biccjanus/SitePages/Ethics-Committee.aspx" target="_blank">im Intranet des BICC</a>}
         PHT   {. Diese Regelungen sind mit der offiziellen Beschlussfassung hier abrufbar}
-        BTU   {, abrufbar unter <a href="https://www-docs.b-tu.de/intern/forschung/btuauth/Ethik/SatzungEthikkommissionAMBl-10_2016.pdf" target="_blank">https://www-docs.b-tu.de/intern/forschung/btuauth/Ethik/SatzungEthikkommissionAMBl-10_2016.pdf</a> (interner Link)}
-        HTW  {, abrufbar unter <a href="https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission" target="_blank">https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission</a>}
-        UOL   {, abrufbar unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
-        JHS   {, abrufbar unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
-        HZO   {, abrufbar unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
-        OFFIS {, abrufbar unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
-        HIFMB {, abrufbar unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
-        DLRO  {, abrufbar unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
-        IDMT  {, abrufbar unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
-        DFKIO {, abrufbar unter <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
-        UHS   {, abrufbar unter <a href="https://www.uni-hildesheim.de/qm/processmanagement/document.php?docID=9490" target="_blank">https://www.uni-hildesheim.de/qm/processmanagement/document.php?docID=9490</a>}
+        BTU   {, abrufbar unter <a class="linkExternal" href="https://www-docs.b-tu.de/intern/forschung/btuauth/Ethik/SatzungEthikkommissionAMBl-10_2016.pdf" target="_blank">https://www-docs.b-tu.de/intern/forschung/btuauth/Ethik/SatzungEthikkommissionAMBl-10_2016.pdf</a> (interner Link)}
+        HTW  {, abrufbar unter <a class="linkExternal" href="https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission" target="_blank">https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission</a>}
+        UOL   {, abrufbar unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
+        JHS   {, abrufbar unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
+        HZO   {, abrufbar unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
+        OFFIS {, abrufbar unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
+        HIFMB {, abrufbar unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
+        DLRO  {, abrufbar unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
+        IDMT  {, abrufbar unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
+        DFKIO {, abrufbar unter <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik" target="_blank">https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik</a>}
+        UHS   {, abrufbar unter <a class="linkExternal" href="https://www.uni-hildesheim.de/qm/processmanagement/document.php?docID=9490" target="_blank">https://www.uni-hildesheim.de/qm/processmanagement/document.php?docID=9490</a>}
+        UTR   {, abrufbar unter <a class="linkExternal" href="https://www.uni-trier.de/forschung/kontakt/kommission-fuer-forschungsethik-und-forschungssicherheit" target="_blank">https://www.uni-trier.de/forschung/kontakt/kommission-fuer-forschungsethik-und-forschungssicherheit</a>}
         other {}}.
       {committeeType, select,
         EUB   {}
@@ -3951,15 +3975,15 @@ completeForm:
             other {<li>Bitte prüfen Sie die Inhalte des Gesamtantrags nochmals gründlich. Falls Änderungen erforderlich sind, nehmen Sie diese ausschließlich im Ethiktool vor und laden Sie anschließend alle Dokumente (ZIP-Datei) erneut herunter.</li>}}
           <li>Die ethische Begutachtung erfolgt ausschließlich auf Basis der PDF-Datei des Gesamtantrags.</li>
           <li>Wenn alle Angaben korrekt sind, senden Sie die PDF-Datei des Gesamtantrags mit der zugehörigen XML-Datei {committeeType, select,
-          TUC   {an {committeeAcc} unter ethik@tu-chemnitz.de (E-Mails an diese Adresse werden über ein Ticketsystem verarbeitet, bitte beachten Sie die <a href="https://www.tu-chemnitz.de/urz/apps/otrs/datenschutz.html" target="_blank">Hinweise zum Datenschutz</a>)}
+          TUC   {an {committeeAcc} unter ethik@tu-chemnitz.de (E-Mails an diese Adresse werden über ein Ticketsystem verarbeitet, bitte beachten Sie die <a class="linkExternal" href="https://www.tu-chemnitz.de/urz/apps/otrs/datenschutz.html" target="_blank">Hinweise zum Datenschutz</a>)}
           EUB   {an {committeeAcc} unter ethikkommission@uni-bielefeld.de}
           JGU   {an {committeeAcc} unter ethikkommission-psychologie@uni-mainz.de}
           DLR   {an {committeeAcc} unter ethik@dlr.de}
           TUD   {an {committeeAcc} unter der noch festzulegenden E-Mail-Adresse {committeeGen}}
           UH1   {an {committeeAcc} unter ethikfb1@uni-hildesheim.de}
           UPB   {an {committeeAcc} unter ethik-kommission@zv.uni-paderborn.de}
-          PHHD  {an die Vorsitzende bzw. den Vorsitzenden der Ethikkommission unter ethikkommission@vw.ph-heidelberg.de oder ethikkommission.HSHD@srh.de (bitte informieren Sie sich auf der <a href="" target="_blank">Webseite der Ethikkommission</a>, welche E-Mail-Adresse aktuell zu verwenden ist). Die bzw. der Vorsitzende prüft die Antragsberechtigung und versendet dann ggf. die Unterlagen an alle Kommissionsmitglieder.}
-          SRH   {an die Vorsitzende bzw. den Vorsitzenden der Ethikkommission unter ethikkommission@vw.ph-heidelberg.de oder ethikkommission.HSHD@srh.de (bitte informieren Sie sich auf der <a href="https://www.srh-university.de/de/forschung/ethikkommission" target="_blank">Webseite der Ethikkommission</a>, welche E-Mail-Adresse aktuell zu verwenden ist). Die bzw. der Vorsitzende prüft die Antragsberechtigung und versendet dann ggf. die Unterlagen an alle Kommissionsmitglieder.}
+          PHHD  {an die Vorsitzende bzw. den Vorsitzenden der Ethikkommission unter ethikkommission@vw.ph-heidelberg.de oder ethikkommission.HSHD@srh.de (bitte informieren Sie sich auf der <a class="linkExternal" href="" target="_blank">Webseite der Ethikkommission</a>, welche E-Mail-Adresse aktuell zu verwenden ist). Die bzw. der Vorsitzende prüft die Antragsberechtigung und versendet dann ggf. die Unterlagen an alle Kommissionsmitglieder.}
+          SRH   {an die Vorsitzende bzw. den Vorsitzenden der Ethikkommission unter ethikkommission@vw.ph-heidelberg.de oder ethikkommission.HSHD@srh.de (bitte informieren Sie sich auf der <a class="linkExternal" href="https://www.srh-university.de/de/forschung/ethikkommission" target="_blank">Webseite der Ethikkommission</a>, welche E-Mail-Adresse aktuell zu verwenden ist). Die bzw. der Vorsitzende prüft die Antragsberechtigung und versendet dann ggf. die Unterlagen an alle Kommissionsmitglieder.}
           BICC  {an {committeeAcc} unter ethics@bicc.de}
           PHT   {an {committeeAcc} unter ethikkommission@ph-tirol.ac.at}
           BTU   {an {committeeAcc} unter ethik@b-tu.de}
@@ -3973,6 +3997,7 @@ completeForm:
           IDMT  {an {committeeAcc} unter antraege.ethikkommissionen@uol.de}
           DFKIO {an {committeeAcc} unter antraege.ethikkommissionen@uol.de}
           UHS   {an {committeeAcc} unter ethikkommission@uni-hildesheim.de}
+          UTR   {an {committeeAcc} unter ethik@uni-trier.de}
           other {an {committeeAcc} unter der E-Mail-Adresse {committeeGen}}}.</li>
           {isSupervisor, select,
             true  {<li>Bei der Einreichung von Ethikanträgen zu Qualifikationsarbeiten nehmen Sie die Erstbetreuung mit in die Korrespondenz auf.</li>}
@@ -3995,42 +4020,42 @@ preview: # tab names in preview
 quit: |
   Sie haben das Ethiktool ordnungsgemäß beendet. Ethiktool-bezogene Formularinhalte wurden aus Ihrem Browser-Cache entfernt. Vielen Dank für die Nutzung des Ethiktools.
 
-  Wir möchten Sie einladen, an einer <a href="https://bildungsportal.sachsen.de/umfragen/limesurvey/index.php/544972?lang=de" target="_blank">kurzen anonymen Befragung</a> zur Nutzung des Ethiktools teilzunehmen - vielen Dank schon vorab!
+  Wir möchten Sie einladen, an einer <a class="linkExternal" href="https://bildungsportal.sachsen.de/umfragen/limesurvey/index.php/544972?lang=de" target="_blank">kurzen anonymen Befragung</a> zur Nutzung des Ethiktools teilzunehmen - vielen Dank schon vorab!
 
-  Das Ethiktool ist eine gemeinsame Entwicklung eines Projektteams unter Leitung von Prof. Dr. Alexandra Bendixen (Technische Universität Chemnitz) mit Team-Mitgliedern der TU Chemnitz, des Leibniz-Instituts für Psychologie (ZPID) und der Universität Bielefeld. Gern können Sie sich ausführlicher auf unserer <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html" target="_blank">Projekt-Webseite</a> informieren.
+  Das Ethiktool ist eine gemeinsame Entwicklung eines Projektteams unter Leitung von Prof. Dr. Alexandra Bendixen (Technische Universität Chemnitz) mit Team-Mitgliedern der TU Chemnitz, des Leibniz-Instituts für Psychologie (ZPID) und der Universität Bielefeld. Gern können Sie sich ausführlicher auf unserer <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html" target="_blank">Projekt-Webseite</a> informieren.
   Wir entwickeln das Ethiktool permanent weiter. Daher sind Fehlermitteilungen, Fragen und Anmerkungen stets willkommen - nehmen Sie gern Kontakt mit uns auf. Bei technischen Problemen mit der aktuellen Version wenden Sie sich bitte an den <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool-Support</a>.
 
-  Sie möchten das Ethiktool unterstützen? Wenn Sie das Ethiktool für Ihre Forschung verwenden, zitieren Sie gern unsere <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#publications" target="_blank">Arbeiten</a>.
+  Sie möchten das Ethiktool unterstützen? Wenn Sie das Ethiktool für Ihre Forschung verwenden, zitieren Sie gern unsere <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#publications" target="_blank">Arbeiten</a>.
 
 # header modals
 aboutUs:
   title: 'Über uns'
   text: |
     Mitglieder des Ethiktool-Projektteams sind:
-    Prof. Dr. <a href="https://www.tu-chemnitz.de/physik/SFKS/alexandrabendixen.html" target="_blank">Alexandra Bendixen</a> (TU Chemnitz, Projektleitung und Ansprechperson für inhaltliche Fragen)
+    Prof. Dr. <a class="linkExternal" href="https://www.tu-chemnitz.de/physik/SFKS/alexandrabendixen.html" target="_blank">Alexandra Bendixen</a> (TU Chemnitz, Projektleitung und Ansprechperson für inhaltliche Fragen)
     Dr. <a class="linkExternal" href="https://leibniz-psychology.org/profil-thomas-wegner" target="_blank">Thomas Wegner</a> (Leibniz-Institut für Psychologie (ZPID), Haupt-Softwareentwickler und Ansprechperson für technische Fragen)
-    Dr. <a href="https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?personId=22797466" target="_blank">Eva-Maria Berens</a> (Universität Bielefeld)
+    Dr. <a class="linkExternal" href="https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?personId=22797466" target="_blank">Eva-Maria Berens</a> (Universität Bielefeld)
     Dr. <a class="linkExternal" href="https://leibniz-psychology.org/profil-katarina-blask" target="_blank">Katarina Blask</a> (Leibniz-Institut für Psychologie (ZPID))
-    Prof. Dr. <a href="https://www.tu-chemnitz.de/physik/PHKP/wolfgang.html" target="_blank">Wolfgang Einhäuser-Treyer</a> (TU Chemnitz)
+    Prof. Dr. <a class="linkExternal" href="https://www.tu-chemnitz.de/physik/PHKP/wolfgang.html" target="_blank">Wolfgang Einhäuser-Treyer</a> (TU Chemnitz)
 
-    M.Sc. <a href="https://www.tu-chemnitz.de/physik/SFKS/tinafrenzel.html" target="_blank">Tina Frenzel</a> (ehemaliges Mitglied)
-    Dr. <a href="https://www.tu-chemnitz.de/physik/PHKP/inka/index.html" target="_blank">Inka Schmitz</a> (ehemaliges Mitglied)
+    M.Sc. <a class="linkExternal" href="https://www.tu-chemnitz.de/physik/SFKS/tinafrenzel.html" target="_blank">Tina Frenzel</a> (ehemaliges Mitglied)
+    Dr. <a class="linkExternal" href="https://www.tu-chemnitz.de/physik/PHKP/inka/index.html" target="_blank">Inka Schmitz</a> (ehemaliges Mitglied)
 
     Unser Ziel ist es, die Erstellung und Begutachtung von Ethikanträgen zu erleichtern. Hierfür stellen wir das Ethiktool allen interessierten Ethikkommissionen kostenfrei zur Verfügung. Die Ethiktool-Entwicklung basiert auf unserer langjährigen Ethikkommissionsarbeit und auf unseren Erfahrungen mit der Vorgängersoftware, die unter der Leitung von Alexandra Bendixen für die Ethikkommission der TU Chemnitz entwickelt und dort 2021 eingeführt wurde. Die Entwicklung der aktuellen Ethiktool-Version wurde von 2023 bis 2026 von der VolkswagenStiftung finanziell unterstützt.
 
-    Mehr Informationen über uns finden Sie auf unserer <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html" target="_blank">Projekt-Webseite</a>.
+    Mehr Informationen über uns finden Sie auf unserer <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html" target="_blank">Projekt-Webseite</a>.
 
 aboutTool:
   title: 'Über das Ethiktool'
   text: |
-    Sie verwenden Version {toolVersion} des browserbasierten Ethiktools. Eine Liste der Änderungen gegenüber vorherigen Versionen finden Sie <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/updates.html" target="_blank">hier</a>.
+    Sie verwenden Version {toolVersion} des browserbasierten Ethiktools. Eine Liste der Änderungen gegenüber vorherigen Versionen finden Sie <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/updates.html" target="_blank">hier</a>.
 
     Das Ethiktool dient der Vereinfachung der Antragstellung und Begutachtung von Ethikanträgen zu Forschung am Menschen und mit Menschen, insbesondere im nicht-medizinischen Bereich. Aus Ihren Antworten auf Fragen, die sich dynamisch an Ihre Eingaben anpassen, erstellt das Ethiktool sowohl die Antragsdokumente als auch die Informations-, Einwilligungs- und Datenschutzdokumente für die Studienteilnehmenden (sofern diese selbst einwilligungsfähig sind - andernfalls erzeugt das Ethiktool die Dokumente für die Bezugspersonen). Das Ethiktool ist eine gemeinsame Entwicklung eines Projektteams unter Leitung von Prof. Dr. Alexandra Bendixen (Technische Universität Chemnitz) mit Team-Mitgliedern der TU Chemnitz, des Leibniz-Instituts für Psychologie (ZPID) und der Universität Bielefeld. Es basiert auf den Erfahrungen mit einer Vorgängersoftware an der TU Chemnitz.
     
-    Sie möchten das Ethiktool auch an Ihrem Standort nutzen? Nehmen Sie gern <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#team" target="_blank">Kontakt mit uns</a> auf.
+    Sie möchten das Ethiktool auch an Ihrem Standort nutzen? Nehmen Sie gern <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#team" target="_blank">Kontakt mit uns</a> auf.
     Auch Fehlermitteilungen, Fragen und Anmerkungen sind stets willkommen. Wir entwickeln das Ethiktool permanent weiter und freuen uns auf Ihr Feedback.
     
-    Wenn Sie das Ethiktool für Ihre Forschung verwenden, zitieren Sie gern unsere <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#publications" target="_blank">Arbeiten</a>.
+    Wenn Sie das Ethiktool für Ihre Forschung verwenden, zitieren Sie gern unsere <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#publications" target="_blank">Arbeiten</a>.
 
 technicalHints:
   title: 'Technische Hinweise'
@@ -4059,22 +4084,119 @@ technicalHints:
 
     Sie haben jederzeit die Möglichkeit, sich über den Button „Einzeldokumente“ die XML-Datei sowie die Einzeldokumente der verschiedenen Antragsteile im PDF-Format herunterzuladen. Bitte beachten Sie, dass die Einzeldokumente <b>nicht</b> zur Einreichung bei der Ethikkommission vorgesehen sind.
 
-    Das Ethiktool wird regelmäßig aktualisiert. Sie verwenden Version {toolVersion}; eine Versionsgeschichte finden Sie <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/updates.html" target="_blank">hier</a>.
+    Das Ethiktool wird regelmäßig aktualisiert. Sie verwenden Version {toolVersion}; eine Versionsgeschichte finden Sie <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/updates.html" target="_blank">hier</a>.
 
 termsOfUse:
   title: 'Nutzungsbedingungen'
   text: |
     Die Nutzung des Ethiktools ist kostenfrei und erfolgt auf eigene Verantwortung. Weder das Leibniz-Institut für Psychologie (ZPID) noch die Technische Universität (TU) Chemnitz noch eine anderweitig mit dem Ethiktool verbundene Institution oder Person übernehmen irgendeine Verantwortung oder Haftung für die inhaltliche und rechtliche Korrektheit der erzeugten Dokumente oder die Beurteilung der ethischen und rechtlichen Zulässigkeit des Forschungsvorhabens. Die Verantwortung für die rechtlich und ethisch einwandfreie Durchführung von Forschungsprojekten verbleibt allein bei den Forschenden oder – in Fällen, in denen eine Verantwortung oder Haftung anderer Gremien vorgesehen sind – bei den jeweiligen Gremien. Die Verantwortung für die Begutachtung verbleibt allein bei der jeweiligen Ethikkommission bzw. den von ihr beauftragten Personen, Gremien und Organisationen.
 
-    Informationen zum Datenschutz und zur Verarbeitung personenbezogener Daten im Sinne der EU-Datenschutz-Grundverordnung (DS-GVO) finden Sie unter <a class="linkExternal" href="https://leibniz-psychology.org/datenschutz" target="_blank">https://leibniz-psychology.org/datenschutz</a>.
+    Informationen zum Datenschutz und zur Verarbeitung personenbezogener Daten im Sinne der EU-Datenschutz-Grundverordnung (DS-GVO) finden Sie unter <a class="linkInternal" href="/de/privacyStatement" target="_blank">Datenschutz</a>.
 
-    Das Ethiktool, alle seine Texte, Inhalte, Verknüpfungen (einschließlich der Texte, Inhalte und Verknüpfungen auf allen seinen Unterseiten) sowie sein Quellcode unterliegen der Open-Source-Lizenz für die Europäische Union in Version 1.2 vom 19. Mai 2017 (<a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12" target="_blank">EUPL v. 1.2</a>) und sind das „Werk“ im Sinne dieser Lizenz. Insbesondere sind jegliche Bearbeitungen (z.B. Erweiterungen, Veränderungen) ebenfalls Teil des Werks, und jegliche Verbreitung oder Zugänglichmachung des Werks ist nur unter dieser Lizenz zulässig und ebenfalls unter diese Lizenz zu stellen („CopyLeft“). Der Quellcode ist <a href="https://github.com/leibniz-psychology/ethiktool" target="_blank">hier</a> zugänglich.
+    Das Ethiktool, alle seine Texte, Inhalte, Verknüpfungen (einschließlich der Texte, Inhalte und Verknüpfungen auf allen seinen Unterseiten) sowie sein Quellcode unterliegen der Open-Source-Lizenz für die Europäische Union in Version 1.2 vom 19. Mai 2017 (<a class="linkExternal" href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12" target="_blank">EUPL v. 1.2</a>) und sind das „Werk“ im Sinne dieser Lizenz. Insbesondere sind jegliche Bearbeitungen (z.B. Erweiterungen, Veränderungen) ebenfalls Teil des Werks, und jegliche Verbreitung oder Zugänglichmachung des Werks ist nur unter dieser Lizenz zulässig und ebenfalls unter diese Lizenz zu stellen („CopyLeft“). Der Quellcode ist <a class="linkExternal" href="https://github.com/leibniz-psychology/ethiktool" target="_blank">hier</a> zugänglich.
 
-    Gern unterstützen wir Sie bei der Einführung des Ethiktools an Ihrem Standort und fügen die für Ihren Standort angepasste Fassung in die von uns hier bereitgestellte Software ein. Nehmen Sie hierfür gern <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#team" target="_blank">Kontakt mit uns</a> auf.
+    Gern unterstützen wir Sie bei der Einführung des Ethiktools an Ihrem Standort und fügen die für Ihren Standort angepasste Fassung in die von uns hier bereitgestellte Software ein. Nehmen Sie hierfür gern <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#team" target="_blank">Kontakt mit uns</a> auf.
 
 # added empty lines to have same line numbers in all translation files.
+
+privacyStatement:
+  title: 'Datenschutz' # wording in header
+  heading: 'Datenschutzerklärung Ethiktool' # wording on page
+  text: |
+    <b>1. Verantwortliche Stelle für die Datenverarbeitung und Kontakt zum Datenschutzbeauftragten</b>
+    
+    Verantwortlich gem. Art. 4 Abs. 7 der Europäischen Datenschutzgrundverordnung (DSGVO) und des Landesdatenschutzgesetzes Rheinland-Pfalz (LDSG RLP) ist das:
+    
+    <b>Verantwortlicher:</b>
+    Leibniz-Institut für Psychologie (ZPID)
+    Universitätsring 15
+    54296 Trier
+    Deutschland 
+    Tel.: +49 (0) 651 603419-011
+    E-Mail: <a href="mailto:info@leibniz-psychology.org">info@leibniz-psychology.org</a> 
+    Website: <a class="linkExternal" href="https://leibniz-psychology.org/" target="_blank">https://leibniz-psychology.org/</a> 
+
+    <b>Datenschutzbeauftragter:</b>
+    Herr Stefan Staub
+    Verimax GmbH
+    Warndtstraße 115
+    66127 Saarbrücken
+    Deutschland 
+    Tel.: +49 (0)89 8006578-0 
+    E-Mail: <a href="mailto:dsb.zpid@verimax.de">dsb.zpid@verimax.de</a> 
+    Website: <a class="linkExternal" href="https://verimax.de/" target="_blank">https://verimax.de/</a> 
+
+    <b>2. Bereitstellung des Ethiktools</b>
+
+    Bei jedem Aufruf des Ethiktools erfasst unser System automatisiert Daten, die Ihr Browser übermittelt, um Ihnen den Besuch der Website zu ermöglichen, über die das Ethiktool zur Verfügung gestellt wird. Diese technischen Daten sind:
+    (1) Ihre IP-Adresse,
+    (2) Datum und Uhrzeit der Anfrage,
+    (3) Zeitzonendifferenz zur Greenwich Mean Time (GMT),
+    (4) Zugriffsstatus/HTTP-Statuscode,
+    (5) jeweils übertragene Datenmenge, 
+    (6) Browser, Betriebssystem und dessen Oberfläche, Sprache und Version der Browsersoftware,
+    (7) Name des Internet Service Providers,
+    (8) die Website, von der aus Sie das Ethiktool aufgerufen haben,
+    (9) die Ethiktool-Seite, die Sie aufrufen. 
+    Die vorübergehende Speicherung dieser technischen Daten durch das System ist notwendig, um eine Auslieferung des Ethiktools an Ihren Rechner zu ermöglichen. Hierfür müssen diese Daten für die Dauer der Sitzung gespeichert bleiben. Die Daten werden ebenfalls in den Logfiles unseres Systems auf Servern in Deutschland gespeichert. Nicht hiervon betroffen sind Ihre IP-Adresse oder andere Daten, die eine Zuordnung der Daten zu Ihnen als Person ermöglichen. Eine Speicherung der technischen Daten zusammen mit anderen personenbezogenen Daten findet nicht statt. Rechtsgrundlage für die vorübergehende Speicherung der technischen Daten und Logfiles bildet Art. 6 Abs. 1 lit. e DSGVO.
+
+    <b>3. Nutzung des Ethiktools</b>
+    
+    Im Rahmen der Nutzung des Ethiktools werden von Ihnen personenbezogene Daten in die Formulare des Ethiktools eingegeben (z.B. Name, institutionelle Anbindung, E-Mail-Adresse). Die eingegebenen Daten werden während der Bearbeitung der Formulare auf den Servern unseres Systems gespeichert. Die vorübergehende Speicherung der eingegebenen Daten ist erforderlich für die Erstellung des Ethikantrages und somit die Funktionalität des Ethiktools.
+    
+    Wenn Ihrer Nutzung des Ethiktools ein Vertragsverhältnis zwischen dem ZPID und der zuständigen Ethikkommission bzw. Institution zugrunde liegt, bildet die Rechtsgrundlage für die Verarbeitung der personenbezogenen Daten Art. 6 Abs. 1 lit. b DSGVO. Wenn Sie das Ethiktool nutzen, ohne dass die zuständige Ethikkommission bzw. Institution die Nutzung bestimmt, bildet die Rechtsgrundlage für die Verarbeitung der personenbezogenen Daten Art. 6 Abs. 1 lit. a DSGVO. 
+    
+    Darüber hinaus verwenden wir technisch notwendige Cookies im Rahmen der Bereitstellung und Nutzung des Ethiktools. Dies ist unerlässlich, um die folgenden Funktionen des Ethiktools anbieten zu können: 
+    1. Übernahme von Spracheinstellungen 
+    2. (Zwischen-)Speichern der Formulareingaben
+    Die Rechtsgrundlage für die Verarbeitung personenbezogener Daten unter Verwendung von technisch erforderlichen Cookies i.S.d. § 25 Abs. 2 Nr. 2 TDDDG ist Art. 6 Abs. 1 lit. e DSGVO. 
+
+    <b>4. Supportanfragen zur Nutzung des Ethiktools via E-Mail</b>
+    
+    Im Ethiktool wird eine E-Mail-Adresse zur Kontaktaufnahme mit dem Ethiktool-Support des ZPID für technische Fragen bereitgestellt. Wenn Sie die Möglichkeit der Kontaktaufnahme via E-Mail nutzen, werden Ihre mit der E-Mail übermittelten personenbezogenen Daten (insbesondere Name und E-Mail-Adresse) gespeichert. 
+    Bitte berücksichtigen Sie, dass zur Verwaltung sämtlicher eingehender E-Mails an die Ethiktool-Support-Adresse des ZPID die Google Cloud Dienste (Google Workspace) der Google Cloud EMEA Ltd., 70 Sir John Rogerson's Quay, D02 R296, Dublin 2, Irland („Google“) genutzt werden. Hierfür haben wir einen Auftragsverarbeitungsvertrag mit Google abgeschlossen, der unter <a class="linkExternal" href="https://console.cloud.google.com/tos?id=dpast&pli=1#dpst_customers" target="_blank">Cloud Data Processing Addendum</a> abrufbar ist. Das Unternehmen verfügt über eine Zertifizierung nach dem „EU-US Data Privacy Framework“ (DPF). Der DPF ist ein Übereinkommen zwischen der Europäischen Union und den USA, das die Einhaltung europäischer Datenschutzstandards bei Datenverarbeitungen in den USA gewährleisten soll. Jedes nach dem DPF zertifizierte Unternehmen verpflichtet sich, diese Datenschutzstandards einzuhalten. Weiterhin stützt sich Google auf verbindliche unternehmensinterne Regeln zur Einhaltung der DSGVO und EU-Standardvertragsklauseln. Weitere Informationen können Sie den Datenschutzbestimmungen von Google unter <a class="linkExternal" href="https://policies.google.com/privacy?hl=de" target="_blank">https://policies.google.com/privacy?hl=de</a> entnehmen. Rechtsgrundlage für die Verarbeitung der Daten ist Art. 6 Abs. 1 lit. a DSGVO. 
+
+    <b>5. Erfassung der Nutzung des Ethiktools durch Matomo</b>
+
+    Wir nutzen die Open-Source-Software Matomo (<a class="linkExternal" href="https://matomo.org/" target="_blank">www.matomo.org</a>) des Anbieters InnoCraft Ltd., 150 Willis St, 6011 Wellington, Neuseeland („Matomo“) für die statistische Analyse des Nutzerverhaltens. Die in der Grundkonfiguration von Matomo vorgesehene Verwendung von Tracking-Cookies haben wir zur Sicherstellung eines besonders datenschutzfreundlichen Verfahrens deaktiviert. 
+
+    Die Verarbeitung der erfassten Daten ermöglicht uns eine Analyse der Nutzung des Ethiktools. Folgende Daten werden mittels Matomo gespeichert:
+    - Ihre IP-Adresse wird anonymisiert gespeichert, indem sie ohne das letzte Tupel erfasst wird. Somit wissen wir, aus welchem Netz eine Anfrage kam, nicht jedoch von welchem Rechner, 
+    - Zeitpunkt des Besuches,
+    - Systeminformationen (Betriebssystem, Browser, eingestellte Browsersprache, Geräteart).
+
+    Die von Matomo erfassten Daten verbleiben auf Servern im Zugriff des ZPID und werden nicht an Dritte weitergegeben. Die IP-Adressen werden von Matomo umgehend anonymisiert, eine Identifizierung Ihrer Person ist dadurch nicht möglich. Rechtsgrundlage für die Verarbeitung der personenbezogenen Daten ist Art. 6 Abs. 1 lit. e DSGVO.
+
+    Sie haben nachfolgend die Möglichkeit, der Erfassung Ihrer Nutzung des Ethiktools zu Analysezwecken zu widersprechen (opt-out). Dadurch wird ein Cookie in Ihrem Browser gesetzt, der unserem System signalisiert, die Daten Ihrer Nutzung auf unserer Internetseite nicht zu speichern:
+    <i>Ihre Nutzung des Ethiktools wird aktuell ohne die Verwendung von Cookies von Matomo anonymisiert erfasst. Klicken Sie auf „Erfassung beenden“, damit Ihre Nutzung nicht mehr erfasst wird.</i>
+    
+    <a class="linkExternal" href="https://mtm.leibniz-psychology.org/index.php?module=CoreAdminHome&action=optOut&language=de" target="_blank">Erfassung beenden</a>
+    
+    Zudem ist in unserer Matomo-Installation die „Do not track“-Funktion aktiviert. Wenn Ihr Browser diese Funktion unterstützt und Sie in den Einstellungen des Browsers die Funktion aktiviert haben, werden von Matomo automatisch keine Daten erfasst.
+
+    <b>6. Dauer der Speicherung</b>
+    
+    Die in den Logfiles gespeicherten Daten aus Absatz 2 „Bereitstellung des Ethiktools“ werden spätestens nach 30 Tagen gelöscht.
+    
+    Die Daten aus Absatz 3 „Nutzung des Ethiktools“, welche in die Formulare des Ethiktools während seiner Nutzung eingegeben werden, werden gelöscht, sobald sie für die Erreichung des Zweckes ihrer Erhebung nicht mehr erforderlich sind. Dies ist der Fall, wenn die jeweilige Sitzung beendet ist. Zur Beendigung der Sitzung nutzen Sie bitte die Funktion „Beenden“ innerhalb des Ethiktools. 
+    
+    Die von Ihnen an uns via Kontaktanfragen übersandten Daten (siehe Absatz 4 „Supportanfragen zur Nutzung des Ethiktools via E-Mail“) bleiben gespeichert, bis Sie einer weiteren Speicherung aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen oder der Zweck für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihres Anliegens). Zwingende gesetzliche Bestimmungen – insbesondere gesetzliche Aufbewahrungsfristen – bleiben unberührt.      
+    
+    Die anonymisierten Log-Daten aus Absatz 5 „Erfassung der Nutzung des Ethiktools durch Matomo“ werden unter Berücksichtigung der Vorgaben der Leibniz-Gemeinschaft nach vier Jahren gelöscht. Die auf der Grundlage anonymisierter Daten erzeugten Statistiken und Berichte werden nicht gelöscht.
+
+    <b>7. Ihre Rechte</b>
+    
+    Sie haben das Recht auf Auskunft (gemäß Art. 15 DSGVO), Berichtigung (gemäß Art. 16 DSGVO), Löschung (gemäß Art. 17 DSGVO) und Einschränkung der Verarbeitung (gemäß Art. 18 DSGVO) sowie das Recht auf Datenübertragbarkeit (gemäß Art. 20 DSGVO) und das Widerspruchsrecht (gemäß Art. 21 DSGVO). Beruht die Verarbeitung auf Ihrer Einwilligung, haben Sie das Recht, diese Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen (gemäß Art. 7 Abs. 3 DSGVO). Sie haben außerdem das Recht, eine Beschwerde bei einer Aufsichtsbehörde einzureichen widerrufen (gemäß Art. 77 DSGVO).
+    
+    Die für uns zuständige Aufsichtsbehörde ist wie folgt zu erreichen:
+    Der Landesbeauftragte für Datenschutz und Informationsfreiheit Rheinland-Pfalz
+    Hintere Bleiche 34
+    55116 Mainz
+    Telefon: 06131 89200
+
+    Wenn Sie Fragen zur Datenverarbeitung und zum Datenschutz haben, können Sie sich gerne unter den oben genannten Kontaktdaten an den Verantwortlichen oder den Datenschutzbeauftragten wenden.
 
 contactModal:
   title: 'Kontakt'
   text: |
-    Wir freuen uns, wenn Sie mit uns Kontakt aufnehmen. Für inhaltliche Fragen und Anregungen wenden Sie sich bitte an die <a data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#team" target="_blank">Ethiktool-Projektbeteiligten</a> an der TU Chemnitz. Für technische Fragen wenden Sie sich bitte an den <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool-Support</a> am Leibniz-Institut für Psychologie (ZPID).
+    Wir freuen uns, wenn Sie mit uns Kontakt aufnehmen. Für inhaltliche Fragen und Anregungen wenden Sie sich bitte an die <a class="linkExternal" data-lang="de" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html#team" target="_blank">Ethiktool-Projektbeteiligten</a> an der TU Chemnitz. Für technische Fragen wenden Sie sich bitte an den <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool-Support</a> am Leibniz-Institut für Psychologie (ZPID).

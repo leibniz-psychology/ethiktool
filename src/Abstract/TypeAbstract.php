@@ -354,7 +354,7 @@ abstract class TypeAbstract extends AbstractType implements DataMapperInterface
             if (array_key_exists($value,$data)) {
                 $tempVal = $data[$value];
                 if ($tempVal!=='' && $tempVal!==$exclude) {
-                    $forms[$key]->setData($tempVal);
+                    $forms[$key]->setData(floatval($tempVal));
                 }
             }
         }

@@ -5,7 +5,7 @@
     {% set translationPrefix, noCompensation, typesWoNo, compensationController, isTextInput, transferParam, isTransfer = 'projectdetails.pages.compensation.', 'noCompensation', types|slice(1), 'Projectdetails--compensation', textInput is not same as '', {'transfer': [transferInfo,addresseeType]}, transferInfo[0] is not same as '' %}
     {% set hasDescription, hasAwarding, markInputParam, markInputClassParam = content.moneyValue is defined, content.moneyawarding is defined, {'markInput': isTransfer}, isTransfer ? addClass('markInput',true) : {} %}
     {% set selection, margins, terminatePrefix, addresseeTypeParam, hintParams = getAnySelected(content,types,noCompensation), 'margin-right: 0.2rem; margin-left: 0.2rem; ', translationPrefix~'terminate.textHint', {'addressee': addresseeType}, {'target': [compensationController,'textInput'], 'remove': true} %}
-    {% set noSelected, anySelected, valueStyle, flexCenter, inputMargins = selection[0], selection[1], addStyle('width: 6rem; height: 1.75rem; '~margins), 'flex align-items-center', 'margin-left: -1.5rem; margin-right: -1.5rem' %}
+    {% set noSelected, anySelected, valueStyle, flexCenter, inputMargins = selection[0], selection[1], addStyle('width: 6rem; height: 1.75rem; '~margins)|merge({'float': true}), 'flex align-items-center', 'margin-left: -1.5rem; margin-right: -1.5rem' %}
     <div {{ stimulus_controller(compensationController,{
             'compensationTypes': typesWoNo
     }) }}>
@@ -44,7 +44,7 @@
                             <div style="{{ margins }}" {{ stimulus_target(compensationController,'moneyMiddle') }}>{{ (tempPrefix~'Middle')|trans }}</div>
                             <div {{ stimulus_target(compensationController,'moneyValue') }}>
                                 <div class="{{ flexCenter }}">
-                                    {{ form_widget(content.moneyValue,{'attr': valueStyle|merge({'float': true})}) }}
+                                    {{ form_widget(content.moneyValue,{'attr': valueStyle}) }}
                                     <div {{ stimulus_target(compensationController,'moneyEndSpecific') }}>{{ (tempPrefix~'EndSpecific')|trans }}</div>
                                     <div {{ stimulus_target(compensationController,'moneyEndDefault') }}>{{ (tempPrefix~'EndDefault')|trans }}</div>
                                 </div>

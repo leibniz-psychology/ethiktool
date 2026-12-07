@@ -1473,6 +1473,10 @@ dataPrivacy:
                  Universitätsplatz 1
                  31141 Hildesheim
                  Web: https://www.uni-hildesheim.de}
+          UTR   {Universität Trier
+                 Universitätsring 15
+                 54296 Trier
+                 Web: https://www.uni-trier.de}
           other {Testinstitution
                  Teststraße 123
                  D-12345 Teststadt
@@ -1562,6 +1566,9 @@ dataPrivacy:
           UHS   {Die datenschutzbeauftragte Person erreichen Sie postalisch unter der Anschrift der verantwortlichen Institution.
                  Tel.: 05121-883-10922
                  E-Mail: datenschutz@uni-hildesheim.de}
+          UTR   {Die datenschutzbeauftragte Person erreichen Sie postalisch unter der Anschrift der verantwortlichen Institution.
+                 Tel.: 0651 / 201 0
+                 E-Mail: dsb@uni-trier.de}
           other {Tel.: 1234 56789
                  E-Mail: datenschutz@test-institution.de}}
   basis:
@@ -1910,6 +1917,11 @@ dataPrivacy:
                30159 Hannover
                Telefon: +49 (0)511 120-4500
                E-Mail: poststelle@lfd.niedersachsen.de}
+        UTR   {Landesbeauftragter für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz
+               Hintere Bleiche 34
+               55116 Mainz
+               Tel.: +49 (0)6131 8920-0
+               E-Mail: poststelle@datenschutz.rlp.de}
         other {}}
 
 
@@ -1963,7 +1975,7 @@ completePost:
 consent:
   hint: >-
     {committeeType, select,
-      PHT   {Fällt das Forschungsprojekt in den Anwendungsbereich der <a href="https://cms.ph-tirol.ac.at/documents/INN_230526_Rahmenvereinbarung_EmpUnt_BDT-UIBK-PHT-FHK_final-1.pdf" target="_blank">Rahmenvereinbarung für die Durchführung von empirischen Untersuchungen mit Schüler*innen</a>, sind anstelle dieser Vorlage die auf der <a href="https://ph-tirol.ac.at/ethikkommission" target="_blank">Webseite der Ethikkommission</a> aufrufbaren Muster für Einwilligungserklärungen heranzuziehen.}
+      PHT   {Fällt das Forschungsprojekt in den Anwendungsbereich der <a class="linkExternal" href="https://cms.ph-tirol.ac.at/documents/INN_230526_Rahmenvereinbarung_EmpUnt_BDT-UIBK-PHT-FHK_final-1.pdf" target="_blank">Rahmenvereinbarung für die Durchführung von empirischen Untersuchungen mit Schüler*innen</a>, sind anstelle dieser Vorlage die auf der <a class="linkExternal" href="https://ph-tirol.ac.at/ethikkommission" target="_blank">Webseite der Ethikkommission</a> aufrufbaren Muster für Einwilligungserklärungen heranzuziehen.}
       other {}}
   noConsent: >-
     Das Ethiktool hat {levelNamesString} keinen Einwilligungstext für {addressee, select,
@@ -2025,18 +2037,32 @@ consent:
                                                       children {der Daten meines Kindes}
                                                       wards    {der Daten der von mir betreuten Person}
                                                       other    {meiner Daten}}}
-                                  other {Studienteilnahme {isPersonal, select,
-                                                            true  {{addressee, select,
-                                                                      children {meines Kindes}
-                                                                      wards    {der von mir betreuten Person}
-                                                                      other    {}} und die damit verbundene Verarbeitung personenbezogener Daten}
-                                                            other {und die Verarbeitung {addressee, select,
-                                                                                        children {der Daten meines Kindes}
-                                                                                        wards    {der Daten der von mir betreuten Person}
-                                                                                        other    {meiner Daten}}}}}} ein. {addressee, select,
-            children {Weiterhin erkläre ich, die Einwilligung im Namen aller Erziehungsberechtigten abzugeben.}
-            wards {Weiterhin erkläre ich, die Einwilligung im Namen aller gesetzlichen Vertretungspersonen abzugeben.}
-            other    {}}
+                                  other {Studienteilnahme {committeeType, select,
+              UTR   {{addressee, select,
+                        children {meines Kindes}
+                        wards    {der von mir betreuten Person}
+                        other    {}} ein.}
+              other {{isPersonal, select,
+                       true  {{addressee, select,
+                                 children {meines Kindes}
+                                 wards    {der von mir betreuten Person}
+                                 other    {}} und die damit verbundene Verarbeitung personenbezogener Daten}
+                       other {und die Verarbeitung {addressee, select,
+                                                   children {der Daten meines Kindes}
+                                                   wards    {der Daten der von mir betreuten Person}
+                                                   other    {meiner Daten}}}} ein.}}}}
+  confirmData: >-
+    Hiermit willige ich in die mit der Studienteilnahme verbundene Verarbeitung {isPersonal, select,
+              true  {personenbezogener Daten}
+              other {{addressee, select,
+                        children {der Daten meines Kindes}
+                        wards    {der Daten der von mir betreuten Person}
+                        other    {meiner Daten}}}} ein.
+  confirmBehalf: >-
+    {addressee, select,
+      children { Weiterhin erkläre ich, die Einwilligung im Namen aller Erziehungsberechtigten abzugeben.}
+      wards    { Weiterhin erkläre ich, die Einwilligung im Namen aller gesetzlichen Vertretungspersonen abzugeben.}
+      other    {}}
   optionalHeading: 'Darüber hinaus treffe ich folgende Entscheidungen:'
   finding: >-
     Sollten sich Hinweise auf ein {savePDF, select,
@@ -2375,3 +2401,4 @@ logo:
   IDMT: 'Logo der Carl von Ossietzky Universität Oldenburg'
   DFKIO: 'Logo der Carl von Ossietzky Universität Oldenburg'
   UHS: 'Logo der Universität Hildesheim'
+  UTR: 'Logo der Universität Trier'

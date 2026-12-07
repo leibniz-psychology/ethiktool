@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="pb-5 grid">
+        {{ include('components/header.html.twig',committeeParams|merge({'update': isUpdateTime})) }}
+        <div class="border rounded-lg shadow-sm bg-mono-50 winWidth fitHeight justifyCenter" style="max-width: 1600px">
+            <h2 class="MetaDataGroup-Title">{{ 'privacyStatement.heading'|trans }}</h2>
+            <div class="MetaData-Label mb-1 mt-4">
+                {{ 'privacyStatement.text'|trans|raw|nl2br }}
+            </div>
+        </div>
+    </div>
+    <footer id="page-footer" class="mt-auto">
+        {{ render(path('app_footer')) }}
+    </footer>
+{% endblock %}

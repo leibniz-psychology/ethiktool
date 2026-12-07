@@ -1474,6 +1474,10 @@ dataPrivacy:
                  Universitätsplatz 1
                  31141 Hildesheim
                  Web: https://www.uni-hildesheim.de}
+          UTR   {Universität Trier
+                 Universitätsring 15
+                 54296 Trier
+                 Web: https://www.uni-trier.de}
           other {Testinstitution
                  Teststraße 123
                  D-12345 Teststadt
@@ -1525,15 +1529,15 @@ dataPrivacy:
           BTU   {The data protection officer can be reached via regular mail at the address of the responsible institution.
                  Phone: 0355 / 69-2112
                  E-Mail: datenschutz@b-tu.de}
-          HTW   {Die datenschutzbeauftragte Person erreichen Sie postalisch unter der Anschrift der verantwortlichen Institution.
+          HTW   {The data protection officer can be reached via regular mail at the address of the responsible institution.
                  Phone: 030 / 5019-2950
                  E-Mail: datenschutz@htw-berlin.de}
-          UOL   {Die datenschutzbeauftragte Person erreichen Sie postalisch unter der Anschrift der verantwortlichen Institution.
+          UOL   {The data protection officer can be reached via regular mail at the address of the responsible institution.
                  Phone: 0441 / 798-4196
                  E-Mail: dsuni@uol.de}
-          JHS   {Die datenschutzbeauftragte Person erreichen Sie postalisch unter der Anschrift der verantwortlichen Institution.
+          JHS   {The data protection officer can be reached via regular mail at the address of the responsible institution.
                  E-Mail: datenschutz@jade-hs.de}
-          HZO   {Die datenschutzbeauftragte Person erreichen Sie postalisch unter der Anschrift der verantwortlichen Institution.
+          HZO   {The data protection officer can be reached via regular mail at the address of the responsible institution.
                  Phone: 0441 / 2172-111
                  E-Mail: datenschutz@hz-ol.de}
           OFFIS {datenschutz nord GmbH
@@ -1562,6 +1566,9 @@ dataPrivacy:
           UHS   {The data protection officer can be reached via regular mail at the address of the responsible institution.
                  Phone: +49 (0)5121-883-10922
                  E-Mail: datenschutz@uni-hildesheim.de}
+          UTR   {The data protection officer can be reached via regular mail at the address of the responsible institution.
+                 Phone: 0651 / 201 0
+                 E-Mail: dsb@uni-trier.de}
           other {Phone: +49 (0)1234 56789
                  E-Mail: datenschutz@test-institution.de}}
   basis:
@@ -1910,6 +1917,11 @@ dataPrivacy:
                30159 Hannover
                Phone: +49 (0)511 120-4500
                E-Mail: poststelle@lfd.niedersachsen.de}
+        UTR   {Landesbeauftragter für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz
+               Hintere Bleiche 34
+               55116 Mainz
+               Tel.: +49 (0)6131 8920-0
+               E-Mail: poststelle@datenschutz.rlp.de}
         other {}}
 
 
@@ -1963,7 +1975,7 @@ completePost:
 consent:
   hint: >-
     {committeeType, select,
-      PHT   {If the research project falls within the scope of the <a href="https://cms.ph-tirol.ac.at/documents/INN_230526_Rahmenvereinbarung_EmpUnt_BDT-UIBK-PHT-FHK_final-1.pdf" target="_blank">framework agreement for conducting empirical studies with pupils</a>, the templates for informed consent provided on the <a href="https://ph-tirol.ac.at/ethikkommission" target="_blank">webpage of the ethics committee</a> must be used instead.}
+      PHT   {If the research project falls within the scope of the <a class="linkExternal" href="https://cms.ph-tirol.ac.at/documents/INN_230526_Rahmenvereinbarung_EmpUnt_BDT-UIBK-PHT-FHK_final-1.pdf" target="_blank">framework agreement for conducting empirical studies with pupils</a>, the templates for informed consent provided on the <a class="linkExternal" href="https://ph-tirol.ac.at/ethikkommission" target="_blank">webpage of the ethics committee</a> must be used instead.}
       other {}}
   noConsent: >-
     The Ethiktool did not generate a consent form for the {addressee, select,
@@ -2025,18 +2037,32 @@ consent:
                                                       children {the data of my child}
                                                       wards    {the data of the individual under my supervision}
                                                       other    {my data}}.}
-                              other {study participation {isPersonal, select,
-                                                            true  {{addressee, select,
-                                                                      children {of my child}
-                                                                      wards    {of the individual under my supervision}
-                                                                      other    {}} and the processing of personal data}
-                                                            other {and the processing of {addressee, select,
-                                                                                        children {the data of my child}
-                                                                                        wards    {the data of the individual under my supervision}
-                                                                                        other    {my data}}}}.}} {addressee, select,
-            children {I further declare to give consent on behalf of all legal guardians.}
-            wards {I further declare to give consent on behalf of all legal guardians.}
-            other    {}}
+                              other {study participation{committeeType, select,
+              UTR   {{addressee, select,
+                        children { of my child}
+                        wards    { of the individual under my supervision}
+                        other    {}}.}
+              other {{isPersonal, select,
+                        true  {{addressee, select,
+                                  children {of my child}
+                                  wards    {of the individual under my supervision}
+                                  other    {}} and the processing of personal data}
+                        other {and the processing of {addressee, select,
+                                                        children {the data of my child}
+                                                        wards    {the data of the individual under my supervision}
+                                                        other    {my data}}}}.}}}}
+  confirmData: >-
+    I hereby consent to the processing of {isPersonal, select,
+              true  {personal data}
+              other {{addressee, select,
+                        children  {the data of my child}
+                        wards     {the data of the individual under my supervision}
+                        other     {my data}}}} associated with the study participation.
+  confirmBehalf: >-
+    {addressee, select,
+      children { I further declare to give consent on behalf of all legal guardians.}
+      wards    { I further declare to give consent on behalf of all legal guardians.}
+      other    {}}
   optionalHeading: 'Additionally, I take the following decisions:'
   finding: >-
     If the investigation points towards an unusual test result ({savePDF, select,
@@ -2375,3 +2401,4 @@ logo:
   IDMT: 'Logo of Carl von Ossietzky University Oldenburg'
   DFKIO: 'Logo of Carl von Ossietzky University Oldenburg'
   UHS: 'Logo of University of Hildesheim'
+  UTR: 'Logo of Trier University'

@@ -216,6 +216,7 @@ committee:
       IDMT  {the Commission for Research Impact Assessment and Ethics, Carl von Ossietzky University Oldenburg}
       DFKIO {the Commission for Research Impact Assessment and Ethics, Carl von Ossietzky University Oldenburg}
       UHS   {the Senate Research Ethics Committee of University of Hildesheim}
+      UTR   {the Committee for Research Ethics and Research Security, Trier University}
       other {the test ethics committee}}
   committeeGen: >-
     {committee, select,
@@ -241,6 +242,7 @@ committee:
       IDMT  {the Commission for Research Impact Assessment and Ethics, Carl von Ossietzky University Oldenburg}
       DFKIO {the Commission for Research Impact Assessment and Ethics, Carl von Ossietzky University Oldenburg}
       UHS   {the Senate Research Ethics Committee of University of Hildesheim}
+      UTR   {the Committee for Research Ethics and Research Security, Trier University}
       other {the test ethics committee}}
   committeeDat: >-
     {committee, select,
@@ -266,6 +268,7 @@ committee:
       IDMT  {the Commission for Research Impact Assessment and Ethics, Carl von Ossietzky University Oldenburg}
       DFKIO {the Commission for Research Impact Assessment and Ethics, Carl von Ossietzky University Oldenburg}
       UHS   {the Senate Research Ethics Committee of University of Hildesheim}
+      UTR   {the Committee for Research Ethics and Research Security, Trier University}
       other {the test ethics committee}}
   committeeAcc: >-
     {committee, select,
@@ -291,6 +294,7 @@ committee:
       IDMT  {the Commission for Research Impact Assessment and Ethics, Carl von Ossietzky University Oldenburg}
       DFKIO {the Commission for Research Impact Assessment and Ethics, Carl von Ossietzky University Oldenburg}
       UHS   {the Senate Research Ethics Committee of University of Hildesheim}
+      UTR   {the Committee for Research Ethics and Research Security, Trier University}
       other {the test ethics committee}}
   committeeLocation: >-
     {committee, select,
@@ -316,6 +320,7 @@ committee:
       IDMT  {Fraunhofer IDMT Oldenburg}
       DFKIO {DFKI Oldenburg}
       UHS   {University of Hildesheim}
+      UTR   {Trier University}
       other {the institution of the test ethics committee}}
   committeeLocationPure: >-
     {committee, select,
@@ -341,6 +346,7 @@ committee:
       IDMT  {Fraunhofer IDMT Oldenburg}
       DFKIO {DFKI Oldenburg}
       UHS   {University of Hildesheim}
+      UTR   {Trier University}
       other {Institution of the test ethics committee}}
   committeeLocationDat: >-
     {committee, select,
@@ -366,6 +372,7 @@ committee:
       IDMT  {Fraunhofer IDMT Oldenburg}
       DFKIO {DFKI Oldenburg}
       UHS   {University of Hildesheim}
+      UTR   {Trier University}
       other {the institution of the test ethics committee}}
   committeeLocationGen: >-
     {committee, select,
@@ -391,6 +398,7 @@ committee:
       IDMT  {of Fraunhofer IDMT Oldenburg}
       DFKIO {of DFKI Oldenburg}
       UHS   {of University of Hildesheim}
+      UTR   {of Trier University}
       other {of the institution of the test ethics committee}}
 
 newForm: # placed immediately after 'committee' to have the committee names all in one place
@@ -425,6 +433,7 @@ newForm: # placed immediately after 'committee' to have the committee names all 
       IDMT: 'Fraunhofer IDMT Oldenburg'
       DFKIO: 'DFKI Oldenburg'
       UHS: 'Hildesheim: Senate Research Ethics Committee of University of Hildesheim'
+      UTR: 'Trier: Committee for Research Ethics and Research Security of Trier University'
       testCommittee: 'Test ethics committee'
   password:
     title: 'Password:'
@@ -466,7 +475,8 @@ newForm: # placed immediately after 'committee' to have the committee names all 
         DLRO  {mailto:antraege.ethikkommissionen@uol.de">Review Board's Office</a>}
         IDMT  {mailto:antraege.ethikkommissionen@uol.de">Review Board's Office</a>}
         DFKIO {mailto:antraege.ethikkommissionen@uol.de">Review Board's Office</a>}
-        UHS   {mailto:ethikkommission@uni-hildesheim.de>Review Board's Office</a>}
+        UHS   {mailto:ethikkommission@uni-hildesheim.de">Review Board's Office</a>}
+        UTR   {mailto:ethik@uni-trier.de">Review Board's Office</a>}
         other {}}.}} If you have any technical questions regarding the Ethiktool, feel free to contact the <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool support</a>.
   buttons:
     save: 'generate proposal'
@@ -478,7 +488,7 @@ pages:
     title: 'Main page'
     pageTitle: 'Ethiktool'
     completeForm: 'Complete proposal'
-    about: 'The Ethiktool'
+  privacyStatement: 'Data privacy'
   newForm: 'New proposal'
   landing: 'Overview '
   appData:
@@ -549,7 +559,7 @@ main:
     As a result of the step-by-step query, the Ethiktool generates all documents that are reviewed by the ethics committee: the ethics application and the participant documents (i.e., texts for information and consent) addressing the persons who are interested in participation (provided they are capable of giving consent themselves - otherwise the Ethiktool generates the documents for the legal guardians).
 
     Further information is available in the sections “About us“ and “About the Ethiktool“. Please note the “Technical Information“ and “Terms of Use“ for the Ethiktool.
-    You are welcome to read more about the Ethiktool development on our <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en" target="_blank">project webpage</a>.
+    You are welcome to read more about the Ethiktool development on our <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en" target="_blank">project webpage</a>.
 
     <i>Please note: Currently, applications generated by the Ethiktool can be submitted to {numCommittees} committees. The Ethiktool is currently being prepared for use at other sites{numCommitteesBeta, select,
             zero  {.}
@@ -577,16 +587,16 @@ main:
              Research projects involving medical, pharmaceutical or other research that may require an assessment in accordance with the German Medicinal Products Act (AMG), Medical Device Law Implementation Act (MPDG) or other legal requirements must be submitted to a medical ethics committee.}
       EUB   {Members and affiliates of Bielefeld University are eligible to apply. Students can also file an application for their final theses and other student research; the teaching staff or supervisor(s) have to check and approve the application before submission.
 
-             The ethics proposal should be submitted <i>before</i> the start of a research project. Only in justified exceptional cases, the Ethics Review Board may carry out a retrospective review. Further information on the procedure for retrospective assessments can be found <a href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/faq/index.xml" target="_blank">here</a>.
+             The ethics proposal should be submitted <i>before</i> the start of a research project. Only in justified exceptional cases, the Ethics Review Board may carry out a retrospective review. Further information on the procedure for retrospective assessments can be found <a class="linkExternal" href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/faq/index.xml" target="_blank">here</a>.
 
              Research projects involving medical, pharmaceutical or other research that may require an assessment in accordance with the German Medicinal Products Act (AMG), Medical Device Law Implementation Act (MPDG) or other legal requirements must be submitted to a medical ethics committee.
 
-             Research projects involving physicians as project contributors usually have to be evaluated by a medical ethics committee. In individual cases a review by the non-medical Bielefeld University Ethics Review Board may be possible. Further information can be found <a href="https://www.uni-bielefeld.de/fakultaeten/medizin/forschung/foerderung/ethikkommission/" target="_blank">here</a>.}
+             Research projects involving physicians as project contributors usually have to be evaluated by a medical ethics committee. In individual cases a review by the non-medical Bielefeld University Ethics Review Board may be possible. Further information can be found <a class="linkExternal" href="https://www.uni-bielefeld.de/fakultaeten/medizin/forschung/foerderung/ethikkommission/" target="_blank">here</a>.}
       JGU   {All members of the Department of Psychology of Johannes Gutenberg University Mainz are eligible to apply. The eligibility to apply extends to researchers who are preparing an application for their own position (e.g., with the DFG) in a project to be conducted at the Department of Psychology of JGU Mainz; in this case, a brief statement by the leader of the lab in whose group the project shall be conducted must be submitted with the ethics application.
 
              The ethics proposal must be submitted <i>before</i> the start of a research project; retrospective ethics approvals are not possible.
 
-             Research projects involving medical, pharmaceutical or other research that may require an assessment in accordance with the German Medicinal Products Act (AMG), Medical Device Law Implementation Act (MPDG) or other legal requirements must be submitted to a medical ethics committee. (For further specifications, see <a href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>.)}
+             Research projects involving medical, pharmaceutical or other research that may require an assessment in accordance with the German Medicinal Products Act (AMG), Medical Device Law Implementation Act (MPDG) or other legal requirements must be submitted to a medical ethics committee. (For further specifications, see <a class="linkExternal" href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>.)}
       DLR   {Any person working at the German Aerospace Center (DLR) is eligible to apply; this also includes students with an employment contract at the DLR. Students without an employment contract must discuss with a scientific contributor to their project working at the DLR whether this person applies for ethics approval at the DLR or whether the ethics committee of the student's home university is responsible.
 
              The ethics proposal should be submitted <i>before</i> the start of a research project. Retrospective review is possible only in justified exceptional cases. In such cases, please contact the Research Ethics Office of the German Aerospace Center and ask whether authorisation for retrospective review can be granted.
@@ -643,47 +653,59 @@ main:
     
              The ethics application must be submitted before the research project starts; the commission’s vote has to be issued before data collection begins. Retrospective reviews are not possible.
     
-             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
+             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
       JHS   {Researchers at Carl von Ossietzky University Oldenburg and at higher education institutions and organisations linked to the university by cooperation agreements are eligible to apply. For final theses and other student research projects, responsibility for the application to the commission lies with the examiner or supervisor in charge.
     
              The ethics application must be submitted before the research project starts; the commission’s vote has to be issued before data collection begins. Retrospective reviews are not possible.
     
-             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
+             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
       HZO   {Researchers at Carl von Ossietzky University Oldenburg and at higher education institutions and organisations linked to the university by cooperation agreements are eligible to apply. For final theses and other student research projects, responsibility for the application to the commission lies with the examiner or supervisor in charge.
     
              The ethics application must be submitted before the research project starts; the commission’s vote has to be issued before data collection begins. Retrospective reviews are not possible.
     
-             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
+             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
       OFFIS {Researchers at Carl von Ossietzky University Oldenburg and at higher education institutions and organisations linked to the university by cooperation agreements are eligible to apply. For final theses and other student research projects, responsibility for the application to the commission lies with the examiner or supervisor in charge.
     
              The ethics application must be submitted before the research project starts; the commission’s vote has to be issued before data collection begins. Retrospective reviews are not possible.
     
-             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
+             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
       HIFMB {Researchers at Carl von Ossietzky University Oldenburg and at higher education institutions and organisations linked to the university by cooperation agreements are eligible to apply. For final theses and other student research projects, responsibility for the application to the commission lies with the examiner or supervisor in charge.
     
              The ethics application must be submitted before the research project starts; the commission’s vote has to be issued before data collection begins. Retrospective reviews are not possible.
     
-             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
+             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
       DLRO  {Researchers at Carl von Ossietzky University Oldenburg and at higher education institutions and organisations linked to the university by cooperation agreements are eligible to apply. For final theses and other student research projects, responsibility for the application to the commission lies with the examiner or supervisor in charge.
     
              The ethics application must be submitted before the research project starts; the commission’s vote has to be issued before data collection begins. Retrospective reviews are not possible.
     
-             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
+             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
       IDMT  {Researchers at Carl von Ossietzky University Oldenburg and at higher education institutions and organisations linked to the university by cooperation agreements are eligible to apply. For final theses and other student research projects, responsibility for the application to the commission lies with the examiner or supervisor in charge.
     
              The ethics application must be submitted before the research project starts; the commission’s vote has to be issued before data collection begins. Retrospective reviews are not possible.
     
-             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
+             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
       DFKIO {Researchers at Carl von Ossietzky University Oldenburg and at higher education institutions and organisations linked to the university by cooperation agreements are eligible to apply. For final theses and other student research projects, responsibility for the application to the commission lies with the examiner or supervisor in charge.
     
              The ethics application must be submitted before the research project starts; the commission’s vote has to be issued before data collection begins. Retrospective reviews are not possible.
     
-             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
+             Research projects involving medical or pharmaceutical research, or falling under legal frameworks such as the German Medicinal Products Act (AMG), medical device law (MPG/MPDG), the Transfusion Act (TFG), the Radiation Protection Act or Section 15 of the professional code of the Lower Saxony Medical Association, are reviewed by the Medical Ethics Committee of Faculty VI. This usually also applies when physicians are involved in the project, when patients are examined who receive inpatient or outpatient treatment as part of the study, or when medication is administered or invasive procedures are carried out. The administration office decides on the allocation of an application to one of the two commissions in consultation with both chairs. Further information can be found <a class="linkExternal" href="https://uol.de/senat/forschungsfolgenabschaetzung-und-ethik/wichtige-hinweise-zur-zuordnung-von-antraegen" target="_blank">here</a>.}
       UHS   {In accordance with section 3(2) of the Rules of Procedure of the Senate Research Ethics of the University of Hildesheim, all members of the University are eligible to apply. The Committee will accept applications for the review of degree and qualification work undertaken by students and doctoral researchers only if the application is submitted by the supervisor. Applicants from Faculty 1, Education and Social Sciences, should submit their application to the Research Ethics Committee of Faculty 1.
     
             As a rule, a research ethics proposal should be submitted before the start of a research project. In justified exceptional cases, the Research Ethics Committee may undertake a retrospective review.
     
             Research projects involving medical, pharmaceutical or other research that may require an assessment in accordance with the Medicinal Products Act (Arzneimittelgesetz – AMG), the Medical Devices Act (Medizinproduktegesetz – MPG), the Medical Device Law Implementation Act (Medizinprodukterecht-Durchführungsgesetz – MPDG), or other statutory provisions must be submitted to a medical ethics committee.}
+      UTR   {Any person carrying out independent research at Trier University is eligible to apply. This explicitly includes doctoral candidates. The Committee is not responsible for reviewing bachelor‘s or master‘s theses and other student research projects.
+      
+            <u class="font-bold">Please use the short application form as the default option. It will be indicated in the top right corner of the tool if it becomes apparent that a full application is required based on the information provided.</u>
+  
+            <u class="font-bold">Handling of bachelor‘s or master‘s theses and other student research projects</u>
+            Responsibility for ensuring that ethical considerations are adequately addressed in bachelor‘s or master‘s theses and other student research projects lies with the academic staff supervising the respective projects. This includes advising students on compliance with the relevant standards of good research practice and assessing whether the specific research project requires ethics review by the Committee. If such a review is deemed necessary, the reasons must be set out in writing by the applicant. The Ethiktool provides guidance in identifying ethically sensitive aspects of a research project: if a short application is no longer sufficient for the student's research project, an ethics review by the Committee must be sought.
+            All submissions to and communication with the Committee must be made exclusively by the applicant. Pursuant to Section 5(1) of the Committee's Statutes, students are not eligible to submit applications.
+            If the need for an ethics review arises at a later stage – e.g., for a publication –, it is possible to apply for an “<b>Exemption from Review</b>“. This option is limited to bachelor‘s or master‘s theses and student projects and is subject to compliance with the relevant standards. To ensure that applications for an “Exemption from Review“ can be processed smoothly, we strongly recommend using the Ethiktool even for bachelor‘s or master‘s theses and student projects that do not require formal ethics approval. The tool helps to prepare appropriate participant information sheets and consent forms.
+              
+            Research projects involving medical, pharmaceutical or other research that may require an assessment in accordance with the German Medicinal Products Act (AMG), Medical Device Law Implementation Act (MPDG) or other legal requirements must be submitted to the Ethics Committee of the State Chamber of Physicians Rhineland-Palatinate in accordance with § 5a of the Heilberufsgesetz.
+        
+            Answers to further questions can be found in the Ethics Committee's <a class="linkExternal" href="https://www.uni-trier.de/en/research/contact-persons/committee-for-research-ethics-and-research-safety" target="_blank">FAQs</a>.}
       other {You are creating a test ethics application that is <b>not designed to be submitted to an ethics review board</b>. Therefore, no eligibility requirements need to be fulfilled at this point.}}
   newFormModal:
     title: 'Jump to new proposal'
@@ -962,8 +984,8 @@ coreData:
         other {}}
     choice: >-
       {committeeType, select,
-        EUB   {The planning of the research project is based on different ethics guidelines (<a href="https://www.konsortswd.de/ratswd/best-practice-forschungsethik/ethikleitlinien-kodices/" target="_blank">for an overview, see here</a>), namely:}
-        BICC  {The planning of the research project is based on the following ethics guidelines (<a href="https://www.konsortswd.de/ratswd/best-practice-forschungsethik/ethikleitlinien-kodices/" target="_blank">for an overview, see here</a>):}
+        EUB   {The planning of the research project is based on different ethics guidelines (<a class="linkExternal" href="https://www.konsortswd.de/ratswd/best-practice-forschungsethik/ethikleitlinien-kodices/" target="_blank">for an overview, see here</a>), namely:}
+        BICC  {The planning of the research project is based on the following ethics guidelines (<a class="linkExternal" href="https://www.konsortswd.de/ratswd/best-practice-forschungsethik/ethikleitlinien-kodices/" target="_blank">for an overview, see here</a>):}
         other {}}
   settle:
     title: 'Which of the following issues are already settled?'
@@ -1015,8 +1037,8 @@ medicine:
     textHint: >-
       Research projects with a legal requirement for review by a medical ethics committee must be submitted to an ethics committee with medical constitution, irrespective of the applicants' affiliations.
       {committeeType, select,
-        EUB   {Further information on the jurisdiction and additional documents to be submitted can be found <a href="https://www.uni-bielefeld.de/fakultaeten/medizin/forschung/foerderung/ethikkommission/" target="_blank">here</a>.}
-        JGU   {(For further specifications, see <a href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>.)}
+        EUB   {Further information on the jurisdiction and additional documents to be submitted can be found <a class="linkExternal" href="https://www.uni-bielefeld.de/fakultaeten/medizin/forschung/foerderung/ethikkommission/" target="_blank">here</a>.}
+        JGU   {(For further specifications, see <a class="linkExternal" href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>.)}
         TUD   {A link with further information regarding the delimitation between the Ethics Board and the medical Ethics Committee of TU Dresden will follow.}
         other {}}
         If the project could lead to AMG-/MPG-/MPDG-related research in the future, please describe why you think that the currently planned research is not yet of medical nature and can thus be assessed by {committeeDat}.
@@ -1827,7 +1849,7 @@ projectdetails:
         burdensRisksContributorsEmotional: 'e.g., through exposure to distressing content, public hostility due to the research objective' # from here: burdens risks contributors
         burdensRisksContributorsPhysical: 'e.g., through field work in war zones, areas of conflict/crisis, in areas posing a security risk, or due to the potential for confrontation with participants'
         ethical: 'information that is already known to the participants themselves or is new to them, such as incidental findings/ suspicions or aspects of legal relevance'
-        ethicalLegal: 'e.g., violent offences committed against or by participants (Note: Please also refer to the further <a href="https://www.konsortswd.de/wp-content/uploads/RatSWD_Output1.7_Kenntnissnahme-Straftaten_2023.pdf" target="_blank">information from RatSWD</a> (in German) on dealing with knowledge of criminal offences).'
+        ethicalLegal: 'e.g., violent offences committed against or by participants (Note: Please also refer to the further <a class="linkExternal" href="https://www.konsortswd.de/wp-content/uploads/RatSWD_Output1.7_Kenntnissnahme-Straftaten_2023.pdf" target="_blank">information from RatSWD</a> (in German) on dealing with knowledge of criminal offences).'
         observation: 'e.g., in case of audio/video recordings in public spaces. This is to be distinguished from intentional observations as part of the study, such as within ethnographic research.' # from here: burdens risks uninvolved
         burdensRisksUninvolvedPhysical: 'e.g., collisions during studies in public space'
         represent: 'e.g., through socio-political conclusions drawn from the research findings'
@@ -2810,7 +2832,7 @@ projectdetails:
                                   purpose     {anonymized research data}
                                   personal    {person-related research data}
                                   other       {anonymous research data}} shared with others for re-use?
-        headingHint: 'Following the Open Science principle and current <a href="https://zenodo.org/records/14281892" target="_blank">codes of practice by the DFG</a> and other institutions, research data should be made accessible - whenever possible - for reasons of transparency and re-usability, amongst others. Data sharing should follow the FAIR principles (“Findable, Accessible, Interoperable, Re-Usable“) as well as domain-specific recommendations on standards, methods and infrastructures, such as the <a href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">recommendations by the “Open Science“ committee of the DGPs</a> (German Psychological Society).'
+        headingHint: 'Following the Open Science principle and current <a class="linkExternal" href="https://zenodo.org/records/14281892" target="_blank">codes of practice by the DFG</a> and other institutions, research data should be made accessible - whenever possible - for reasons of transparency and re-usability, amongst others. Data sharing should follow the FAIR principles (“Findable, Accessible, Interoperable, Re-Usable“) as well as domain-specific recommendations on standards, methods and infrastructures, such as the <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">recommendations by the “Open Science“ committee of the DGPs</a> (German Psychological Society).'
         types:
           yes: 'Yes'
           anonymous: 'Yes, anonymous research data'
@@ -2838,7 +2860,7 @@ projectdetails:
                                                   purpose     {person-related research data}
                                                   personal    {person-related research data}
                                                   other       {anonymous research data}} shared for re-use?
-        headingHint: 'Please define how and under which conditions the data are provided. The <a href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">recommendations by the “Open Science“ committee of the DGPs</a>, for example, differentiate between four classes of data access (“Zugriffsklassen“), based on ethical and data protection requirements. The broadest class of data access (“Zugriffsklasse 0“) refers to completely open data without usage restrictions. More restrictive classes of access refer to data being provided under certain usage conditions, such as re-use for scientific purposes only. These usage conditions can be standardized (“Zugriffsklasse 1“) or individualized in a usage contract (“Zugriffsklasse 2“). The most restrictive class of access (“Zugriffsklasse 3“) refers to secure data access under strictly controlled conditions (e.g., in a research data center). More explanation (in German) is provided in the publication “Management und Bereitstellung von Forschungsdaten in der Psychologie: Überarbeitung der DGPs-Empfehlungen“, available at <a href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">https://doi.org/10.1026/0033-3042/a000514</a>).'
+        headingHint: 'Please define how and under which conditions the data are provided. The <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">recommendations by the “Open Science“ committee of the DGPs</a>, for example, differentiate between four classes of data access (“Zugriffsklassen“), based on ethical and data protection requirements. The broadest class of data access (“Zugriffsklasse 0“) refers to completely open data without usage restrictions. More restrictive classes of access refer to data being provided under certain usage conditions, such as re-use for scientific purposes only. These usage conditions can be standardized (“Zugriffsklasse 1“) or individualized in a usage contract (“Zugriffsklasse 2“). The most restrictive class of access (“Zugriffsklasse 3“) refers to secure data access under strictly controlled conditions (e.g., in a research data center). More explanation (in German) is provided in the publication “Management und Bereitstellung von Forschungsdaten in der Psychologie: Überarbeitung der DGPs-Empfehlungen“, available at <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">https://doi.org/10.1026/0033-3042/a000514</a>).'
         start: >- # other is anonymous
           {isSecond, select,
             true  {Additionally}
@@ -3780,28 +3802,29 @@ completeForm:
   bias:
     title: >- # TODO: add links for TUD, PHHD
       Please check the {committeeType, select,
-                          TUC   {<a href="https://www.tu-chemnitz.de/tu/ethik/mitglieder.php" target="_blank">current composition of {committeeGen}</a>}
-                          EUB   {<a href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/personen/index.xml" target="_blank">current composition of {committeeGen}</a>}
-                          JGU   {<a href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/" target="_blank">current composition of {committeeGen}</a>}
-                          DLR   {<a href="https://intranet.dlr.de/Seiten/ImUeberblick.aspx?vTerms=AtAGlance&termId=3934fbe8-cc12-401a-ab48-0381fcbb4186" target="_blank">current composition of {committeeGen}</a>}
+                          TUC   {<a class="linkExternal" href="https://www.tu-chemnitz.de/tu/ethik/mitglieder.php" target="_blank">current composition of {committeeGen}</a>}
+                          EUB   {<a class="linkExternal" href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/personen/index.xml" target="_blank">current composition of {committeeGen}</a>}
+                          JGU   {<a class="linkExternal" href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/" target="_blank">current composition of {committeeGen}</a>}
+                          DLR   {<a class="linkExternal" href="https://intranet.dlr.de/Seiten/ImUeberblick.aspx?vTerms=AtAGlance&termId=3934fbe8-cc12-401a-ab48-0381fcbb4186" target="_blank">current composition of {committeeGen}</a>}
                           TUD   {current composition of {committeeGen}}
-                          UH1   {<a href="https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/" target="_blank">current composition of {committeeGen}</a>}
-                          UPB   {<a href="https://www.uni-paderborn.de/en/university/ethics-committee" target="_blank">current composition of {committeeGen}</a>}
-                          PHHD  {<a href="" target="_blank">current composition of {committeeGen}</a>}
-                          SRH   {<a href="https://www.srh-university.de/de/forschung/ethikkommission/" target="_blank">current composition of {committeeGen}</a>}
-                          BICC  {<a href="https://biccde.sharepoint.com/sites/biccjanus/SitePages/Ethics-Committee.aspx" target="_blank">current composition of {committeeGen}</a> (internal link)}
-                          PHT   {<a href="https://ph-tirol.ac.at/ethikkommission" target="_blank"</a>current composition of {committeeGen}</a>}
-                          BTU   {<a href="https://www.b-tu.de/en/universitaet/struktur/governing-boards-and-representative-bodies/ethics-committee" target="_blank">current composition of {committeeGen}</a>}
-                          HTW   {<a href="https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission" target="_blank">current composition of {committeeGen}</a>}
-                          UOL   {<a href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
-                          JHS   {<a href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
-                          HZO   {<a href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
-                          OFFIS {<a href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
-                          HIFMB {<a href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
-                          DLRO  {<a href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
-                          IDMT  {<a href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
-                          DFKIO {<a href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
-                          UHS   {<a href="https://www.uni-hildesheim.de/en/organe-und-gremien/senat/kommissionen/research-ethics" target="_blank">current composition of {committeeGen}</a>}
+                          UH1   {<a class="linkExternal" href="https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/" target="_blank">current composition of {committeeGen}</a>}
+                          UPB   {<a class="linkExternal" href="https://www.uni-paderborn.de/en/university/ethics-committee" target="_blank">current composition of {committeeGen}</a>}
+                          PHHD  {<a class="linkExternal" href="" target="_blank">current composition of {committeeGen}</a>}
+                          SRH   {<a class="linkExternal" href="https://www.srh-university.de/de/forschung/ethikkommission/" target="_blank">current composition of {committeeGen}</a>}
+                          BICC  {<a class="linkExternal" href="https://biccde.sharepoint.com/sites/biccjanus/SitePages/Ethics-Committee.aspx" target="_blank">current composition of {committeeGen}</a> (internal link)}
+                          PHT   {<a class="linkExternal" href="https://ph-tirol.ac.at/ethikkommission" target="_blank"</a>current composition of {committeeGen}</a>}
+                          BTU   {<a class="linkExternal" href="https://www.b-tu.de/en/universitaet/struktur/governing-boards-and-representative-bodies/ethics-committee" target="_blank">current composition of {committeeGen}</a>}
+                          HTW   {<a class="linkExternal" href="https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission" target="_blank">current composition of {committeeGen}</a>}
+                          UOL   {<a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
+                          JHS   {<a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
+                          HZO   {<a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
+                          OFFIS {<a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
+                          HIFMB {<a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
+                          DLRO  {<a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
+                          IDMT  {<a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
+                          DFKIO {<a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">current composition of {committeeGen}</a>}
+                          UHS   {<a class="linkExternal" href="https://www.uni-hildesheim.de/en/organe-und-gremien/senat/kommissionen/research-ethics" target="_blank">current composition of {committeeGen}</a>}
+                          UTR   {<a class="linkExternal" href="https://www.uni-trier.de/fileadmin/forschung/forschung/Downloads/Ethik/Mitglieder_-_Organisation_Senatskommissionen_Kommission_fuer_Forschungsethik_und_Forschungssicherheit.pdf" target="_blank">current composition of {committeeGen}</a>}
                           other {current composition of {committeeGen}}} and inform us of any possible conflicts of interest below:
     types:
       noBias: 'No member of the ethics committee has a conflict of interest.'
@@ -3811,28 +3834,29 @@ completeForm:
   consentFurther:
     text: >- # TODO: check PHHD link, add links for TUD, PHT
       The ethics review is based on the regulations and rules of procedure for {committeeAcc} in its current version{committeeType, select,
-        TUC   {, available at <a href="https://www.tu-chemnitz.de/tu/ethik/ordnung.php" target="_blank">https://www.tu-chemnitz.de/tu/ethik/ordnung.php</a>}
-        EUB   {, available under “Regulations“ and “Rules of procedure“ at the <a href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/informationen-und-beratun/index.xml" target="_blank">webpage of {committeeGen}</a>}
-        JGU   {, available at <a href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>}
-        DLR   {, available <a href="https://intranet.dlr.de/Seiten/ImUeberblick.aspx?vTerms=AtAGlance&termId=3934fbe8-cc12-401a-ab48-0381fcbb4186" target="_blank">in the intranet of the DLR</a>}
+        TUC   {, available at <a class="linkExternal" href="https://www.tu-chemnitz.de/tu/ethik/ordnung.php" target="_blank">https://www.tu-chemnitz.de/tu/ethik/ordnung.php</a>}
+        EUB   {, available under “Regulations“ and “Rules of procedure“ at the <a class="linkExternal" href="https://www.uni-bielefeld.de/uni/einrichtungen-organisation/zentrale-organisation/kommissionen/ethik/informationen-und-beratun/index.xml" target="_blank">webpage of {committeeGen}</a>}
+        JGU   {, available at <a class="linkExternal" href="https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/" target="_blank">https://www.psychologie.uni-mainz.de/ethikkommission-des-instituts/antragstellung-ethikkommission/</a>}
+        DLR   {, available <a class="linkExternal" href="https://intranet.dlr.de/Seiten/ImUeberblick.aspx?vTerms=AtAGlance&termId=3934fbe8-cc12-401a-ab48-0381fcbb4186" target="_blank">in the intranet of the DLR</a>}
         TUD   {. These regulations will be accessible here after the official resolution on the Board's establishment}
-        UH1   {, available at <a href="https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/" target="_blank">https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/</a>}
-        UPB   {, available at <a href="https://www.uni-paderborn.de/en/university/ethics-committee/regelungen-interne-links" target="_blank">https://www.uni-paderborn.de/en/university/ethics-committee/regelungen-interne-links</a>}
-        PHHD  {, available <a href="https://www.ph-heidelberg.de/fileadmin/user_upload/download-center/Alle-Dokumente_Verwaltung_extern_oeffentlich/02_2026_Geschaeftsordnung_der_gemeinsamen_Ethikkommission_PH_Heidelberg_und_SRH.pdf" target="_blank">here</a>}
-        SRH   {, available at <a href="https://www.srh-university.de/en/research/ethics-committee/" target="_blank">https://www.srh-university.de/en/research/ethics-committee/</a>}
-        BICC  {, available at <a href="https://biccde.sharepoint.com/sites/biccjanus/SitePages/Ethics-Committee.aspx" target="_blank">in the intranet of the BICC</a>}
+        UH1   {, available at <a class="linkExternal" href="https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/" target="_blank">https://www.uni-hildesheim.de/fb1/gremien/ethikkommission/</a>}
+        UPB   {, available at <a class="linkExternal" href="https://www.uni-paderborn.de/en/university/ethics-committee/regelungen-interne-links" target="_blank">https://www.uni-paderborn.de/en/university/ethics-committee/regelungen-interne-links</a>}
+        PHHD  {, available <a class="linkExternal" href="https://www.ph-heidelberg.de/fileadmin/user_upload/download-center/Alle-Dokumente_Verwaltung_extern_oeffentlich/02_2026_Geschaeftsordnung_der_gemeinsamen_Ethikkommission_PH_Heidelberg_und_SRH.pdf" target="_blank">here</a>}
+        SRH   {, available at <a class="linkExternal" href="https://www.srh-university.de/en/research/ethics-committee/" target="_blank">https://www.srh-university.de/en/research/ethics-committee/</a>}
+        BICC  {, available at <a class="linkExternal" href="https://biccde.sharepoint.com/sites/biccjanus/SitePages/Ethics-Committee.aspx" target="_blank">in the intranet of the BICC</a>}
         PHT   {. These regulations will be accessible here after the official resolution on the Board's establishment}
-        BTU   {, available at <a href="https://www-docs.b-tu.de/intern/forschung/btuauth/Ethik/SatzungEthikkommissionAMBl-10_2016.pdf" target="_blank">https://www-docs.b-tu.de/intern/forschung/btuauth/Ethik/SatzungEthikkommissionAMBl-10_2016.pdf</a> (internal link)}
-        HTW   {, available at <a href="https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission" target="_blank">https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission</a>}
-        UOL   {, available at <a href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
-        JHS   {, available at <a href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
-        HZO   {, available at <a href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
-        OFFIS {, available at <a href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
-        HIFMB {, available at <a href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
-        DLRO  {, available at <a href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
-        IDMT  {, available at <a href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
-        DFKIO {, available at <a href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
-        UHS   {, available at <a href="https://www.uni-hildesheim.de/qm/processmanagement/document.php?docID=9490" target="_blank">https://uol.de/en/senate/ethic</a>}
+        BTU   {, available at <a class="linkExternal" href="https://www-docs.b-tu.de/intern/forschung/btuauth/Ethik/SatzungEthikkommissionAMBl-10_2016.pdf" target="_blank">https://www-docs.b-tu.de/intern/forschung/btuauth/Ethik/SatzungEthikkommissionAMBl-10_2016.pdf</a> (internal link)}
+        HTW   {, available at <a class="linkExternal" href="https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission" target="_blank">https://www.htw-berlin.de/einrichtungen/akademische-selbstverwaltung/akademischer-senat/ethik-kommission</a>}
+        UOL   {, available at <a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
+        JHS   {, available at <a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
+        HZO   {, available at <a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
+        OFFIS {, available at <a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
+        HIFMB {, available at <a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
+        DLRO  {, available at <a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
+        IDMT  {, available at <a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
+        DFKIO {, available at <a class="linkExternal" href="https://uol.de/en/senate/ethic" target="_blank">https://uol.de/en/senate/ethic</a>}
+        UHS   {, available at <a class="linkExternal" href="https://www.uni-hildesheim.de/qm/processmanagement/document.php?docID=9490" target="_blank">https://www.uni-hildesheim.de/qm/processmanagement/document.php?docID=9490</a>}
+        UTR   {, available at <a class="linkExternal" href="https://www.uni-trier.de/en/research/contact-persons/committee-for-research-ethics-and-research-safety" target="_blank">https://www.uni-trier.de/en/research/contact-persons/committee-for-research-ethics-and-research-safety</a>}
         other {}}.
       {committeeType, select,
         EUB   {}
@@ -3951,15 +3975,15 @@ completeForm:
             other {<li>Please check all contents of the complete proposal carefully. If any changes are necessary, implement these only within the Ethiktool, and then download all documents (ZIP file) again.</li>}}
           <li>The ethics review is based exclusively on the PDF file of the complete proposal.</li>
           <li>If all entries are correct, please send the PDF file of the complete proposal with the corresponding XML file {committeeType, select,
-          TUC   {ethik@tu-chemnitz.de (E-mails to this address are processed via a ticket system, please note the <a href="https://www.tu-chemnitz.de/urz/apps/otrs/datenschutz.html" target="_blank">information on data protection</a>)}
+          TUC   {ethik@tu-chemnitz.de (E-mails to this address are processed via a ticket system, please note the <a class="linkExternal" href="https://www.tu-chemnitz.de/urz/apps/otrs/datenschutz.html" target="_blank">information on data protection</a>)}
           EUB   {to {committeeAcc} at ethikkommission@uni-bielefeld.de}
           JGU   {to {committeeAcc} at ethikkommission-psychologie@uni-mainz.de}
           DLR   {to {committeeAcc} at ethik@dlr.de}
           TUD   {to {committeeAcc} at the yet-to-be-determined e-mail address of {committeeGen}}
           UH1   {to {committeeAcc} at ethikfb1@uni-hildesheim.de}
           UPB   {to {committeeAcc} at ethik-kommission@zv.uni-paderborn.de}
-          PHHD  {to the Chair of the Ethics Committee at ethikkommission@vw.ph-heidelberg.de or ethikkommission.HSHD@srh.de (please check the <a href="" target="_blank">webpage of the ethics committee</a> for the current e-mail address to be used). The Chair verifies the eligibility of the applicant and, where appropriate, sends the ethics proposal to the Committee members.}
-          SRH   {to the Chair of the Ethics Committee at ethikkommission@vw.ph-heidelberg.de or ethikkommission.HSHD@srh.de (please check the <a href="https://www.srh-university.de/en/research/ethics-committee" target="_blank">webpage of the ethics committee</a> for the current e-mail address to be used). The Chair verifies the eligibility of the applicant and, where appropriate, sends the ethics proposal to the Committee members.}
+          PHHD  {to the Chair of the Ethics Committee at ethikkommission@vw.ph-heidelberg.de or ethikkommission.HSHD@srh.de (please check the <a class="linkExternal" href="" target="_blank">webpage of the ethics committee</a> for the current e-mail address to be used). The Chair verifies the eligibility of the applicant and, where appropriate, sends the ethics proposal to the Committee members.}
+          SRH   {to the Chair of the Ethics Committee at ethikkommission@vw.ph-heidelberg.de or ethikkommission.HSHD@srh.de (please check the <a class="linkExternal" href="https://www.srh-university.de/en/research/ethics-committee" target="_blank">webpage of the ethics committee</a> for the current e-mail address to be used). The Chair verifies the eligibility of the applicant and, where appropriate, sends the ethics proposal to the Committee members.}
           BICC  {to {committeeAcc} at ethics@bicc.de}
           PHT   {to {committeeAcc} at ethikkommission@ph-tirol.ac.at}
           BTU   {to {committeeAcc} at ethik@b-tu.de}
@@ -3973,6 +3997,7 @@ completeForm:
           IDMT  {to {committeeAcc} at antraege.ethikkommissionen@uol.de}
           DFKIO {to {committeeAcc} at antraege.ethikkommissionen@uol.de}
           UHS   {to {committeeAcc} at ethikkommission@uni-hildesheim.de}
+          UTR   {to {committeeAcc} at ethik@uni-trier.de}
           other {the e-mail address of {committeeGen}}}.</li>
           {isSupervisor, select,
             true  {<li>If submitting an ethics proposal for a qualification thesis, the responsible supervisor must be involved in the communication.</li>}
@@ -3995,42 +4020,42 @@ preview: # tab names in preview
 quit: |
   You successfully terminated the Ethiktool. Any Ethiktool-related form content was removed from your browser cache. Thank you for using the Ethiktool.
 
-  We would like to invite you to participate in a <a href="https://bildungsportal.sachsen.de/umfragen/limesurvey/index.php/544972?lang=en" target="_blank">brief anonymous survey</a> regarding the use of the Ethiktool - thank you very much in advance!
+  We would like to invite you to participate in a <a class="linkExternal" href="https://bildungsportal.sachsen.de/umfragen/limesurvey/index.php/544972?lang=en" target="_blank">brief anonymous survey</a> regarding the use of the Ethiktool - thank you very much in advance!
 
-  The Ethiktool is a joint development of a project team headed by Prof. Dr. Alexandra Bendixen (Chemnitz University of Technology, TUC), which comprises members from TUC, the Leibniz Institute for Psychology (ZPID), and Bielefeld University. You are welcome to read more about the Ethiktool development on our <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en" target="_blank">project webpage</a>.
+  The Ethiktool is a joint development of a project team headed by Prof. Dr. Alexandra Bendixen (Chemnitz University of Technology, TUC), which comprises members from TUC, the Leibniz Institute for Psychology (ZPID), and Bielefeld University. You are welcome to read more about the Ethiktool development on our <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en" target="_blank">project webpage</a>.
   We continuously extend and improve the Ethiktool. We therefore greatly appreciate your support by sending us error reports, questions and remarks - please feel free to get in touch. If you experience technical issues with the current version, please contact the <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool support</a>.
 
-  If you use the Ethiktool for your research, please cite our <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#publications" target="_blank">work</a>.
+  If you use the Ethiktool for your research, please cite our <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#publications" target="_blank">work</a>.
 
 # header modals
 aboutUs:
   title: 'About us'
   text: |
     These are the members of the Ethiktool team:
-    Prof. Dr. <a href="https://www.tu-chemnitz.de/physik/SFKS/alexandrabendixen.html.en" target="_blank">Alexandra Bendixen</a> (TU Chemnitz, project lead and contact for general questions)
+    Prof. Dr. <a class="linkExternal" href="https://www.tu-chemnitz.de/physik/SFKS/alexandrabendixen.html.en" target="_blank">Alexandra Bendixen</a> (TU Chemnitz, project lead and contact for general questions)
     Dr. <a class="linkExternal" href="https://leibniz-psychology.org/profil-thomas-wegner" target="_blank">Thomas Wegner</a> (Leibniz Institute for Psychology (ZPID), main software developer and contact for technical questions)
-    Dr. <a href="https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?personId=22797466" target="_blank">Eva-Maria Berens</a> (Bielefeld University)
+    Dr. <a class="linkExternal" href="https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?personId=22797466" target="_blank">Eva-Maria Berens</a> (Bielefeld University)
     Dr. <a class="linkExternal" href="https://leibniz-psychology.org/profil-katarina-blask" target="_blank">Katarina Blask</a> (Leibniz Institute for Psychology (ZPID))
-    Prof. Dr. <a href="https://www.tu-chemnitz.de/physik/PHKP/wolfgang.html.en" target="_blank">Wolfgang Einhäuser-Treyer</a> (TU Chemnitz)
+    Prof. Dr. <a class="linkExternal" href="https://www.tu-chemnitz.de/physik/PHKP/wolfgang.html.en" target="_blank">Wolfgang Einhäuser-Treyer</a> (TU Chemnitz)
 
-    <a href="https://www.tu-chemnitz.de/physik/SFKS/tinafrenzel.html.en" target="_blank">Tina Frenzel</a>, M.Sc. (former member)
-    Dr. <a href="https://www.tu-chemnitz.de/physik/PHKP/inka/index.html.en" target="_blank">Inka Schmitz</a> (former member)
+    <a class="linkExternal" href="https://www.tu-chemnitz.de/physik/SFKS/tinafrenzel.html.en" target="_blank">Tina Frenzel</a>, M.Sc. (former member)
+    Dr. <a class="linkExternal" href="https://www.tu-chemnitz.de/physik/PHKP/inka/index.html.en" target="_blank">Inka Schmitz</a> (former member)
 
     Our mission is to facilitate the generation and evaluation of ethics proposals. Hence we provide the Ethiktool free of charge to all interested ethics committees. The Ethiktool development is based on our longstanding experience in ethics committee work and our experience with the predecessor software, which was developed under the leadership of Alexandra Bendixen and introduced at TU Chemnitz in 2021. The development of the current version has been financially supported by the Volkswagen Foundation from 2023 to 2026.
 
-    For more information about us, please visit our <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en" target="_blank">project webpage</a>.
+    For more information about us, please visit our <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en" target="_blank">project webpage</a>.
 
 aboutTool:
   title: 'About the Ethiktool'
   text: |
-    You are using version {toolVersion} of the browser-based Ethiktool. A list of changes relative to previous versions can be found <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/updates.html.en" target="_blank">here</a>.
+    You are using version {toolVersion} of the browser-based Ethiktool. A list of changes relative to previous versions can be found <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/updates.html.en" target="_blank">here</a>.
 
     The Ethiktool simplifies the generation and evaluation of ethics proposals for research involving human participants, in particular for non-medical research. Based on your responses to questions that are automatically adapted to your input, the Ethiktool generates the application documents as well as all participant documents (including information, consent, and data privacy - provided the participants are capable of giving consent themselves; otherwise the Ethiktool generates the documents for their legal guardians). The Ethiktool is a joint development of a project team headed by Prof. Dr. Alexandra Bendixen (Chemnitz University of Technology, TUC), which comprises members from TUC, the Leibniz Institute for Psychology (ZPID), and Bielefeld University. The development has been based on experience with a predecessor software developed and used at TUC.
     
-    If you are interested in using the Ethiktool at your site, you are very welcome to <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#team" target="_blank">contact us</a>. 
+    If you are interested in using the Ethiktool at your site, you are very welcome to <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#team" target="_blank">contact us</a>. 
     We also greatly appreciate your support by sending us error reports, questions and remarks. We continuously extend and improve the Ethiktool and we are thus looking forward to your feedback.
 
-    If you use the Ethiktool for your research, please cite our <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#publications" target="_blank">work</a>.
+    If you use the Ethiktool for your research, please cite our <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#publications" target="_blank">work</a>.
 
 technicalHints:
   title: 'Technical information'
@@ -4059,22 +4084,28 @@ technicalHints:
 
     At any time, you can download the XML file as well as the individual documents for the various parts of the application as PDF files using the button “Single documents“. Please note that the single documents are <b>not</b> intended for submission to the ethics committee.
 
-    The Ethiktool is regularly updated. You are using version {toolVersion}; a version history can be found <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/updates.html.en" target="_blank">here</a>.
+    The Ethiktool is regularly updated. You are using version {toolVersion}; a version history can be found <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/updates.html.en" target="_blank">here</a>.
 
 termsOfUse:
   title: 'Terms of Use'
   text: |
     The use of the Ethiktool is free of charge. You use the software on your own responsibility. Neither the Leibniz Institute for Psychology (ZPID) nor Chemnitz University of Technology (TUC) nor any party otherwise connected to the Ethiktool assumes any responsibility or liability for the correctness of the generated documents in terms of content or lawfulness, nor for the assessment of the ethical admissibility and legitimacy of the planned research. The responsibility for conducting the research in a legally and ethically impeccable manner remains solely with the researchers, or – in cases that include responsibility or liability of other bodies – with those bodies. The responsibility for ethics assessment remains solely with the applicable ethics committee or review board or with the persons, bodies and organisations that are commissioned by the respective committee or board.
 
-    Information on data protection and the processing of personal data as defined by the European Union's General Data Protection Regulation (GDPR) can be found at <a class="linkExternal" href="https://leibniz-psychology.org/datenschutz" target="_blank">https://leibniz-psychology.org/datenschutz</a>.
+    Information on data protection and the processing of personal data as defined by the European Union's General Data Protection Regulation (GDPR) can be found at <a class="linkInternal" href="/en/privacyStatement" target="_blank">Data privacy</a>.
 
-    The Ethiktool, all its texts, content and links (including texts, content and links on all of its subpages) as well as its source code are subject to the open source software licence “European Union Public Licence” in its version 1.2 of May 19th, 2017 (<a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12" target="_blank">EUPL v. 1.2</a>) and constitute “the work” in terms of this licence. In particular, any derivative works (e.g., extension, modification) are also part of the work. Moreover, the work may only be distributed or communicated under the terms of this licence, and no additional terms or conditions may be offered or imposed on the work (“CopyLeft”). The source code is available <a href="https://github.com/leibniz-psychology/ethiktool" target="_blank">here</a> .
+    The Ethiktool, all its texts, content and links (including texts, content and links on all of its subpages) as well as its source code are subject to the open source software licence “European Union Public Licence” in its version 1.2 of May 19th, 2017 (<a class="linkExternal" href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12" target="_blank">EUPL v. 1.2</a>) and constitute “the work” in terms of this licence. In particular, any derivative works (e.g., extension, modification) are also part of the work. Moreover, the work may only be distributed or communicated under the terms of this licence, and no additional terms or conditions may be offered or imposed on the work (“CopyLeft”). The source code is available <a class="linkExternal" href="https://github.com/leibniz-psychology/ethiktool" target="_blank">here</a> .
 
-    We are happy to support you in introducing the Ethiktool at your institution and to include a version tailored to your institution's needs within our software. If you are interested, please <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#team" target="_blank">get in touch</a>.
+    We are happy to support you in introducing the Ethiktool at your institution and to include a version tailored to your institution's needs within our software. If you are interested, please <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#team" target="_blank">get in touch</a>.
 
     This is a translation of the German version (“Nutzungsbedingungen”). In the event of differing content, the German version shall prevail.
+
+privacyStatement: # TODO: translate
+  title: 'Data privacy' # wording on header
+  heading: 'Data privacy statement Ethiktool' # wording on page
+  text: |
+    A translated version of this data privacy statement will be available soon. Meanwhile, please refer to the German version of this page.
 
 contactModal:
   title: 'Contact'
   text: |
-    We are looking forward to your feedback. For questions and suggestions on content, please refer to the <a data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#team" target="_blank">Ethiktool contributors</a> at Chemnitz University of Technology. For technical questions, please refer to the <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool support</a> at Leibniz Institute for Psychology (ZPID).
+    We are looking forward to your feedback. For questions and suggestions on content, please refer to the <a class="linkExternal" data-lang="en" href="https://www.tu-chemnitz.de/physik/SFKS/ethiktool/index.html.en#team" target="_blank">Ethiktool contributors</a> at Chemnitz University of Technology. For technical questions, please refer to the <a href="mailto:ethiktool@leibniz-psychology.org">Ethiktool support</a> at Leibniz Institute for Psychology (ZPID).

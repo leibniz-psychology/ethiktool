@@ -42,7 +42,7 @@ trait ContributorsTrait
                         $contributorProjectdetailsArray = $measure[self::contributorNode] ?? '';
                         if ($contributorProjectdetailsArray!=='') {
                             $newIndices = [];
-                            foreach (self::tasksNodes as $task) {
+                            foreach (array_diff(self::tasksNodes,array_key_exists(self::taskSupervision,$contributorProjectdetailsArray) ? [] : [self::taskSupervision]) as $task) {
                                 $indices = explode(',', $contributorProjectdetailsArray[$task] ?? '');
                                 if ($indices[0]!='') { // at least one contributor was selected for the current task
                                     foreach ($indices as $curIndex => $contributorIndex) {

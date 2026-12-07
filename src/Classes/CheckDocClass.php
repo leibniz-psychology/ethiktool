@@ -88,7 +88,7 @@ class CheckDocClass extends ControllerAbstract
      * @return string|bool if \$page is an empty string and \$returnCheck is true: true is no errors were found, false otherwise; otherwise: string with errors or message that no errors were found
      * @throws Exception if an error occurs during the check
      */
-    public static function getDocumentCheck(Request $request, TranslatorInterface $translator, string $page = '', bool $returnCheck = false, SimpleXMLElement|bool $element = null, bool $onlyError = true, array $routeIDs = []): string|bool
+    public static function getDocumentCheck(Request $request, TranslatorInterface $translator, string $page = '', bool $returnCheck = false, SimpleXMLElement|bool|null $element = null, bool $onlyError = true, array $routeIDs = []): string|bool
     {
         $checkDoc = new CheckDocClass($translator);
         $session = $request->getSession();
@@ -387,8 +387,7 @@ class CheckDocClass extends ControllerAbstract
             if ($this->checkLabel==='') {
                 $this->checkLabel = $this->getNoError();
             }
-        } catch (\Throwable $throwable) {
-            dd($throwable);
+        } catch (\Throwable) {
             return '';
         }
         return $this->getReviewMissing().$this->checkLabel;
