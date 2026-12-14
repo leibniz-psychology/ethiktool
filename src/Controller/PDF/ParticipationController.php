@@ -229,8 +229,6 @@ class ParticipationController extends PDFAbstract
                         $compensationArray = $measureTimePoint[self::compensationNode];
                         $compensationTerminateArray = $compensationArray[self::terminateNode] ?? [];
                         $isCompensationTerminate = $compensationTerminateArray!==[];
-                        $compensationTerminateChosen = $compensationTerminateArray[self::chosen] ?? '';
-                        $compensationTerminateDescription = $this->addMarkInput($compensationTerminateArray[self::descriptionNode] ?? '', self::$markInput);
                         $compensationTypes = $compensationArray['type'];
                         $content = '';
                         $numCompensation = 0;
@@ -241,8 +239,6 @@ class ParticipationController extends PDFAbstract
                         $chosen2 = $voluntaryArray[self::chosen2Node] ?? '';
                         $terminateConsParam = [self::terminateConsNode => $this->getStringFromBool($consentArray[self::terminateConsNode][self::chosen]!=='1')];
                         $voluntaryParams = array_merge($addresseeParam, $terminateConsParam, ['isVoluntary' => $this->getStringFromBool(in_array((!array_key_exists(self::chosen2Node, $voluntaryArray) || $chosen2===self::voluntaryConsentNotApplicable) ? $voluntaryArray[self::chosen] : $chosen2, ['', 'yes']))]);
-                        $compensationTerminateParams = array_merge($voluntaryParams, [self::compensationNode => $compensationTerminateChosen, 'isDuration' => $this->getStringFromBool($this->getDuration($durationsArray))]);
-                        $compensationTerminateTrans = $compensationPrefixPDF.self::terminateNode;
                         if ($compensationTypes!=='') { // at least one compensation type was chosen
                             $laterPrefix = $compensationPrefixPDF.'laterEnd.';
                             $isMoney = false;
@@ -329,7 +325,7 @@ class ParticipationController extends PDFAbstract
                         }
                         $risksTriggerContact = $risksTrigger.$risksContact;
                         if ($risksTriggerContact!=='') {
-                            $paragraphsAll[self::risksOccurrenceNode] = [$linkedString => self::burdensRisksNode, self::content => $risksTriggerContact, $subHeadingsString => [], $parametersString => [], $subColonString => true];
+                            $paragraphsAll[self::risksOccurrenceNode] = [$linkedString => self::burdensRisksNode, self::content => trim($risksTriggerContact), $subHeadingsString => [], $parametersString => [], $subColonString => true];
                         }
                         // criteria
                         $content = [];
@@ -365,7 +361,7 @@ class ParticipationController extends PDFAbstract
                         $noConsentParams = [self::consent => $consentType, self::descriptionNode => $consentQuestionArray[self::descriptionNode] ?? '']; // contains consent type, description, and whether review process is full
                         $isConsent = in_array($consentType, self::consentTypesAll); // true if any consent is given
                         $tempPrefix = $participationPrefix.self::voluntaryNode.'.';
-                        $tempVal = $isCompensationTerminate ? ' '.$this->translateStringPDF($compensationTerminateTrans, array_merge($compensationTerminateParams, ['isDocs' => 'true'])).$compensationTerminateDescription : ''; // compensation terminate
+                        $tempVal = $isCompensationTerminate ? ' '.$this->translateStringPDF($compensationPrefixPDF.self::terminateNode, array_merge($voluntaryParams, [self::compensationNode => $compensationTerminateArray[self::chosen] ?? '', 'isDuration' => $this->getStringFromBool($this->getDuration($durationsArray)), 'isDocs' => 'true'])).$this->addMarkInput($compensationTerminateArray[self::descriptionNode] ?? '', self::$markInput) : ''; // compensation terminate
                         $tempArray = array_key_exists(self::voluntaryEnsureNode,$voluntaryArray) ?  ($voluntaryArray[self::voluntaryEnsureNode] ?: []) : [];
                         $tempParams = array_merge($voluntaryParams, [
                           self::descriptionNode => $this->addMarkInput(in_array($information, ['noPre', self::post],true) ? $informationArray[self::preText] : $consentArray[self::terminateConsParticipationNode] ?? '', self::$markInput),
@@ -728,7 +724,7 @@ class ParticipationController extends PDFAbstract
                             $personalParam = $this->getPrivacyReuse($privacyArray);
                             if (($isSeparate || $isSeparateLater) && $dataReuseArray[self::confirmIntroNode]==='1') {
                                 $personalParam['personal'] = match ($dataReuseArray[self::dataReuseNode]) {
-                                    'anonymous' => 'other',
+                                    'anonymous' => 'anonymous',
                                     'anonymized' => self::personalRemoveImmediately,
                                     'personal' => 'personal',
                                     default => 'noTool'
@@ -1225,10 +1221,6 @@ class ParticipationController extends PDFAbstract
                                 }
                             }
                             $noDocStart .= "\n\n";
-                            // add compensation by termination
-                            if ($isCompensationTerminate) {
-                                $paragraphsAll[self::compensationNode][self::content] .= "\n".$this->translateStringPDF($compensationTerminateTrans, array_merge($compensationTerminateParams, [self::terminateConsNode => 'false', 'isDocs' => 'false'])).$compensationTerminateDescription; // set terminateCons to false as there is sentence about terminate cons in this case
-                            }
                             $isService = $reviewProcess===self::reviewShortService;
                             $serviceParagraphs = [self::informingNode, self::criteriaNode, self::procedureNode, self::compensationNode, self::risksOccurrenceNode, self::voluntaryNode];
                             self::$routeIDs = $curRouteIDs;
@@ -1302,10 +1294,13 @@ class ParticipationController extends PDFAbstract
                                 }
                                 // data privacy
                                 if (!$isMissingInformation) {
+                                    self::$linkedPage = self::privacyNode;
                                     if ($isToolPersonal) {
-                                        self::$linkedPage = self::privacyNode;
                                         $curHtml .= $this->renderView('PDF/_dataPrivacy.html.twig', array_merge($parameters,['hint' => $isPreviewNotComplete ? $this->translateStringPDF($privacyPrefix.'hint',$committeeParam) : '']));
-                                    } elseif ($personal==='anonymous' && (!self::$isCompleteForm || self::$markInput) || $isSeparateLater) {
+                                    } elseif (in_array($personal,['anonymous','missing']) && (!self::$isCompleteForm || self::$markInput) || $isSeparateLater) {
+                                        if ($personal==='anonymous' && array_key_exists(self::purposeFurtherNode,$privacyArray) && $privacyArray[self::purposeFurtherNode]==='') {
+                                            $translationParams['personal'] = 'missing';
+                                        }
                                         $curHtml .= $this->renderView(self::intermediateDocument, array_merge($parameters, [self::content => $this->translateStringPDF($customPrefix.self::privacyNode.'.text', $translationParams), 'heading' => $privacyHeading]));
                                     }
                                 }

@@ -25,7 +25,11 @@ class DataReuseController extends ControllerAbstract
         $dataReuseHowPrefix = $translationPrefix.self::dataReuseHowNode.'.';
         // check data privacy
         $parameters = $this->getPrivacyReuse($this->xmlToArray($measure->{self::privacyNode}[0]));
+        $personal = $parameters['personal'];
         $isPurposeReuse = $parameters['isPurposeReuse'];
+        if ($personal==='missing') {
+            $parameters[self::dataReuseNode] = 'noTool';
+        }
         // data reuse how icons
         $dataReuseHowIconArray = [];
         $tempPrefix = $dataReuseHowPrefix.'hints.';
@@ -40,10 +44,10 @@ class DataReuseController extends ControllerAbstract
             ['disseminationTypes' => self::disseminationTypes,
              'disseminationWoThesis' => array_values(array_diff(self::disseminationTypes,[self::disseminationThesis])),
              'dataReuseHowHeading' => ['' => $this->translateString($dataReuseHowTitle,$parameters), self::personalKeepReuse => $this->translateString($dataReuseHowTitle,$personalParamKeep)],
-             'dataReuseHint' => $this->translateString($translationPrefix.($isPurposeReuse ? self::dataReuseHowNode.'.hint' : self::dataReuseNode.'.hint.'.$parameters['personal']),['routeIDs' => $this->createRouteIDs([self::studyNode => $routeParams[self::studyID], self::groupNode => $routeParams[self::groupID], self::measureTimePointNode => $routeParams[self::measureID]])]),
+             'dataReuseHint' => $personal!=='missing' ? $this->translateString($translationPrefix.($isPurposeReuse ? self::dataReuseHowNode.'.hint' : self::dataReuseNode.'.hint.'.$personal),['routeIDs' => $this->createRouteIDs([self::studyNode => $routeParams[self::studyID], self::groupNode => $routeParams[self::groupID], self::measureTimePointNode => $routeParams[self::measureID]])]) : '',
              'dataReuseHowIconArray' => $dataReuseHowIconArray,
              'isPurposeReuse' => $isPurposeReuse,
-             'personal' => $parameters['personal'],],
+             'personal' => $personal,],
             [self::dummyParams => array_merge($parameters,['dataReuseHeading' => ['' => $this->translateString($dataReuseTitle,$parameters), self::personalKeepReuse => $this->translateString($dataReuseTitle,$personalParamKeep)]])]);
     }
 }

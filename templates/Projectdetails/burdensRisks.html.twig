@@ -8,7 +8,8 @@
     {% set informingValue, transferArrayValue, textInputVisible, textHintParams = informing.vars.value, isTransfer ? [transferInfo,addresseeType] : [], isTextInput and (not (getAnySelected(content,burdensWoNo)[1] and everyday.vars.value is same as '0' or getAnySelected(content,risksWoNo)[1])), {'burdens': burdensWoNo, 'risks': risksWoNo} %}
     <div {{ stimulus_controller(burdensRisksController,{
             'informing': informingValue,
-            'informingHints': informingHints
+            'informingHints': informingHints,
+            'information': information
     }) }}>
         {# burdens and risks #}
         {% for type in ['burdens','risks','burdensRisksContributors','burdensRisksUninvolved'] %}
@@ -23,7 +24,7 @@
                                       merge(isBurdens ? [everydayDiv] : (isRisks ? ['risksOccurrence'] : [compensationDiv]))]]|
                     merge(isRisks ? [[['risksIncidental','risksSuspicion'],'finding']] : [])})|
                     stimulus_action(burdensRisksController,'setRisksTextInputHint','change',textHintParams|merge({'type': type}))}}>
-                    {{ formRender.addMultilevelCheckboxGroup(content,'burdensRisks',burdensRisksTypesAll[type],burdensRisksOther[type],burdensRisksIcons[type],parameter,false,isRisks ? {'risksIncidental': [burdensRisksController,'risksIncidental'], 'risksSuspicion': [burdensRisksController,'risksSuspicion']} : {},selections[0] ? checkboxesWoNo : (anySelected ? [noKey] : []),[],transferArrayValue) }}
+                    {{ formRender.addMultilevelCheckboxGroup(content,'burdensRisks',burdensRisksTypesAll[type],burdensRisksOther[type],burdensRisksIcons[type],parameter,false,isRisks ? {'risksIncidental': [burdensRisksController,'risksIncidental'], 'risksSuspicion': [burdensRisksController,'risksSuspicion']} : {},selections[0] ? checkboxesWoNo : (anySelected ? [noKey] : []),[],[],transferArrayValue) }}
                 </div>
             </div>
             {{ formRender.addTextfield(content[description],fontNormal|merge({'visibility': isNotOnlyFinding})) }}
@@ -45,7 +46,7 @@
             {% endif %}
             {% if isRisks %}
                 {# finding #}
-                {% set tempPrefix = translationPrefix~'finding.'%}
+                {% set tempPrefix, isInformation = translationPrefix~'finding.', information in ['','pre','post'] %}
                 {% set addresseeStringParam = {'addressee': addresseeString} %}
                 <div class="mt-8" id="finding" style="{{ boolToDisplay(isIncidental or isSuspicion) }}">
                     {{ formRender.addHeading(tempPrefix~'title') }}
@@ -83,12 +84,12 @@
                     </div>
                 </div>
                 {# risks occurrence #}
-                {% set tempPrefix, checkboxes = translationPrefix~'risksOccurrence.', burdensRisksTypes['risksOccurrence'] %}
+                {% set tempPrefix, checkboxes, contactArray = translationPrefix~'risksOccurrence.', burdensRisksTypes['risksOccurrence'], ['contactInfo','contactOther'] %}
                 {% set checkboxesWoNo, selections = checkboxes|slice(1), getAnySelected(content,checkboxes,'noRisksOccurrence') %}
                 <div class="mt-8" id="risksOccurrence" style="{{ boolToDisplay(isNotOnlyFinding) }}" {{ stimulus_target(burdensRisksController,'risksOccurrence') }}>
                     {{ formRender.addHeading(tempPrefix~'title',{'headingHint': [[tempPrefix~'hints.headingHint']]}) }}
                     <div class="MetaData-Widget" {{ stimulus_action('base','setMultiCheckbox','change',{'single': 'noRisksOccurrence', 'multiCheck': checkboxesWoNo})|stimulus_action('base','setVisibility','change',{'multi': [['noRisksOccurrence','risksNoMeasure'],['trigger','risksTrigger'],[checkboxesWoNo,'risksAfter']]}) }}>
-                        {{ formRender.addMultilevelCheckboxGroup(content,'burdensRisks',burdensRisksTypesAll['risksOccurrence'],burdensRisksOther['risksOccurrence'],burdensRisksIcons['risksOccurrence'],parameter,true,[],selections[0] ? checkboxesWoNo : (selections[1] ? ['noRisksOccurrence'] : []),['contactInfo','contactOther','burdensome','triggerOther'],transferArrayValue) }}
+                        {{ formRender.addMultilevelCheckboxGroup(content,'burdensRisks',burdensRisksTypesAll['risksOccurrence'],burdensRisksOther['risksOccurrence'],burdensRisksIcons['risksOccurrence'],parameter,true,[],selections[0] ? checkboxesWoNo : (selections[1] ? ['noRisksOccurrence'] : []),contactArray,contactArray,transferArrayValue) }}
                     </div>
                     {# explanation why no measures are taken #}
                     <div class="mt-4" id="risksNoMeasure" style="{{ boolToDisplay(content.noRisksOccurrence.vars.checked) }}">
@@ -114,7 +115,7 @@
                                     {% if isOther %}
                                         {% set other = content[otherText] %}
                                         <div class="MetaData-Widget mb-1 ms-1 grid" id="{{ other.vars.name }}" style="{{ visibility }}; {% if isTransfer %} grid-template-columns: auto min-content; {% endif %}">
-                                            {{ form_widget(other,isTransfer ? {'attr': addClass('markInput')} : {}) }}
+                                            {{ form_widget(other,isInformation ? {'attr': addClass('markInput')} : {}) }}
                                             {% if isTransfer %}
                                                 {{ formRender.addPDFhint(transferArrayValue[0],transferArrayValue[1]) }}
                                             {% endif %}

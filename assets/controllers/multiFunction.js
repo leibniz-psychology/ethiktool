@@ -63,21 +63,6 @@ export function getSelected(elements) {
     return [numSelected>0,numSelected];
 }
 
-/** Checks if a key was pressed while the cursor was inside a specific string (parameter 'start') at the start of the widget. If so and if the key was not an always allowed key, the event is blocked. Additionally, if the cursor is at the end of the string and backspace is pressed, the event is also blocked. A param 'furtherAllowed' may be passed. It limits the keys that are allowed to be pressed if the cursor is at the end of the string.
- * @param event widget that invoked the method
- */
-export function checkTextareaInput(event) {
-    let eventStart = event.target.selectionStart;
-    let params = event.params;
-    let startLength = params.start.length;
-    let keyPressed = event.code;
-    let allowedKeys = ['ArrowLeft','ArrowUp','ArrowRight','ArrowDown','Tab','Home','End','PageUp','PageDown']; // navigating with arrow keys and tabbing to another field is always allowed
-    let isNotAllowed = !allowedKeys.includes(keyPressed);
-    if (eventStart<startLength && isNotAllowed || (eventStart===startLength && (keyPressed==='Backspace' || isNotAllowed && !(params.furtherAllowed ?? []).includes(keyPressed)))) {
-        event.preventDefault();
-    }
-}
-
 /** Merges the input of a text field with the new entered text before the text is displayed.
  * @param event widget that invoked the method
  * @returns {string} merged input

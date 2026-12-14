@@ -696,7 +696,7 @@ main:
             Forschungsprojekte, bei denen medizinische, pharmazeutische Forschung oder anderweitige Forschung durchgeführt wird, die ggf. eine Bewertung nach Arzneimittelgesetz (AMG), Medizinproduktegesetz (MPG) bzw. Medizinprodukterecht-Durchführungsgesetz (MPDG) oder anderen gesetzlichen Vorgaben erfordert, müssen bei einer medizinischen Ethikkommission eingereicht werden.}
       UTR   {Antragsberechtigt sind Personen, die an der Universität Trier eigenständig wissenschaftlich tätig sind. Dies schließt Promovierende ausdrücklich ein. Die Kommission ist grundsätzlich nicht für die forschungsethische Begutachtung studentischer Abschlussarbeiten zuständig.
       
-            <u class="font-bold">Bitte nutzen Sie standardmäßig den Kurzantrag. Sollte sich die Notwendigkeit eines Vollantrags während der Eingabe ergeben, wird Ihnen dies oben rechts angezeigt.</u>
+            <u class="font-bold">Bitte nutzen Sie standardmäßig den Kurzantrag. Sollte sich die Notwendigkeit eines Vollantrags während der Eingabe ergeben, weist Sie das Ethiktool darauf hin.</u>
   
             <u class="font-bold">Umgang mit studentischen Abschlussarbeiten</u>
             Im Falle studentischer Abschlussarbeiten liegt die Verantwortung für die Berücksichtigung forschungsethischer Aspekte bei den jeweils betreuenden Lehrenden. Dies umfasst insbesondere die Beratung der Studierenden hinsichtlich der Einhaltung der einschlägigen Standards guter wissenschaftlicher Praxis sowie die Prüfung, ob das konkrete Forschungsvorhaben einer ethischen Begutachtung durch die Kommission bedarf. Ist dies gegeben, sind die Gründe schriftlich durch die/den Antragstellende/n darzulegen. Das Ethiktool kann als Hilfestellung bei der Identifikation ethisch sensibler Aspekte genutzt werden: ist ein Kurzantrag nicht mehr ausreichend für das studentische Projekt, so ist ein Votum einzuholen.
@@ -840,7 +840,7 @@ coreData:
       undo: 'Änderung rückgängig machen'
   applicationProcess:
     title: 'Art des Antragsverfahrens'
-    headingHint: 'Der Umfang der notwendigen Angaben und einzureichenden Unterlagen unterscheidet sich je nach Charakter des Forschungsprojekts. Wenn es naheliegt, dass Ihr Projekt einer ausführlichen Prüfung bedarf (z.B. aufgrund besonderer Belastungen/Risiken, fehlender Vorab-Aufklärung, Täuschung, besonderem Schutzbedarf der Teilnehmenden), wählen Sie bitte „Vollantrag“ aus. Wenn Ihr Projekt keine solchen Aspekte beinhaltet oder wenn Sie unsicher sind, wählen Sie bitte „Kurzantrag“ aus. Das Ethiktool weist Sie bei Bedarf darauf hin, dass aufgrund Ihrer Angaben ein Wechsel des Antragsverfahrens notwendig ist.'
+    headingHint: 'Der Umfang der notwendigen Angaben und einzureichenden Unterlagen unterscheidet sich je nach Charakter des Forschungsprojekts. Wenn es naheliegt, dass Ihr Projekt einer ausführlichen Prüfung bedarf (z.B. aufgrund schwerwiegender Belastungen/Risiken, fehlender Vorab-Aufklärung, Täuschung, besonderem Schutzbedarf der Teilnehmenden), wählen Sie bitte „Vollantrag“ aus. Wenn Ihr Projekt keine solchen Aspekte beinhaltet oder wenn Sie unsicher sind, wählen Sie bitte „Kurzantrag“ aus. Das Ethiktool weist Sie bei Bedarf darauf hin, dass aufgrund Ihrer Angaben ein Wechsel des Antragsverfahrens notwendig ist.'
     types:
       short: 'Kurzantrag'
       full: 'Vollantrag'
@@ -2831,7 +2831,8 @@ projectdetails:
                                    noTool      {Forschungsdaten}
                                    purpose     {anonymisierten Forschungsdaten}
                                    personal    {personenbezogenen Forschungsdaten}
-                                   other       {anonymen Forschungsdaten}} anderen zur Nachnutzung zur Verfügung gestellt?
+                                   anonymous   {anonymen Forschungsdaten}
+                                   other       {Forschungsdaten}} anderen zur Nachnutzung zur Verfügung gestellt?
         headingHint: 'Dem Open-Science-Prinzip und gängigen <a class="linkExternal" href="https://doi.org/10.5281/zenodo.14281892" target="_blank">Richtlinien der DFG</a> und anderer Institutionen folgend, sollten die Forschungsdaten - wann immer möglich - u.a. aus Gründen der Nachvollziehbarkeit und Nachnutzbarkeit der Forschung zugänglich gemacht werden. Dabei sollten die FAIR-Prinzipien („Findable, Accessible, Interoperable, Re-Usable“) sowie fachspezifisch einschlägige Empfehlungen zu Standards, Methoden und Infrastrukturen berücksichtigt werden, wie beispielsweise die <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">Empfehlungen der DGPs-Kommission „Open Science“</a>.'
         types:
           yes: 'Ja'
@@ -2848,7 +2849,8 @@ projectdetails:
                         noTool      {Forschungsdaten}
                         purpose     {anonymisierten Forschungsdaten}
                         personal    {personenbezogenen Forschungsdaten}
-                        other       {anonymen Forschungsdaten}} zur eigenen Nachnutzung (z.B. Reanalyse für andere Forschungsfragestellungen) verwendet?
+                        anonymous   {anonymen Forschungsdaten}
+                        other       {Forschungsdaten}} zur eigenen Nachnutzung (z.B. Reanalyse für andere Forschungsfragestellungen) verwendet?
       dataReuseHow:
         hint: 'Gemäß Ihrer Angaben auf der Seite „<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy" data-base-route-i-ds-param="{routeIDs}">Datenschutz</a>“ werden die personenbezogenen Forschungsdaten zum Zweck der Nachnutzung aufbewahrt.' # above heading
         title: >- # other is anonymous in select
@@ -2859,7 +2861,8 @@ projectdetails:
                                                 noTool      {Forschungsdaten}
                                                 purpose     {personenbezogenen Forschungsdaten}
                                                 personal    {personenbezogenen Forschungsdaten}
-                                                other       {anonymen Forschungsdaten}} zur Nachnutzung zur Verfügung gestellt?
+                                                anonymous   {anonymen Forschungsdaten}
+                                                other       {Forschungsdaten}} zur Nachnutzung zur Verfügung gestellt?
         headingHint: 'Bitte legen Sie fest, wie und unter welchen Voraussetzungen die Daten bereitgestellt werden. Die <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">Empfehlungen der DGPs-Kommission „Open Science“</a> unterscheiden beispielsweise unter Berücksichtigung ethischer und datenschutzrechtlicher Anforderungen zwischen Bereitstellungsoptionen „von komplett offenen Daten ohne Nutzungsbeschränkungen („Zugriffsklasse 0“) über an standardisierte Bedingungen (z.B. die Nachnutzung für rein wissenschaftliche Zwecke) geknüpfte Datenbereitstellung („Zugriffsklasse 1“) über individualisierte Nutzungsverträge („Zugriffsklasse 2“) bis hin zu einem gesicherten Datenzugriff, der nur unter streng kontrollierten Bedingungen (z.B. in einem Forschungsdatenzentrum) erfolgen kann („Zugriffsklasse 3“).“ (Zitat entnommen aus „Management und Bereitstellung von Forschungsdaten in der Psychologie: Überarbeitung der DGPs-Empfehlungen“, abrufbar unter <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">https://doi.org/10.1026/0033-3042/a000514</a>).'
         start: >- # other is anonymous
           {isSecond, select,
@@ -2871,7 +2874,8 @@ projectdetails:
                                                             noTool      {Forschungsdaten }
                                                             purpose     {Forschungsdaten in ihrer Originalform }
                                                             personal    {Forschungsdaten in ihrer Originalform }
-                                                            other       {anonymen Forschungsdaten }}
+                                                            anonymous   {anonymen Forschungsdaten }
+                                                            other       {Forschungsdaten }}
         types:
           class0: ' öffentlich zugänglich gemacht.'
           class1: ' Dritten unter Standardbedingungen, wie z.B. Bestätigung ausschließlich wissenschaftlicher oder nichtkommerzieller Nutzung, zugänglich gemacht.'
@@ -4167,10 +4171,10 @@ privacyStatement:
 
     Die von Matomo erfassten Daten verbleiben auf Servern im Zugriff des ZPID und werden nicht an Dritte weitergegeben. Die IP-Adressen werden von Matomo umgehend anonymisiert, eine Identifizierung Ihrer Person ist dadurch nicht möglich. Rechtsgrundlage für die Verarbeitung der personenbezogenen Daten ist Art. 6 Abs. 1 lit. e DSGVO.
 
-    Sie haben nachfolgend die Möglichkeit, der Erfassung Ihrer Nutzung des Ethiktools zu Analysezwecken zu widersprechen (opt-out). Dadurch wird ein Cookie in Ihrem Browser gesetzt, der unserem System signalisiert, die Daten Ihrer Nutzung auf unserer Internetseite nicht zu speichern:
-    <i>Ihre Nutzung des Ethiktools wird aktuell ohne die Verwendung von Cookies von Matomo anonymisiert erfasst. Klicken Sie auf „Erfassung beenden“, damit Ihre Nutzung nicht mehr erfasst wird.</i>
+    Sie haben die Möglichkeit, der Erfassung Ihrer Nutzung des Ethiktools zu Analysezwecken zu widersprechen (opt-out). Dadurch wird ein Cookie in Ihrem Browser gesetzt, der unserem System signalisiert, die Daten Ihrer Nutzung des Ethiktools auf unserer Internetseite nicht zu speichern. 
+    Um zu prüfen, ob Ihre Nutzung des Ethiktools aktuell von Matomo erfasst wird, und die gewünschte Einstellung zu wählen, klicken Sie auf „Erfassung prüfen/beenden“:
     
-    <a class="linkExternal" href="https://mtm.leibniz-psychology.org/index.php?module=CoreAdminHome&action=optOut&language=de" target="_blank">Erfassung beenden</a>
+    <a class="linkExternal" href="https://mtm.leibniz-psychology.org/index.php?module=CoreAdminHome&action=optOut&language=de" target="_blank">Erfassung prüfen/beenden</a>
     
     Zudem ist in unserer Matomo-Installation die „Do not track“-Funktion aktiviert. Wenn Ihr Browser diese Funktion unterstützt und Sie in den Einstellungen des Browsers die Funktion aktiviert haben, werden von Matomo automatisch keine Daten erfasst.
 

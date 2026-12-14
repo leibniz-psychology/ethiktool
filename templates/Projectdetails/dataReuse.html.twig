@@ -21,9 +21,11 @@
     <div class="borderHint mt-0">{{ (translationPrefix~'intro.text')|trans(routeIDsParam)|raw|nl2br }}</div>
     <div class="MetaData-Widget" id="confirmIntroDiv" {{ stimulus_action('base','setVisibility','change',{'multi': [[vars.name,confirmDiv]]}) }}>{{ formRender.addCheckbox(confirm, addStyle('margin-top: 1rem')) }}</div>
     <div class="mt-8" id="{{ confirmDiv }}" style="{{ boolToDisplay(vars.checked) }}">
-        <div class="MetaData-Label">
-            {{ dataReuseHint|raw }}
-        </div>
+        {% if dataReuseHint is not same as '' %}
+            <div class="MetaData-Label">
+                {{ dataReuseHint|raw }}
+            </div>
+        {% endif %}
         {% set isReuseTwice, dataReuseValue = content.dataReuseHowreuse is defined, 'noTool' %}
         {% for suffix in ['','reuse'] %}
             {% set isSecond, isEmptySuffix = suffix is same as 'reuse', suffix is same as '' %}

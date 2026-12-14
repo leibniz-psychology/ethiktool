@@ -118,14 +118,14 @@ boxHeadings: # key: heading of the box. keySub: sub heading inside the box if ad
       Die Felder {isOrigin, select,
                     true  {{isReviewFull, select,
                               true  {16-45}
-                              other {13-19}} entfallen, da in diesem Forschungsprojekt keine Daten neu erhoben werden.}
+                              other {14-21}} entfallen, da in diesem Forschungsprojekt keine Daten neu erhoben werden.}
                     other {{isReviewFull, select,
                               true  {16-{anyOriginExisting, select,
                                           true  {45}
                                           other {56}}}
-                              other {13-{anyOriginExisting, select,
-                                          true  {19}
-                                          other {30}}}} entfallen, da noch Angaben zum Ursprung der Daten fehlen.}}
+                              other {14-{anyOriginExisting, select,
+                                          true  {21}
+                                          other {32}}}} entfallen, da noch Angaben zum Ursprung der Daten fehlen.}}
     examinedPeople: 'Welche Personen sollen teilnehmen?'
     examinedPeopleSub: 'Beschreibung der Personengruppen:'
     closed: 'Findet die Erhebung in einer geschlossenen Gruppe statt?'
@@ -202,7 +202,10 @@ boxHeadings: # key: heading of the box. keySub: sub heading inside the box if ad
     risksSub: 'Weitere Angaben zu den Risiken:'
     risksOccurrence: 'Durch welche Maßnahmen sollen die Auftretenswahrscheinlichkeit und/oder die Schwere der Folgen minimiert werden?'
     risksOccurrenceSub: 'Begründung(en), warum keine Maßnahmen ergriffen werden:'
-    risksOccurrenceBoxSub: 'Die Felder 22-32 entfallen, da in diesem Forschungsprojekt keine vorhandenen Daten nachgenutzt werden.'
+    risksOccurrenceBoxSub: >-
+      Die Felder 22-32 entfallen, da {isOrigin, select,
+                                        true  {in diesem Forschungsprojekt keine vorhandenen Daten nachgenutzt werden.}
+                                        other {noch Angaben zum Ursprung der Daten fehlen.}}
     burdensRisksContributors: 'Welchen Belastungen bzw. Risiken sind die Projektbeteiligten ausgesetzt?'
     burdensRisksContributorsSub: 'Beschreibung der Belastungen bzw. Risiken'
     burdensRisksContributorsCompensation: 'Sind bezogen auf die in dem vorherigen Feld genannten Belastungen/Risiken Vorsichtsmaßnahmen bzw. Kompensationen geplant?'
@@ -218,7 +221,7 @@ boxHeadings: # key: heading of the box. keySub: sub heading inside the box if ad
     dataReuseSub: 'Werden die Forschungsdaten nachgenutzt?'
     dataReuseBoxSub: >-
       Die Felder {isReviewFull, select,
-                    true  {46-56}
+                    true  {45-56}
                     other {22-32}} entfallen, da {isOrigin, select,
                                                     true  {in diesem Forschungsprojekt keine vorhandenen Daten nachgenutzt werden.}
                                                     other {noch Angaben zum Ursprung der Daten fehlen.}}
@@ -497,6 +500,7 @@ projectdetails:
                             anonymous {Gemäß der {savePDF, select,
                                                     true  {Angaben im Ethiktool}
                                                     other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy" data-base-route-i-ds-param="{routeIDs}">Angaben im Ethiktool</a>}} werden nur anonyme Daten verarbeitet. Die Erstellung einer Datenschutzerklärung {levelNamesString} ist daher nicht notwendig.}
+                            missing   {Das Ethiktool hat {levelNamesString} keine Datenschutzerklärung erstellt, weil noch Angaben zum Datenschutz fehlen.}
                             other     {Aufgrund von folgenden Besonderheiten im Umgang mit dem Daten (gemäß Angaben im Ethiktool) kann die Datenschutzerklärung {levelNamesString} nicht mit dem Ethiktool erstellt werden:
                               {createOther} {addOwn, select,
                                               true  {Daher wurde die Datenschutzerklärung selbst erstellt. {verification, select,
@@ -1345,7 +1349,8 @@ participation:
                                                 noTool      {Forschungsdaten}
                                                 purpose     {anonymisierten Forschungsdaten}
                                                 personal    {personenbezogenen Forschungsdaten}
-                                                other       {anonymen Forschungsdaten}} für die eigene Nachnutzung, z.B. für weitere Auswertungen aufbewahrt. Zweck, Art und Umfang der potentiellen Nachnutzung sind derzeit noch nicht absehbar.
+                                                anonymous   {anonymen Forschungsdaten}
+                                                other       {Forschungsdaten}} für die eigene Nachnutzung, z.B. für weitere Auswertungen aufbewahrt. Zweck, Art und Umfang der potentiellen Nachnutzung sind derzeit noch nicht absehbar.
       yesEnd: >-
         Die {personal, select,
               immediately {anonymisierten Forschungsdaten}
@@ -1353,7 +1358,9 @@ participation:
               keep        {anonymisierten Forschungsdaten}
               noTool      {Forschungsdaten}
               purpose     {anonymisierten Forschungsdaten}
-              other       {anonymen Forschungsdaten}} können zudem zu Dokumentationszwecken unbegrenzt aufbewahrt werden.
+              personal    {personenbezogenen Forschungsdaten}
+              anonymous   {anonymen Forschungsdaten}
+              other       {Forschungsdaten}} können zudem zu Dokumentationszwecken unbegrenzt aufbewahrt werden.
       no: >-
         Nach Abschluss der Studie können die {personal, select,
                                                 immediately {anonymisierten Forschungsdaten}
@@ -1361,7 +1368,8 @@ participation:
                                                 keep        {anonymisierten Forschungsdaten}
                                                 noTool      {Forschungsdaten}
                                                 purpose     {anonymisierten Forschungsdaten}
-                                                other       {anonymen Forschungsdaten}} zu Dokumentationszwecken unbegrenzt aufbewahrt werden.
+                                                anonymous   {anonymen Forschungsdaten}
+                                                other       {Forschungsdaten}} zu Dokumentationszwecken unbegrenzt aufbewahrt werden.
     dataReuseHow:
       reuse: ' Zweck, Art und Umfang der potentiellen Nachnutzung sind derzeit noch nicht absehbar.'
       public: ' Die Forschungsdaten werden nur in einer Form veröffentlicht, die zu keinem Zeitpunkt Rückschlüsse auf konkrete Personen zulässt.'

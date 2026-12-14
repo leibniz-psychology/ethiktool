@@ -160,13 +160,6 @@ export default class extends Controller {
         }
     }
 
-    /** Calls checkTextareaInput() in multiFunction
-     * @param event widget that invoked the method
-     */
-    checkTextareaInput(event) {
-        checkTextareaInput(event);
-    }
-
     /** Sets the visibility of one or more elements. The event must have either a parameter 'values' or 'multi'. If 'values' is passed, it must be an array. Each element is an array itself with two elements. The first element is either a string or an array. The values are either strings or arrays. If the value of the event target equals the first entry, all elements in the value string/array are set visible, otherwise invisible. Example: [['value1', ['id1','id2']]]: if the event value equals 'value1', the elements with IDs 'id1' and 'id2' are set visible. If the first entry is an array, the elements are set visible if the value of the event target is in this array. If 'multi' is passed, it must be an array. Each element is an array itself with two or three entries. Both entries are either strings oder arrays. If all elements in the first entry (which are IDs) are checked, all elements in the second entry (which are IDs) are set visible, otherwise invisible. If a third entry exists, the visibility of all elements in this entry are set opposite to the visibility of the elements in the second entry. Example: [[['id1','id2'],['id3','id4'],['id5','id6']]]: If the elements with IDs 'id1' and 'id2' are checked, the elements with IDs 'id3' and 'id4' are set visible and the elements with IDs 'id5' and 'id6' are set invisible. If a parameter 'setOr' is passed, it must either be the boolean 'true' or an array. Then, the elements are set visible if any of the elements in the first entry are checked. If 'setOr' is passed with an array, it must contain indices. 'setOr' is then only applíed to those arrays in 'multi' with the indices, otherwise to all arrays. In the previous example: If 'id1' or 'id2' are checked. If a parameter 'isGrid' (or 'isFlex') is passed, the 'display' attribute is set to 'grid' ('flex'), otherwise to 'block', if the element is set visible.
      * @param event widget that invoked the method
      */

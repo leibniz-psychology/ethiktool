@@ -22,7 +22,7 @@ class DataReuseType extends TypeAbstract
         // confirm
         $this->addFormElement($builder,self::confirmIntroNode,'checkbox',$translationPrefix.self::introNode.'.confirm');
         $isDataReuseHowTwice = $personal==='purpose' && $dummyParams['isAnonymized'];
-        if (in_array($personal,['personal','immediately','keep','marking','anonymous','noTool']) || $isDataReuseHowTwice) {
+        if (in_array($personal,['personal','immediately','keep','marking','anonymous','noTool','missing']) || $isDataReuseHowTwice) {
             $headingParams = [self::labelParams => $personalParam];
             // data reuse
             $this->addRadioGroup($builder,self::dataReuseNode,self::dataReuseTypes[$dummyParams[self::dataReuseNode]],$dummyParams['dataReuseHeading'][$isDataReuseHowTwice ? self::personalKeepReuse : '']);

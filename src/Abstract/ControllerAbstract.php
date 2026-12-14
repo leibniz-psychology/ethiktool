@@ -1949,7 +1949,7 @@ abstract class ControllerAbstract extends AbstractController
         $isMajorSmaller3 = $major<'3';
         $isMajorSmaller4 = $major<'4';
         $is200 = $isMajor2 && $minor==='0' && $patch==='0';
-        $isSmallerCurrent = $isMajorSmaller4 || $minor<'8' || $patch<'2';
+        $isSmallerCurrent = $isMajorSmaller4 || $minor<'8' || $patch<'3';
         $isSmaller221 = $isMajor1 || $isMajor2 && $minor<='2' && $patch<'1';
         $isSmaller240 = $isMajor1 || $isMajor2 && $minor<'4';
         $isSmaller250 = $isMajor1 || $isMajor2 && $minor<'5';
@@ -1967,6 +1967,7 @@ abstract class ControllerAbstract extends AbstractController
         $isSmaller460 = $isMajorSmaller4 || $minor<'6';
         $isSmaller470 = $isMajorSmaller4 || $minor<'7';
         $isSmaller480 = $isMajorSmaller4 || $minor<'8';
+        $isSmaller482 = $isSmaller480 || $major==='4' && $minor==='8' && $patch<'2';
         $coreDataNode = $xml->{self::appDataNodeName}->{self::coreDataNode};
         $isConflict = false;
         $conflictDescription = '';
@@ -2446,8 +2447,8 @@ abstract class ControllerAbstract extends AbstractController
                                     $this->updateMultiSelection($typeNode, self::burdensRisksTypes[$type], 'other'.ucfirst($type)); // remove nodes with no equivalent
                                     $isBurdens = $type===self::burdensNode;
                                     $hasCompensation = $this->checkElement(self::burdensRisksCompensationNode, $curNode);
-                                    $compensationNode = $hasCompensation ? $curNode->{self::burdensRisksCompensationNode} : null;
-                                    $compensationDescription = $hasCompensation ? trim(htmlspecialchars((string)$compensationNode->{self::descriptionNode})) : '';
+                                    $burdensRisksCompensationNode = $hasCompensation ? $curNode->{self::burdensRisksCompensationNode} : null;
+                                    $compensationDescription = $hasCompensation ? trim(htmlspecialchars((string)$burdensRisksCompensationNode->{self::descriptionNode})) : '';
                                     if ($isBurdens) {
                                         if ($hasCompensation) {
                                             $curNode->{self::descriptionNode} = trim($curNode->{self::descriptionNode}."\n".$compensationDescription); // move compensation description to burdens description
@@ -2484,7 +2485,7 @@ abstract class ControllerAbstract extends AbstractController
                                             $risksOccurrenceNode = $curNode->{self::risksOccurrenceNode};
                                             $typeNodeName = self::risksOccurrenceNode.'Type';
                                             $risksOccurrenceNode->addChild($typeNodeName);
-                                            $risksCompensation = (string)$compensationNode->{self::chosen};
+                                            $risksCompensation = (string)$burdensRisksCompensationNode->{self::chosen};
                                             $risksOccurrenceTypeNode = $risksOccurrenceNode->{$typeNodeName};
                                             if ($risksCompensation==='0') { // select both 'other' occurrences and add description to first one
                                                 $risksOccurrenceTypeNode->addChild('occurrenceBefore')->addChild('occurrenceBeforeOther', $compensationDescription);
@@ -2659,19 +2660,28 @@ abstract class ControllerAbstract extends AbstractController
                                 }
                             }
                             // updates for versions before 4.8.2
-                            if (!in_array($committeeType,self::committeeSupervisor)) { // task 'supervision' may have mistakenly been added
-                                $this->removeElement(self::taskSupervision,$contributorNode);
-                            }
-                            if ($committeeType==='UPB') { // privacy statement can not be created by the tool anymore
-                                $this->updatePrivacy($measureTimePointNode);
-                            }
-                            foreach (['moneyDescription' => self::descriptionNode, 'hoursDescription' => self::hourAdditionalNode2] as $key => $value) { // inputs are now floats, therefore decimals must be delimited by a dot
-                                if ($this->checkElement($key, $compensationNode)) {
-                                    $descriptionNode = $compensationNode->{$key};
-                                    if ($this->checkElement($value,$descriptionNode)) {
-                                        $descriptionNode->{$value} = str_replace(',','.', (string) $descriptionNode->{$value});
+                            if ($isSmaller482) {
+                                if (!in_array($committeeType,self::committeeSupervisor)) { // task 'supervision' may have mistakenly been added
+                                    $this->removeElement(self::taskSupervision,$contributorNode);
+                                }
+                                if ($committeeType==='UPB') { // privacy statement can not be created by the tool anymore
+                                    $this->updatePrivacy($measureTimePointNode);
+                                }
+                                foreach (['moneyDescription' => self::descriptionNode, 'hoursDescription' => self::hourAdditionalNode2] as $key => $value) { // inputs are now floats, therefore decimals must be delimited by a dot
+                                    if ($this->checkElement($key, $compensationNode)) {
+                                        $descriptionNode = $compensationNode->{$key};
+                                        if ($this->checkElement($value,$descriptionNode)) {
+                                            $descriptionNode->{$value} = str_replace(',','.', (string) $descriptionNode->{$value});
+                                        }
                                     }
                                 }
+                            }
+                            // updates for versions before 4.8.3
+                            if ($this->getPrivacyReuse($this->xmlToArray($privacyNode))['personal']==='missing' && ((string) $dataReuseNode->{self::confirmIntroNode})==='1') { // if privacy statement should be created by the tool and any information is missing such that it is unclear whether research data are personal, data reuse mistakenly asked about anonymous data
+                                foreach ([self::dataReuseNode,self::dataReuseHowNode,self::dataReuseSelfNode] as $curNode) {
+                                    $this->removeElement($curNode,$dataReuseNode);
+                                }
+                                $dataReuseNode->{self::confirmIntroNode} = '';
                             }
                         } // if new data is collected
                     } // foreach measure time point
@@ -2922,11 +2932,16 @@ abstract class ControllerAbstract extends AbstractController
         if (array_key_exists(self::createNode,$privacyArray)) {
             $create = $privacyArray[self::createNode][self::chosen];
             $isAnonymous = $create==='anonymous';
-            $isTool = $create===self::createTool && in_array($privacyArray[self::responsibilityNode] ?? '', ['', self::responsibilityOnlyOwn, self::privacyNotApplicable]) && in_array($privacyArray[self::transferOutsideNode] ?? '', ['', 'no', self::privacyNotApplicable]) && ($privacyArray[self::markingNode][self::chosen] ?? '')!==self::markingOther;
+            $responsibility = $privacyArray[self::responsibilityNode] ?? '';
+            $transferOutside = $privacyArray[self::transferOutsideNode] ?? '';
+            $marking = $privacyArray[self::markingNode][self::chosen] ?? '';
+            $isTool = $create===self::createTool && in_array($responsibility, ['', self::responsibilityOnlyOwn, self::privacyNotApplicable]) && in_array($transferOutside, ['', 'no', self::privacyNotApplicable]) && $marking!==self::markingOther;
             $returnParams[self::dataReuseNode] = $isTool || $isAnonymous ? 'tool' : 'noTool';
             $isPurposeReuse = false;
             if ($isTool) {
-                if (in_array($privacyArray[self::dataPersonalNode] ?? '', self::dataPersonal)) { // research data are/may be personal
+                $dataPersonal = $privacyArray[self::dataPersonalNode] ?? '';
+                $anyMissing = in_array('',[$responsibility,$transferOutside,$dataPersonal]);
+                if (in_array($dataPersonal, self::dataPersonal)) { // research data are/may be personal
                     if (array_key_exists(self::personalKeepNode, $privacyArray)) {
                         $personalKeep = $privacyArray[self::personalKeepNode];
                         $isPurposeReuse = $personalKeep!=='' && array_key_exists(self::personalKeepReuse, $personalKeep);
@@ -2948,11 +2963,16 @@ abstract class ControllerAbstract extends AbstractController
                     $isMarkingPersonal = false;
                     foreach ([self::markingNode, self::markingNode.self::markingSuffix] as $marking) {
                         $tempArray = $privacyArray[$marking] ?? [];
-                        $isMarkingPersonal = $isMarkingPersonal || ($tempArray[self::chosen] ?? '')===self::markingName || in_array($tempArray[self::codePersonal] ?? '', self::markingDataResearchTypes);
+                        $markingChosen = $tempArray[self::chosen] ?? '';
+                        $codePersonal = $tempArray[self::codePersonal] ?? '';
+                        $isMarkingPersonal = $isMarkingPersonal || $markingChosen===self::markingName || in_array($codePersonal, self::markingDataResearchTypes);
+                        if (array_key_exists(self::chosen,$tempArray) && $markingChosen==='' || array_key_exists(self::codePersonal,$tempArray) && $codePersonal==='') {
+                            $anyMissing = true;
+                        }
                     }
                     $personal = $isMarkingPersonal ? 'marking' : 'anonymous';
                 }
-                $returnParams['personal'] = $personal;
+                $returnParams['personal'] = $personal==='anonymous' && ($anyMissing || array_key_exists(self::markingFurtherNode,$privacyArray) && $privacyArray[self::markingFurtherNode]==='') ? 'missing' : $personal;
             } elseif ($isAnonymous) {
                 $returnParams['personal'] = 'anonymous';
             }

@@ -696,7 +696,7 @@ main:
             Research projects involving medical, pharmaceutical or other research that may require an assessment in accordance with the Medicinal Products Act (Arzneimittelgesetz – AMG), the Medical Devices Act (Medizinproduktegesetz – MPG), the Medical Device Law Implementation Act (Medizinprodukterecht-Durchführungsgesetz – MPDG), or other statutory provisions must be submitted to a medical ethics committee.}
       UTR   {Any person carrying out independent research at Trier University is eligible to apply. This explicitly includes doctoral candidates. The Committee is not responsible for reviewing bachelor‘s or master‘s theses and other student research projects.
       
-            <u class="font-bold">Please use the short application form as the default option. It will be indicated in the top right corner of the tool if it becomes apparent that a full application is required based on the information provided.</u>
+            <u class="font-bold">Please use the short application form as the default option. If it becomes apparent that a full application is required based on the information provided, the Ethiktool will indicate this.</u>
   
             <u class="font-bold">Handling of bachelor‘s or master‘s theses and other student research projects</u>
             Responsibility for ensuring that ethical considerations are adequately addressed in bachelor‘s or master‘s theses and other student research projects lies with the academic staff supervising the respective projects. This includes advising students on compliance with the relevant standards of good research practice and assessing whether the specific research project requires ethics review by the Committee. If such a review is deemed necessary, the reasons must be set out in writing by the applicant. The Ethiktool provides guidance in identifying ethically sensitive aspects of a research project: if a short application is no longer sufficient for the student's research project, an ethics review by the Committee must be sought.
@@ -840,7 +840,7 @@ coreData:
       undo: 'Undo change'
   applicationProcess:
     title: 'Review process'
-    headingHint: 'The extent of required inputs and documents differs according to the nature of the research project. If it seems likely that your project needs to be reviewed in more detail (e.g., due to particular burdens/risks, lack of prior information, deception, vulnerable participants), please choose “full proposal“. If your project does not contain such elements or if you are unsure, please choose “short proposal“. If applicable, the Ethiktool will warn you that a change of review process is needed as a consequence of your selections.'
+    headingHint: 'The extent of required inputs and documents differs according to the nature of the research project. If it seems likely that your project needs to be reviewed in more detail (e.g., due to severe burdens/risks, lack of prior information, deception, vulnerable participants), please choose “full proposal“. If your project does not contain such elements or if you are unsure, please choose “short proposal“. If applicable, the Ethiktool will warn you that a change of review process is needed as a consequence of your selections.'
     types:
       short: 'short proposal'
       full: 'full proposal'
@@ -2831,7 +2831,8 @@ projectdetails:
                                   noTool      {research data}
                                   purpose     {anonymized research data}
                                   personal    {person-related research data}
-                                  other       {anonymous research data}} shared with others for re-use?
+                                  anonymous   {anonymous research data}
+                                  other       {research data}} shared with others for re-use?
         headingHint: 'Following the Open Science principle and current <a class="linkExternal" href="https://zenodo.org/records/14281892" target="_blank">codes of practice by the DFG</a> and other institutions, research data should be made accessible - whenever possible - for reasons of transparency and re-usability, amongst others. Data sharing should follow the FAIR principles (“Findable, Accessible, Interoperable, Re-Usable“) as well as domain-specific recommendations on standards, methods and infrastructures, such as the <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">recommendations by the “Open Science“ committee of the DGPs</a> (German Psychological Society).'
         types:
           yes: 'Yes'
@@ -2848,7 +2849,8 @@ projectdetails:
                         noTool      {research data}
                         purpose     {anonymized research data}
                         personal    {person-related research data}
-                        other       {anonymous research data}} employed for re-use by the project contributors (e.g., re-analysis for other research questions)?
+                        anonymous   {anonymous research data}
+                        other       {research data}} employed for re-use by the project contributors (e.g., re-analysis for other research questions)?
       dataReuseHow:
         hint: 'According to your selections on the “<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy" data-base-route-i-ds-param="{routeIDs}">Data privacy</a>“ page, the person-related research data are stored for the purpose of re-using them.' # above heading
         title: >- # other is anonymous in select
@@ -2859,7 +2861,8 @@ projectdetails:
                                                   noTool      {research data}
                                                   purpose     {person-related research data}
                                                   personal    {person-related research data}
-                                                  other       {anonymous research data}} shared for re-use?
+                                                  anonymous   {anonymous research data}
+                                                  other       {research data}} shared for re-use?
         headingHint: 'Please define how and under which conditions the data are provided. The <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">recommendations by the “Open Science“ committee of the DGPs</a>, for example, differentiate between four classes of data access (“Zugriffsklassen“), based on ethical and data protection requirements. The broadest class of data access (“Zugriffsklasse 0“) refers to completely open data without usage restrictions. More restrictive classes of access refer to data being provided under certain usage conditions, such as re-use for scientific purposes only. These usage conditions can be standardized (“Zugriffsklasse 1“) or individualized in a usage contract (“Zugriffsklasse 2“). The most restrictive class of access (“Zugriffsklasse 3“) refers to secure data access under strictly controlled conditions (e.g., in a research data center). More explanation (in German) is provided in the publication “Management und Bereitstellung von Forschungsdaten in der Psychologie: Überarbeitung der DGPs-Empfehlungen“, available at <a class="linkExternal" href="https://doi.org/10.1026/0033-3042/a000514" target="_blank">https://doi.org/10.1026/0033-3042/a000514</a>).'
         start: >- # other is anonymous
           {isSecond, select,
@@ -2871,7 +2874,8 @@ projectdetails:
                                                           noTool      {collected research data}
                                                           purpose     {research data as originally collected}
                                                           personal    {research data as originally collected}
-                                                          other       {anonymous research data}} are
+                                                          anonymous   {anonymous research data}
+                                                          other       {research data}} are
         types:
           class0: ' made publicly available.'
           class1: ' made available to third parties under certain usage conditions, such as confirming re-use for scientific or non-commercial purposes only.'

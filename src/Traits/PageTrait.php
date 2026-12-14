@@ -14,7 +14,7 @@ trait PageTrait
     use ReviewProcessTrait;
 
     protected const string toolVersionAttr = 'toolVersion';
-    protected const string toolVersion = '4.8.2';
+    protected const string toolVersion = '4.8.3';
     protected TranslatorInterface $translator;
     /** @var string session key for the committee type */
     protected const string committeeType = 'committeeType';

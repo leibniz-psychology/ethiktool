@@ -118,14 +118,14 @@ boxHeadings: # key: heading of the box. keySub: sub heading inside the box if ad
       The fields {isOrigin, select,
                     true  {{isReviewFull, select,
                               true  {16-45}
-                              other {13-19}} are not applicable because the research project does not involve collecting new data.}
+                              other {14-21}} are not applicable because the research project does not involve collecting new data.}
                     other {{isReviewFull, select,
                               true  {16-{anyOriginExisting, select,
                                           true  {45}
                                           other {56}}}
                               other {13-{anyOriginExisting, select,
-                                          true  {19}
-                                          other {30}}}} are not applicable because entries on the origin of the data are missing.}}
+                                          true  {21}
+                                          other {32}}}} are not applicable because entries on the origin of the data are missing.}}
     examinedPeople: 'Which group(s) shall be investigated?'
     examinedPeopleSub: 'Description of the group(s):'
     closed: 'Are the data collected in a closed group?'
@@ -202,7 +202,10 @@ boxHeadings: # key: heading of the box. keySub: sub heading inside the box if ad
     risksSub: 'Further details on the risks:'
     risksOccurrence: 'Which measures are planned to reduce the likelihood of occurrence and/or the severity of the consequences?'
     risksOccurrenceSub: 'Justification(s) why no measures are planned:'
-    risksOccurrenceBoxSub: 'The fields 22-32 are not applicable because the research project does not involve re-using available data.'
+    risksOccurrenceBoxSub: >-
+      The fields 22-32 are not applicable because {isOrigin, select,
+                                                    true  {the research project does not involve re-using available data.}
+                                                    other {entries on the origin of the data are missing.}}
     burdensRisksContributors: 'Which burdens or risks are project contributors exposed to?'
     burdensRisksContributorsSub: 'Description of burdens/risks:'
     burdensRisksContributorsCompensation: 'Are precautionary measures or compensations planned for the burdens/risks mentioned above?'
@@ -218,7 +221,7 @@ boxHeadings: # key: heading of the box. keySub: sub heading inside the box if ad
     dataReuseSub: 'Will the research data be re-used?'
     dataReuseBoxSub: >-
       The fields {isReviewFull, select,
-                    true  {46-56}
+                    true  {45-56}
                     other {22-32}} are not applicable because {isOrigin, select,
                                                                 true  {the research project does not involve re-using available data.}
                                                                 other {entries on the origin of the data are missing.}}
@@ -497,6 +500,7 @@ projectdetails:
                             anonymous {According to the {savePDF, select,
                                                           true  {selections made in the Ethiktool}
                                                           other {<a class="linkInternal" href="dataPrivacy" data-action="base#setDummySubmit" data-base-url-param="app_dataPrivacy" data-base-route-i-ds-param="{routeIDs}">selections made in the Ethiktool</a>}}, the study includes only anonymous data. Therefore, a data privacy statement {levelNamesString} is not necessary.}
+                            missing   {The Ethiktool did not generate a data privacy statement {levelNamesString} because entries on data privacy are missing.}
                             other     {Due to the following characteristics of data processing (according to the selections made in the Ethiktool), the data privacy statement {levelNamesString} cannot be generated with the Ethiktool:
                               {createOther} {addOwn, select,
                                               true  {Therefore, the data privacy statement was generated separately (i.e., outside of the Ethiktool). {verification, select,
@@ -1345,7 +1349,8 @@ participation:
                                                 noTool      {research data}
                                                 purpose     {anonymized research data}
                                                 personal    {person-related research data}
-                                                other       {anonymous research data}} are stored for own re-use, e.g., for further analyses. Purpose, scope and extent of potential re-use are not foreseeable at this point.
+                                                anonymous   {anonymous research data}
+                                                other       {research data}} are stored for own re-use, e.g., for further analyses. Purpose, scope and extent of potential re-use are not foreseeable at this point.
       yesEnd: >-
         Furthermore, the {personal, select,
                             immediately {anonymized research data}
@@ -1353,7 +1358,9 @@ participation:
                             keep        {anonymized research data}
                             noTool      {research data}
                             purpose     {anonymized research data}
-                            other       {anonymous research data}} can be stored for documentation purposes without limitation.
+                            personal    {person-related research data}
+                            anonymous   {anonymous research data}
+                            other       {research data}} can be stored for documentation purposes without limitation.
       no: >-
         After completion of the study, the {personal, select,
                                                 immediately {anonymized research data}
@@ -1361,7 +1368,8 @@ participation:
                                                 keep        {anonymized research data}
                                                 noTool      {research data}
                                                 purpose     {anonymized research data}
-                                                other       {anonymous research data}} can be stored for documentation purposes without limitation.
+                                                anonymous   {anonymous research data}
+                                                other       {research data}} can be stored for documentation purposes without limitation.
     dataReuseHow:
       reuse: ' Purpose, scope and extent of potential re-use are not foreseeable at this point.'
       public: ' The research data are published in a way that does not allow for identifying individual persons at any point in time.'
@@ -2044,10 +2052,10 @@ consent:
                         other    {}}.}
               other {{isPersonal, select,
                         true  {{addressee, select,
-                                  children {of my child}
-                                  wards    {of the individual under my supervision}
+                                  children { of my child}
+                                  wards    { of the individual under my supervision}
                                   other    {}} and the processing of personal data}
-                        other {and the processing of {addressee, select,
+                        other { and the processing of {addressee, select,
                                                         children {the data of my child}
                                                         wards    {the data of the individual under my supervision}
                                                         other    {my data}}}}.}}}}

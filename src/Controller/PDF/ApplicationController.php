@@ -41,7 +41,7 @@ class ApplicationController extends PDFAbstract
     private array $levelTrans; // translations of levels
     private bool $isReviewFull; // true if review process is full
     /** @var string[] boxes that are created for short review processes */
-    private array $boxesShort = ['coreData.appType','coreData.projectTitle','coreData.projectDates','coreData.funding','coreData.conflict','coreData.support','votes.otherVote','votes.instVote','summary','projectdetails.overview','projectdetails.examinedPeople','projectdetails.closed','projectdetails.recruitment','projectdetails.consent','projectdetails.measures','projectdetails.interventions','projectdetails.burdens','projectdetails.interventions','projectdetails.risks','projectdetails.interventions','projectdetails.risksOccurrence','projectdetails.originSources','projectdetails.dataSourceVotes','projectdetails.dataSet','projectdetails.dataSourceProcedure','projectdetails.restriction','projectdetails.dataSourceAccess','projectdetails.legitimization','projectdetails.dataSourceIdentification','projectdetails.publication','projectdetails.dataSourceBurdensRisks','projectdetails.dataSourceBurdensRisksContributors'];
+    private array $boxesShort = ['coreData.appType','coreData.projectTitle','coreData.projectDates','coreData.funding','coreData.conflict','coreData.support','votes.otherVote','votes.instVote', 'permission','summary','projectdetails.overview','projectdetails.examinedPeople','projectdetails.closed','projectdetails.recruitment','projectdetails.consent','projectdetails.measures','projectdetails.interventions','projectdetails.burdens','projectdetails.interventions','projectdetails.risks','projectdetails.interventions','projectdetails.risksOccurrence','projectdetails.originSources','projectdetails.dataSourceVotes','projectdetails.dataSet','projectdetails.dataSourceProcedure','projectdetails.restriction','projectdetails.dataSourceAccess','projectdetails.legitimization','projectdetails.dataSourceIdentification','projectdetails.publication','projectdetails.dataSourceBurdensRisks','projectdetails.dataSourceBurdensRisksContributors'];
 
     /** @param array<int, mixed> $routeIDs */
     public function createPDF(Request $request, array $routeIDs = []): ?Response
@@ -949,7 +949,7 @@ class ApplicationController extends PDFAbstract
             self::$linkedPage = self::landing;
             self::$isPageLink = true;
             $levelHeading = $this->addHeadingLink($projectdetailsHeadingPrefix.'overview'); // needed in template to identify the box
-            $this->addBox($projectdetailsPrefix.'overview', $isMultiple, parameters: $parameters, boxSub: !$isAnyOriginNew, boxNumber: $isAnyOriginNew ? 0 : ($this->isReviewFull ? 46 : 20));
+            $this->addBox($projectdetailsPrefix.'overview', $isMultiple, parameters: $parameters, boxSub: !$isAnyOriginNew, boxNumber: $isAnyOriginNew ? 0 : ($this->isReviewFull ? 46 : 22));
             self::$isPageLink = !$isMultiple;
             $informationContent = [self::burdensNode,self::risksNode,self::processingNode]; // keys for which content is added once if any information
             $additionalContent = array_merge($supplementTypes,$informationContent,[self::examinedPeopleNode]); // keys for which content is added once

@@ -7,7 +7,8 @@ export default class extends Controller {
 
     static values = {
         informing: String,
-        informingHints: Object
+        informingHints: Object,
+        information: String
     }
 
     connect() {
@@ -67,14 +68,15 @@ export default class extends Controller {
         if (isSelected) {
             let hintValue = isNo ? 'informingNo' : (isTemplate ? 'cloze' : 'noTemplate');
             this.informingHintTarget.textContent = this.informingHintsValue[hintValue]; // hint above text field
+            let isInformation = ['','pre','post'].includes(this.informationValue);
             if (isNo) {
-                if (this.hasInformingPDFTarget) {
+                if (isInformation) {
                     this.informingDescriptionTarget.classList.remove('markInput');
                 }
                 this.descriptionDivTarget.classList.remove('pe-0');
             } else {
                 this.descriptionDivTarget.classList.add('pe-0');
-                if (this.hasInformingPDFTarget) {
+                if (isInformation) {
                     this.informingDescriptionTarget.classList.add('markInput');
                 }
             }

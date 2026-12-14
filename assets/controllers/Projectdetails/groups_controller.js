@@ -53,8 +53,15 @@ export default class extends Controller {
      * @param event widget that invoked the method
      */
     checkFirstInclusion(event) {
-        event.params.start = this.firstIncludeSentenceValue;
-        checkTextareaInput(event);
+        let eventStart = event.target.selectionStart;
+        let startLength = this.firstIncludeSentenceValue.length;
+        let keyPressed = event.code;
+        if (eventStart<=startLength // cursor is in the first line
+                && !['ArrowLeft','ArrowUp','ArrowRight','ArrowDown','Tab','Home','End','PageUp','PageDown'].includes(keyPressed) // navigating with arrow keys and tabbing to another field is always allowed
+                && !(eventStart===startLength && keyPressed==='Enter') // pressing enter at the end of the first line is allowed
+            || eventStart===(startLength+1) && (event.target.value.split("\n")[1] ?? '')!=='' && keyPressed==='Backspace') { // pressing backspace at the start of the second line is only allowed if the second line is empty
+            event.preventDefault();
+        }
     }
 
     // methods that are called from the template and from within this class

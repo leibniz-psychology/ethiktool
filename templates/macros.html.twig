@@ -134,19 +134,20 @@
     {% endif %}
 {% endmacro %}
 
-{% macro addMultilevelCheckboxGroup(content, prefix, names, otherTypes, iconTypes, parameter, isBold, contTargets = [], disable = [], otherPDF = [], transfer = []) %}
+{% macro addMultilevelCheckboxGroup(content, prefix, names, otherTypes, iconTypes, parameter, isBold, contTargets = [], disable = [], otherPDF = [], otherMarkInput = [], transfer = []) %}
     {# Creates a group of checkboxes that may have several subcategories. Input arguments:
-        content:     form element with the checkboxes
-        prefix:      prefix for the translations. Will be prefixed by 'projectdetails.pages.' and suffixed by '.'
-        names:       array of names of checkboxes. Each element may be a key-value pair
-        otherTypes:  array with IDs of elements for which a text field is added
-        iconTypes:   array with IDs of elements or names of subcategories for which an icon is added
-        parameter:   parameter for the translations
-        isBold:      if true, then the subheading will be displayed in bold, otherwise underlined. Only the first level of subheadings may be bold
-        contTargets: if provided, an associative array. Keys: IDs of buttons, values: arrays of two elements: stimulus controller and target name
-        disable:     IDs of elements which get disabled
-        otherPDF:    arry with IDs of elements for which a pdf symbol is added next to the text field
-        transfer:    array for the pdf-icon call. 0: transfer elements, 1: addressee
+        content:        form element with the checkboxes
+        prefix:         prefix for the translations. Will be prefixed by 'projectdetails.pages.' and suffixed by '.'
+        names:          array of names of checkboxes. Each element may be a key-value pair
+        otherTypes:     array with IDs of elements for which a text field is added
+        iconTypes:      array with IDs of elements or names of subcategories for which an icon is added
+        parameter:      parameter for the translations
+        isBold:         if true, then the subheading will be displayed in bold, otherwise underlined. Only the first level of subheadings may be bold
+        contTargets:    if provided, an associative array. Keys: IDs of buttons, values: arrays of two elements: stimulus controller and target name
+        disable:        IDs of elements which get disabled
+        otherPDF:       array with IDs of elements for which a pdf symbol is added next to the text field
+        otherMarkInput: array with IDs of elements for which the class 'markInput' is added
+        transfer:       array for the pdf-icon call. 0: transfer elements, 1: addressee
     #}
     {% set translationPrefix = 'projectdetails.pages.'~prefix~'.' %}
     {% set iconPrefix = translationPrefix~'icons.' %}
@@ -155,7 +156,7 @@
             <div class="topMarginButtons ms-1">
                 <div class="{{ isBold ? 'font-bold' : 'text-decoration-underline' }}">{{ (translationPrefix~'typesMain.'~key)|trans }}{% if key in iconTypes %}{{ _self.addIcon((iconPrefix~key)|trans(parameter)) }}{% endif %}</div>
                 <div class="ms-3">
-                    {{ _self.addMultilevelCheckboxGroup(content,prefix,value,otherTypes,iconTypes,parameter,false,contTargets,disable,otherPDF,transfer) }}
+                    {{ _self.addMultilevelCheckboxGroup(content,prefix,value,otherTypes,iconTypes,parameter,false,contTargets,disable,otherPDF,otherMarkInput,transfer) }}
                 </div>
             </div>
         {% else %} {# selectable option #}
@@ -168,7 +169,7 @@
                 {% if isOther %}
                     {% set other, isTransfer = content[value~'Text'], value in otherPDF and (transfer[0][0] ?? '') is not same as '' %}
                     <div class="MetaData-Widget mb-1 grid" id="{{ other.vars.name }}" style="{{ boolToDisplay(widget.vars.checked,1) }}; {% if isTransfer %} grid-template-columns: auto min-content; {% endif %}">
-                        {{ form_widget(other, {'attr': addClass((isTransfer ? 'markInput ')~'ms-1')}) }}
+                        {{ form_widget(other, {'attr': addClass((isTransfer or value in otherMarkInput ? 'markInput ')~'ms-1')}) }}
                         {% if isTransfer %}
                             {{ _self.addPDFhint(transfer[0],transfer[1]) }}
                         {% endif %}
